@@ -38,6 +38,77 @@ void checkTouch() {
             assert(copy.hp == 85 && copy.recharge == 0);
     }
 }
+void checkFighters() {
+    // Every card must be reachable on the narrowest and the widest iPhone.
+    for (auto [width, inset] : {std::pair{693.f, 24.f}, {847.f, 60.f}}) {
+        Run r;
+        FieldUI ui;
+        ui.width = width;
+        ui.inset = inset;
+        for (int i = 0; i < 4; ++i) {
+            ui.layout(r, 0);
+            int seen = 0;
+            for (auto &item : ui.items)
+                if (item.kind == Element::Image && item.text == roster[i].name) {
+                    assert(item.x >= inset && item.x + item.w <= width - inset);
+                    assert(item.x > inset + 12 + 237 && item.y + item.h < 274);
+                    ui.press(r, 1, {item.x + item.w * .5f, item.y + item.h * .5f});
+                    ++seen;
+                    break;
+                }
+            assert(seen == 1 && r.phase == Phase::Ready && r.options.fighter == i);
+        }
+        ui.press(r, 1, {inset + 100, 300});
+        assert(r.phase == Phase::Running && r.hp == 110);
+    }
+    auto play = [](int fighter) {
+        Run r;
+        r.options.fighter = fighter;
+        r.start();
+        for (auto &e : r.enemies)
+            e.health = 0;
+        r.nextSpawn = r.nextRush = 1000;
+        return r;
+    };
+    auto hurt = [&](int fighter) {
+        Run r = play(fighter);
+        r.options.automatic = false;
+        r.enemies[0] = {r.player, Host::Ripper, 6};
+        r.advance(Run::step);
+        return r.fighter().health - r.hp;
+    };
+    assert(hurt(0) == 9 && hurt(1) == 8 && hurt(2) == 9 && hurt(3) == 9);
+    auto stride = [&](int fighter) {
+        Run r = play(fighter);
+        Vec from = r.player;
+        r.move = {0, 1};
+        r.advance(.1f);
+        return (r.player - from).length();
+    };
+    assert(stride(1) < stride(0) && stride(0) < stride(2) && stride(3) == stride(0));
+    Run patch = play(3);
+    patch.hp = 50;
+    for (int i = 0; i < 241; ++i)
+        patch.advance(Run::step);
+    assert(patch.hp == 52);
+    patch.hp = 109;
+    for (int i = 0; i < 600; ++i)
+        patch.advance(Run::step);
+    assert(patch.hp == 110);
+    auto wound = [&](int shots) {
+        Run r = play(2);
+        r.shots = shots;
+        r.enemies[0] = {r.player + r.facing() * 4, Host::Ripper, 6};
+        r.advance(Run::step);
+        return 6 - r.enemies[0].health;
+    };
+    assert(wound(4) == 2 && wound(5) == 4);
+    Run heal = play(1);
+    heal.phase = Phase::Draft;
+    heal.hp = 120;
+    heal.choose(2);
+    assert(heal.hp == 145);
+}
 void checkGeometry() {
     Run r;
     r.start();
@@ -78,8 +149,11 @@ void checkGeometry() {
 void checkGlove() {
     Run r;
     FieldUI ui;
+    ui.press(r, 1, {165, 350});
+    assert(ui.settings);
     for (int i = 0; i < 4; ++i)
         ui.press(r, 1, {660, 133.f + 50 * i});
+    assert(r.options.fighter == 0);
     assert(!r.options.automatic && r.options.sensitivity == 3 && r.options.brightness == 2 &&
            r.options.reducedMotion);
     auto settings = r.options;
@@ -202,6 +276,7 @@ int main() {
     checkGallery();
     checkGlove();
     checkTouch();
+    checkFighters();
     checkGeometry();
     Run r;
     r.advance(1);

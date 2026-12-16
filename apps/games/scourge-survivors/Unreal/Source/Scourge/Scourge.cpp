@@ -153,10 +153,18 @@ void AScourgeHUD::BeginPlay() {
                          GGameUserSettingsIni);
         GConfig->GetInt(TEXT("Ashgate"), TEXT("Brightness"), Run.options.brightness, GGameUserSettingsIni);
         GConfig->GetInt(TEXT("Ashgate"), TEXT("Sensitivity"), Run.options.sensitivity, GGameUserSettingsIni);
+        GConfig->GetInt(TEXT("Ashgate"), TEXT("Fighter"), Run.options.fighter, GGameUserSettingsIni);
+        Run.options.fighter = FMath::Clamp(Run.options.fighter, 0, int32(ashgate::roster.size()) - 1);
         Run.options.brightness = FMath::Clamp(Run.options.brightness, 0, 2);
         Run.options.sensitivity = FMath::Clamp(Run.options.sensitivity, 0, 4);
     }
     SavedOptions = Run.options;
+    for (const TCHAR *Name : {TEXT("RANGER"), TEXT("BULWARK"), TEXT("VECTOR"), TEXT("PATCH"), TEXT("LOGO")}) {
+        auto *Art = LoadObject<UTexture2D>(nullptr, *FString::Printf(TEXT("/Game/UI/%s.%s"), Name, Name));
+        if (!Art)
+            UE_LOG(LogTemp, Fatal, TEXT("Import the title art with Tools/unreal.sh editor"));
+        TitleArt.Add(Name, Art);
+    }
     UpdateView();
     EnableInput(PlayerOwner);
     InputComponent->BindTouch(IE_Pressed, this, &AScourgeHUD::Press);
@@ -181,6 +189,7 @@ void AScourgeHUD::SaveOptions() {
     GConfig->SetBool(TEXT("Ashgate"), TEXT("ReducedMotion"), SavedOptions.reducedMotion,
                      GGameUserSettingsIni);
     GConfig->SetInt(TEXT("Ashgate"), TEXT("Brightness"), SavedOptions.brightness, GGameUserSettingsIni);
+    GConfig->SetInt(TEXT("Ashgate"), TEXT("Fighter"), SavedOptions.fighter, GGameUserSettingsIni);
     GConfig->SetInt(TEXT("Ashgate"), TEXT("Sensitivity"), SavedOptions.sensitivity, GGameUserSettingsIni);
     GConfig->Flush(false, GGameUserSettingsIni);
 }
@@ -296,25 +305,23 @@ void AScourgeHUD::DesktopInput() {
             UE_LOG(LogTemp, Verbose, TEXT("Menu pointer %d,%d at scale %.2f"), Pos.X, Pos.Y, Scale);
             UI.press(Run, 0, {Pos.X / Scale, Pos.Y / Scale});
         }
-    } else if (Run.phase == Phase::Draft || Run.phase == Phase::Ready || Run.phase == Phase::Paused) {
+    } else {
         const FKey Keys[] = {EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four};
         for (int32 Row = 0; Row < 4; ++Row) {
             if (!Pressed(Keys[Row]))
                 continue;
-            if (Run.phase != Phase::Draft)
-                UI.cycleSetting(Run, Row);
-            else if (Row < 3)
+            if (Run.phase == Phase::Draft)
                 Run.choose(Row);
+            else if (Run.phase == Phase::Paused || (Run.phase == Phase::Ready && UI.settings))
+                UI.cycleSetting(Run, Row);
+            else
+                Run.options.fighter = Row;
             return;
         }
     }
     if (Run.phase != Phase::Running && Run.phase != Phase::Draft &&
-        (Pressed(EKeys::Enter) || (Run.phase == Phase::Paused && Pressed(EKeys::Escape)))) {
-        if (Run.phase == Phase::Paused)
-            Run.phase = Phase::Running;
-        else
-            Run.start();
-    }
+        (Pressed(EKeys::Enter) || (Run.phase == Phase::Paused && Pressed(EKeys::Escape))))
+        UI.start(Run);
 }
 #if WITH_EDITOR
 // Sample a gallery hold at fixed ticks, then frame each approach.
@@ -649,6 +656,9 @@ void AScourgeHUD::DrawHUD() {
             }
             break;
         }
+        case ashgate::Element::Image:
+            DrawTexture(TitleArt[UTF8_TO_TCHAR(I.text.c_str())], X, Y, W, H, 0, 0, 1, 1, Color);
+            break;
         case ashgate::Element::Line:
             DrawLine(X, Y, W, H, Color, 2 * Scale);
             break;

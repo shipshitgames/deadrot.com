@@ -3,7 +3,8 @@
 #include <string>
 #include <vector>
 namespace ashgate {
-enum class Element { Block, Label, Circle, Line };
+// An image names its texture in text. Generated UI art lives in packages/assets.
+enum class Element { Block, Label, Circle, Line, Image };
 struct Item {
     Element kind;
     float x, y, w, h;
@@ -15,11 +16,13 @@ struct FieldUI {
     std::vector<Item> items;
     // The logical canvas is 390 points high, with controls inset from both cutouts.
     bool desktop = false;
+    bool settings = false; // The title shows either the fighters or the settings.
     float width = 844;
     float inset = 42;
     int stick = -1, look = -1, trigger = -1;
     Vec home{}, cursor{}, previous{};
     void layout(const Run &r, int best);
+    void start(Run &r);
     void cycleSetting(Run &r, int row);
     void press(Run &r, int id, Vec p);
     void drag(Run &r, int id, Vec p);
@@ -27,6 +30,13 @@ struct FieldUI {
     void cancel(Run &r);
 
   private:
+    struct Card {
+        float x, w;
+    };
+    static constexpr float cardTop = 62;
+    Card card(int index) const;
+    void fighters(const Run &r);
+    void image(float x, float y, float w, float h, std::string name);
     void rect(float x, float y, float w, float h, unsigned color, float a = 1);
     void label(float x, float y, float size, std::string s, unsigned c = 0xffeed9, float align = 0);
     void circle(Vec p, float radius, unsigned c, float stroke, float a = 1);

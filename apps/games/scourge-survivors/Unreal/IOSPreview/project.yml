@@ -11,6 +11,9 @@ targets:
       - Foundry.metal
       - path: ../Source/Scourge
         includes: [Breach.cpp, FieldUI.cpp, Ashgate.cpp]
+      - path: ../../../../../packages/assets/masters/ui/scourge-survivors-v01
+        includes: [logo.png, ranger.png, bulwark.png, vector.png, patch.png]
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.deadrot.scourge.preview

@@ -32,6 +32,8 @@ class AScourgeHUD : public AHUD {
     TObjectPtr<UProceduralMeshComponent> Characters;
     UPROPERTY()
     TArray<TObjectPtr<UStaticMeshComponent>> Hosts;
+    UPROPERTY()
+    TMap<FString, TObjectPtr<UTexture2D>> TitleArt;
     ashgate::Run Run;
     ashgate::Preferences SavedOptions;
     bool AutomatedRun = false;

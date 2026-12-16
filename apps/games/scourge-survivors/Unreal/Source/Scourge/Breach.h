@@ -21,9 +21,25 @@ struct Enemy {
     bool rush = false;
     bool alive() const { return health > 0; }
 };
+// The four playable Pyre. Names and roles follow the character lore, and Ranger
+// is the baseline that the encounter is tuned against.
+struct Fighter {
+    const char *name, *role, *trait;
+    int health;
+    float speed;
+    float armor = 0;
+    float mend = 0;   // Health restored each second.
+    int critical = 0; // Every nth shot deals double damage.
+};
+inline constexpr std::array<Fighter, 4> roster{{
+    {"RANGER", "Balanced trooper", "100 HP   /   Steady in every breach", 100, 4.4f},
+    {"BULWARK", "Breach anchor", "145 HP   /   12% armor   /   Slower", 145, 3.96f, .12f},
+    {"VECTOR", "Fast skirmisher", "85 HP   /   20% faster   /   Every 6th shot x2", 85, 5.28f, 0, 0, 6},
+    {"PATCH", "Field support", "110 HP   /   Heals 1 HP every 2 s", 110, 4.4f, 0, .5f},
+}};
 struct Preferences {
     bool automatic = true, reducedMotion = false;
-    int sensitivity = 2, brightness = 1;
+    int sensitivity = 2, brightness = 1, fighter = 0;
     float lookScale() const { return .5f + .25f * sensitivity; }
     bool operator==(const Preferences &) const = default;
 };
@@ -54,6 +70,7 @@ struct Run {
     int hp = 100, kills = 0, level = 1, xp = 0, wave = 1, shots = 0;
     int power = 2;
     float interval = .31f;
+    float mending = 0;
     float nextSpawn = 0, cooldown = 0;
     double remainder = 0;
     int spawned = 0;
@@ -63,6 +80,7 @@ struct Run {
     void choose(int index);
     void advance(float seconds);
     void nova();
+    const Fighter &fighter() const { return roster[options.fighter]; }
     int required() const { return 2 + level * 2; }
     Vec facing() const { return heading(yaw); }
     int target() const;

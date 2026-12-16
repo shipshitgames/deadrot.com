@@ -5,6 +5,18 @@
 > the current house style; new work follows the comic-ink lock in
 > `apps/lore/content/Universe/Style-Bible.md`.
 
+## 2026-12-16 - iPhone logo, fighter portraits, icon and launch screen
+
+- Status: promoted into the Unreal iPhone build.
+- Game: Scourge Survivors.
+- Faction / roles: Pyre Ranger, Bulwark, Vector and Patch; Scourge Hosts in the key art.
+- Tool: `gpt-image-2` through Codex built-in `image_gen`, followed by FFmpeg crop, scale, logo chroma-key and launch screen compositing.
+- Plan: Codex built-in image generation.
+- Kind: clean comic/cel-ink logo lockup, portraits, app icon and key art.
+- Preserved sources: `sources/generated/2026-12-16/games/scourge-survivors/identity/*-source.png`.
+- Final assets: `masters/ui/scourge-survivors-v01/{logo,ranger,bulwark,vector,patch,icon,splash}.png`, with the iOS copies in `apps/games/scourge-survivors/Unreal/Build/IOS/Resources`.
+- Prompt sources: `sources/generated/2026-12-16/games/scourge-survivors/identity/README.md`.
+
 ## 2026-07-21 - Pyre player production turnarounds
 
 - Status: promoted into runtime.

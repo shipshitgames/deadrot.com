@@ -16,10 +16,11 @@ case "${1:-editor}" in
         "$build" ScourgeEditor Mac Development -Project="$project" -WaitMutex -NoHotReload
         mkdir -p Content Intermediate
         host=Content/Host/scourge-host
+        art=../../../../packages/assets/masters/ui/scourge-survivors-v01
         # Booting the editor costs far more than the materials, so skip unchanged ones.
-        stamp="$(cat Shaders/*.ush Tools/material.py "$engine/Build/Build.version" | shasum -a 256)"
+        stamp="$(cat Shaders/*.ush Tools/material.py "$art"/*.png "$engine/Build/Build.version" | shasum -a 256)"
         if [[ "$stamp" == "$(cat Intermediate/material.sha256 2>/dev/null)" && -s Content/M_Ashgate.uasset &&
-            -s Content/M_Host.uasset && -s $host/StaticMeshes/scourge-host.uasset ]]; then
+            -s Content/M_Host.uasset && -s $host/StaticMeshes/scourge-host.uasset && -s Content/UI/LOGO.uasset ]]; then
             echo "Materials unchanged"
             exit
         fi
@@ -33,10 +34,11 @@ case "${1:-editor}" in
             -script="$PWD/Tools/material.py" ${plugins[@]+"${plugins[@]}"} -stdout
         test -s Content/M_Ashgate.uasset
         test -s Content/M_Host.uasset
+        test -s Content/UI/LOGO.uasset
         echo "$stamp" > Intermediate/material.sha256
         ;;
     play)
-        if [[ ! -s Content/M_Ashgate.uasset || ! -s Content/M_Host.uasset || ! -s Binaries/Mac/libUnrealEditor-Scourge.dylib ]]; then
+        if [[ ! -s Content/M_Ashgate.uasset || ! -s Content/M_Host.uasset || ! -s Content/UI/LOGO.uasset || ! -s Binaries/Mac/libUnrealEditor-Scourge.dylib ]]; then
             Tools/unreal.sh editor
         fi
         exec "$editor" "$project" -game '-ini:Engine:[DevOptions.Shaders]:bAllowAsynchronousShaderCompiling=False' \
@@ -82,8 +84,34 @@ case "${1:-editor}" in
             -nop4 -unattended -platform=IOS -clientconfig=Development -skipbuild -skipcook \
             -stage -pak -iostore -nocompile -nocompileeditor
         ;;
+    archive)
+        : "${APPLE_TEAM_ID:?Set APPLE_TEAM_ID to the Apple developer team}"
+        test -s Content/M_Ashgate.uasset && test -s Content/UI/LOGO.uasset || { echo "Run the editor step first." >&2; exit 1; }
+        mkdir -p Intermediate
+        printf 'DEVELOPMENT_TEAM = %s\n' "$APPLE_TEAM_ID" > Intermediate/Signed.xcconfig
+        archive="$PWD/Saved/Archives/Scourge.xcarchive"
+        rm -rf "$archive"
+        XCODE_XCCONFIG_FILE="$PWD/Intermediate/Signed.xcconfig" \
+            "$engine/Build/BatchFiles/RunUAT.sh" BuildCookRun -project="$project" \
+            -nop4 -unattended -platform=IOS -clientconfig=Shipping -distribution -build -cook -map=/Engine/Maps/Entry \
+            -stage -pak -iostore -package -archivedirectory="$archive" -nocompile -nocompileeditor
+        app="$archive/Products/Applications/Scourge-IOS-Shipping.app"
+        test "$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")" = com.deadrot.scourgesurvivors
+        test "$(plutil -extract CFBundleShortVersionString raw "$app/Info.plist")" = 0.1.0
+        codesign --verify --deep --strict "$app"
+        ;;
+    testflight)
+        : "${APPLE_TEAM_ID:?Set APPLE_TEAM_ID to the Apple developer team}"
+        archive=Saved/Archives/Scourge.xcarchive
+        test -d "$archive" || { echo "Run the archive step first." >&2; exit 1; }
+        options=Intermediate/TestFlight.plist
+        cp "$engine/Build/Xcode/ExportOptions_UploadTestFlight.plist" "$options"
+        plutil -replace teamID -string "$APPLE_TEAM_ID" "$options"
+        xcodebuild -exportArchive -archivePath "$archive" -exportOptionsPlist "$options" \
+            -exportPath Saved/Archives/TestFlight -allowProvisioningUpdates
+        ;;
     *)
-        echo "Usage: $0 editor|play|desktop|smoke|ios|cook|stage" >&2
+        echo "Usage: $0 editor|play|desktop|smoke|ios|cook|stage|archive|testflight" >&2
         exit 1
         ;;
 esac

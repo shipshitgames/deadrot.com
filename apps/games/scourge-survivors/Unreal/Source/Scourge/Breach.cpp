@@ -43,6 +43,7 @@ void Run::start() {
     auto saved = options;
     *this = Run{};
     options = saved;
+    hp = fighter().health;
     phase = Phase::Running;
     spawn(maps::North, Host::Ripper);
     spawn(maps::East, Host::Hound);
@@ -67,7 +68,7 @@ void Run::choose(int index) {
     if (index == 1)
         interval *= .70f;
     if (index == 2) {
-        hp = std::min(100, hp + 40);
+        hp = std::min(fighter().health, hp + 40);
         recharge = 0;
     }
     phase = Phase::Running;
@@ -144,7 +145,7 @@ void Run::advance(float seconds) {
 }
 void Run::travel() {
     Vec wish = (facing() * move.y + facing().right() * move.x) * (1.f / std::max(1.f, move.length()));
-    maps::walk(player, feet, wish * (step * 4.4f), false, &fallSpeed);
+    maps::walk(player, feet, wish * (step * fighter().speed), false, &fallSpeed);
     stride += wish.length() * step * 10;
 }
 void Run::waves() {
@@ -225,7 +226,7 @@ void Run::pursue(Enemy &e) {
         Vec d = e.waypoint - e.position;
         velocity = velocity + d.unit() * std::min(speed, d.length() / step);
     } else if (e.attack <= 0 && damageFlash <= 0) {
-        hp = std::max(0, hp - (boss ? 21 : 9));
+        hp = std::max(0, hp - int(std::lround((boss ? 21 : 9) * (1 - fighter().armor))));
         e.attack = 1.15f;
         damageFlash = .38f;
         if (!hp) {
@@ -251,6 +252,10 @@ void Run::tick() {
     time += step;
     for (float *timer : {&damageFlash, &flash, &pulse, &recharge, &cooldown})
         *timer = std::max(0.f, *timer - step);
+    if (hp < fighter().health && (mending += fighter().mend * step) >= 1) {
+        mending -= 1;
+        ++hp;
+    }
     travel();
     waves();
     int lock = target();
@@ -260,7 +265,8 @@ void Run::tick() {
             auto &e = enemies[lock];
             impact = e.position;
             impactHeight = body(e);
-            strike(e, power);
+            bool critical = fighter().critical && (shots + 1) % fighter().critical == 0;
+            strike(e, critical ? 2 * power : power);
         }
         lastCast = time;
         ++shots;

@@ -1,6 +1,6 @@
 # Scourge Survivors for iPhone
 
-Ashgate is a short, offline first-person arena prototype. Play the Pyre Ranger, survive two timed waves, then defeat the Breach Boss. The first boss arrives after 30 seconds of active play. A full multi-room run, production models, audio, account sync, purchases and Warline integration are outside this prototype.
+Ashgate is a short, offline first-person arena prototype. Pick one of four Pyre fighters, survive two timed waves, then defeat the Breach Boss. The first boss arrives after 30 seconds of active play. A full multi-room run, production models, audio, account sync, purchases and Warline integration are outside this prototype.
 
 Drag with the left thumb to move and the right thumb to aim horizontally and vertically. Auto casting is on by default for touch. In manual mode, hold CAST to attack. Tap the sun to cast Nova. At each level, choose damage, attack speed or a heal that also restores Nova. The upper right button pauses the run. Returning from the background requires a tap to resume. The best elimination count is local.
 
@@ -8,9 +8,20 @@ The long west ramp and short east ramp lead to the gallery. Follow the paired ch
 
 Holding high ground draws a west rush, then a rush from both sides. Lit gateposts and chevrons mark each entrance. The HUD names each gate and points toward it relative to your view. A down arrow means behind you. Rush Hounds glow orange. Reduced motion keeps the warning lights steady.
 
+### Fighters
+
+Choose on the title screen by tapping a card or pressing 1–4. The choice is saved on the device and applies from the next run.
+
+| Fighter | Health | Speed | Trait |
+| --- | --- | --- | --- |
+| Ranger | 100 | 4.4 | Balanced, no modifier |
+| Bulwark | 145 | 3.96 | Takes 12% less damage |
+| Vector | 85 | 5.28 | Every sixth shot deals double damage |
+| Patch | 110 | 4.4 | Regenerates 0.5 health per second |
+
 ### Pyre glove and comfort settings
 
-Click or tap the rows on the title or pause screen to cycle casting mode, look speed, brightness and motion. On desktop, keys 1–4 also cycle the four settings in order. During the upgrade draft, 1–3 choose an augment. Unreal saves the choices on the device. Reduced motion removes walking bob and upgrade spirals, softens the damage tint and reduces glove movement.
+Open Settings on the title screen, or pause, then click or tap a row to cycle casting mode, look speed, brightness and motion. While the rows are visible, keys 1–4 cycle them in order. During the upgrade draft, 1–3 choose an augment. Unreal saves the choices on the device. Reduced motion removes walking bob and upgrade spirals, softens the damage tint and reduces glove movement.
 
 The glove curls and reopens when you choose an augment. Ember Core adds an orange mark, Overdrive a blue one and Field Patch a gold one. The crest on the back of the hand grows with the first three upgrades. A new run clears the marks and keeps your settings.
 
@@ -25,6 +36,7 @@ With the editor build below installed, double-click **Play Scourge.command** in 
 | Look around | Move the mouse on both axes |
 | Cast | Left click or hold. Select Auto in Settings for automatic casting. |
 | Cast Nova | Space or right click |
+| Choose a fighter on the title | 1, 2, 3, 4 or click a card |
 | Choose an upgrade | 1, 2, 3 or click a card |
 | Pause and release the cursor | Escape |
 | Quit | Command-Q |
@@ -44,13 +56,25 @@ Tools/unreal.sh cook
 Tools/unreal.sh stage
 ```
 
-The editor step builds ScourgeEditor, imports the existing Host mesh and texture, generates lower-detail meshes and builds the two materials from `Shaders/`. Repeat it after code or shader changes. It skips the material pass, and the editor launch that pass needs, until a shader or `Tools/material.py` changes. Delete `Content/Host` after replacing the Host model. The foundry and gauntlet use procedural geometry, projected reflections and painted lighting. All three enemy types share the same sculpt with different proportions and shader-driven poses. They still need a skeletal rig and authored animation.
+The editor step builds ScourgeEditor, imports the existing Host mesh and texture, generates lower-detail meshes, imports the logo and fighter portraits from `packages/assets/masters/ui/scourge-survivors-v01` and builds the two materials from `Shaders/`. Repeat it after code or shader changes. It skips the material pass, and the editor launch that pass needs, until a shader or `Tools/material.py` changes. Delete `Content/Host` after replacing the Host model. The foundry and gauntlet use procedural geometry, projected reflections and painted lighting. All three enemy types share the same sculpt with different proportions and shader-driven poses. They still need a skeletal rig and authored animation.
 
 `Scourge.uproject` turns off the engine's default plugins and lists the few the game uses, because loading them took most of the launch. Add a plugin there before relying on it. The first Host import enables Interchange from the command line.
 
 The smoke step runs a standalone editor game with the touch HUD, enters the arena, turns and checks a frame under Saved/Screenshots. The desktop step injects keyboard and mouse events through the player controller and verifies movement, both look axes, manual casting, Nova, pause, cursor state and upgrade selection. To inspect the animations, launch the standalone editor game with `-PyreCapture`. It grants XP twice to trigger the draft and writes 151 sequential frames to Saved/Screenshots, starting with the title. This scripted recording is independent of the player's saved settings and best score.
 
-The iOS step builds an **unsigned** ARM64 development target and verifies its bundle identifier. The cook step compiles iOS shaders and prepares assets for the Entry map. The stage step assembles development content under Saved/StagedBuilds. Run these steps sequentially so SDK validation can acquire the Unreal build lock. To deploy, select the appropriate Apple team and a registered identifier in the Xcode project settings, cook and package for iOS in Unreal, then install the signed development build on the test phone. The simulator preview has its own identifier and save data. Never commit signing assets or generated build output.
+The iOS step builds an **unsigned** ARM64 development target and verifies its bundle identifier. The cook step compiles iOS shaders and prepares assets for the Entry map. The stage step assembles development content under Saved/StagedBuilds. Run these steps sequentially so SDK validation can acquire the Unreal build lock. The simulator preview has its own identifier and save data. The app icon and launch screen live in `Build/IOS/Resources`.
+
+## TestFlight
+
+Sign in to the Apple team in Xcode's Accounts settings, and create the app record for `com.deadrot.scourgesurvivors` in App Store Connect once. Then:
+
+```sh
+export APPLE_TEAM_ID=<team id>
+Tools/unreal.sh archive
+Tools/unreal.sh testflight
+```
+
+The archive step builds, cooks and packages a signed Shipping archive under Saved/Archives, then checks its identifier and signature. The testflight step uploads that archive for internal testing and lets Xcode pick the next build number. Xcode manages the certificate and profile. Never commit signing assets or generated build output.
 
 ## Capture the two levels
 
