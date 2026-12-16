@@ -41,14 +41,24 @@ class AScourgeHUD : public AHUD {
     bool MouseCaptured = true;
     ashgate::FieldUI UI;
     ashgate::Mesh Geometry;
+    TArray<FVector> Positions;
+    TArray<FColor> Colors;
 #if WITH_EDITOR
     int32 InputFrame = 0;
     bool DesktopPassed = false;
     void TestDesktopInput();
     void CaptureGlove();
 #endif
+#if !UE_BUILD_SHIPPING
+    // -ScourgeBench plays one scripted run and records it with the CSV profiler.
+    bool Bench = false;
+    int32 BenchFrames = 0;
+    void Benchmark();
+#endif
     bool Captured = false;
     int32 Best = 0;
+    bool BestChanged = false;
+    void SaveBest();
     float Scale = 1;
     void Suspend();
     void Press(ETouchIndex::Type Finger, FVector Location);

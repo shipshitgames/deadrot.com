@@ -16,8 +16,10 @@
 #include "Misc/App.h"
 #include "Misc/CoreDelegates.h"
 #include "ProceduralMeshComponent.h"
+#include "ProfilingDebugging/CsvProfiler.h"
 
 IMPLEMENT_PRIMARY_GAME_MODULE(FDefaultGameModuleImpl, Scourge, "Scourge");
+CSV_DEFINE_CATEGORY(Scourge, true);
 
 namespace {
 FVector InWorld(ashgate::Point P) {
@@ -39,20 +41,31 @@ FColor Pigment(const ashgate::Vertex &V) {
     auto C = V.color;
     return FLinearColor(C.x, C.y, C.z).ToFColor(false);
 }
-void Submit(UProceduralMeshComponent &Component, const ashgate::Mesh &Mesh) {
-    TArray<FVector> Positions;
-    TArray<FColor> Colors;
-    const int32 Count = static_cast<int32>(Mesh.size());
-    Positions.Reserve(Count);
-    Colors.Reserve(Count);
+// A new vertex count recreates the section and its render proxy. Spare vertices
+// collapse onto one point, so hosts and effects can come and go within a section.
+void Submit(UProceduralMeshComponent &Component, const ashgate::Mesh &Mesh, TArray<FVector> &Positions,
+            TArray<FColor> &Colors) {
+    CSV_SCOPED_TIMING_STAT(Scourge, Submit);
+    constexpr int32 Bucket = 1536; // whole triangles
+    const int32 Used = static_cast<int32>(Mesh.size());
+    const auto *Section = Component.GetProcMeshSection(0);
+    const int32 Held = Section ? Section->ProcVertexBuffer.Num() : 0;
+    const bool Fits = Held >= Used && Held - Used < 2 * Bucket;
+    const int32 Count = Fits ? Held : FMath::DivideAndRoundUp(Used, Bucket) * Bucket;
+    Positions.Reset(Count);
+    Colors.Reset(Count);
     for (const auto &V : Mesh) {
         Positions.Add(InWorld(V.p));
         Colors.Add(Pigment(V));
     }
-    const auto *Section = Component.GetProcMeshSection(0);
-    if (Section && Section->ProcVertexBuffer.Num() == Count) {
+    const FVector Spare = Positions[0];
+    while (Positions.Num() < Count)
+        Positions.Add(Spare);
+    Colors.SetNumZeroed(Count);
+    if (Fits) {
         Component.UpdateMeshSection(0, Positions, {}, {}, Colors, {});
     } else {
+        CSV_CUSTOM_STAT(Scourge, SectionRebuilds, 1, ECsvCustomStatOp::Accumulate);
         TArray<int32> Indices;
         Indices.Reserve(Count);
         for (int32 I = 0; I < Count; ++I)
@@ -90,7 +103,7 @@ void AScourgeHUD::BeginPlay() {
     ashgate::Mesh Stage;
     ashgate::foundry(Stage);
     AddSky(Stage);
-    Submit(*MakeMesh(), Stage);
+    Submit(*MakeMesh(), Stage, Positions, Colors);
     Characters = MakeMesh();
     auto *Model = LoadObject<UStaticMesh>(
         nullptr, TEXT("/Game/Host/scourge-host/StaticMeshes/scourge-host.scourge-host"));
@@ -109,7 +122,13 @@ void AScourgeHUD::BeginPlay() {
     }
 #if PLATFORM_DESKTOP
     UI.desktop = !FParse::Param(FCommandLine::Get(), TEXT("AshgateSmoke"));
-    SyncCursor();
+#if !UE_BUILD_SHIPPING
+    Bench = FParse::Param(FCommandLine::Get(), TEXT("ScourgeBench"));
+    if (Bench)
+        Best = 0;
+    else
+#endif
+        SyncCursor();
 #endif
 #if WITH_EDITOR
     AutomatedRun = FParse::Param(FCommandLine::Get(), TEXT("AshgateSmoke")) ||
@@ -117,7 +136,12 @@ void AScourgeHUD::BeginPlay() {
                    FParse::Param(FCommandLine::Get(), TEXT("PyreCapture"));
 #endif
     Run.options.automatic = !UI.desktop;
-    if (!AutomatedRun) {
+    bool OwnOptions = AutomatedRun;
+#if !UE_BUILD_SHIPPING
+    if (Bench)
+        OwnOptions = Run.options.automatic = true;
+#endif
+    if (!OwnOptions) {
         GConfig->GetBool(TEXT("Ashgate"), TEXT("AutoCast"), Run.options.automatic, GGameUserSettingsIni);
         GConfig->GetBool(TEXT("Ashgate"), TEXT("ReducedMotion"), Run.options.reducedMotion,
                          GGameUserSettingsIni);
@@ -140,6 +164,7 @@ void AScourgeHUD::EndPlay(const EEndPlayReason::Type Reason) {
     FCoreDelegates::ApplicationWillEnterBackgroundDelegate.RemoveAll(this);
     if (IsValid(Camera))
         Camera->Destroy();
+    SaveBest();
     Super::EndPlay(Reason);
 }
 void AScourgeHUD::SaveOptions() {
@@ -153,9 +178,26 @@ void AScourgeHUD::SaveOptions() {
     GConfig->SetInt(TEXT("Ashgate"), TEXT("Sensitivity"), SavedOptions.sensitivity, GGameUserSettingsIni);
     GConfig->Flush(false, GGameUserSettingsIni);
 }
+// Writing the file blocks the game thread, so a run saves once when it stops.
+void AScourgeHUD::SaveBest() {
+#if !UE_BUILD_SHIPPING
+    if (Bench)
+        return;
+#endif
+    if (!BestChanged)
+        return;
+    BestChanged = false;
+    GConfig->SetInt(TEXT("Ashgate"), TEXT("Best"), Best, GGameUserSettingsIni);
+    GConfig->Flush(false, GGameUserSettingsIni);
+}
 void AScourgeHUD::Suspend() {
+#if !UE_BUILD_SHIPPING
+    if (Bench)
+        return;
+#endif
     UI.cancel(Run);
     Run.pause();
+    SaveBest();
 }
 void AScourgeHUD::Press(ETouchIndex::Type Finger, FVector Location) {
     UI.press(Run, Finger, {float(Location.X / Scale), float(Location.Y / Scale)});
@@ -188,8 +230,11 @@ void AScourgeHUD::UpdateView() {
                                              FVector3f(E.gait, E.hit / .12f, Hound ? -1.f - Attack : Attack));
         Part->SetCustomPrimitiveDataVector3f(4, FVector3f(E.movement, std::sin(Run.time * 3.1f + I), 0));
     }
-    ashgate::actors(Geometry, Run, true);
-    Submit(*Characters, Geometry);
+    {
+        CSV_SCOPED_TIMING_STAT(Scourge, Actors);
+        ashgate::actors(Geometry, Run, true);
+    }
+    Submit(*Characters, Geometry, Positions, Colors);
 }
 void AScourgeHUD::SyncCursor() {
     bool Capture = Run.phase == ashgate::Phase::Running;
@@ -332,6 +377,48 @@ void AScourgeHUD::TestDesktopInput() {
     }
 }
 #endif
+#if !UE_BUILD_SHIPPING
+// Plays the run from Tests/RunTests.cpp. Add -benchmark -fps=60 for one fixed step
+// per frame, so two builds render the same frames and their captures line up.
+void AScourgeHUD::Benchmark() {
+    using ashgate::Phase;
+    if (Run.phase == Phase::Ready) {
+        UE_LOG(LogTemp, Display, TEXT("Bench start %.3f"), FPlatformTime::Seconds() - GStartTime);
+        Run.start();
+        FCsvProfiler::Get()->OnCSVProfileFinished().AddLambda([](const FString &File) {
+            UE_LOG(LogTemp, Display, TEXT("Bench capture %s"), *File);
+            FPlatformMisc::RequestExit(false);
+        });
+        FCsvProfiler::Get()->BeginCapture();
+        return;
+    }
+    if (++BenchFrames == 1)
+        UE_LOG(LogTemp, Display, TEXT("Bench first frame %.3f"), FPlatformTime::Seconds() - GStartTime);
+    if (Run.phase == Phase::Draft)
+        Run.choose(0);
+    if (Run.phase != Phase::Running) {
+        if (FCsvProfiler::IsCapturing() && !FCsvProfiler::Get()->IsEndCapturePending()) {
+            UE_LOG(LogTemp, Display, TEXT("Bench end frames=%d time=%.3f kills=%d phase=%d"), BenchFrames,
+                   Run.time, Run.kills, int32(Run.phase));
+            FCsvProfiler::Get()->EndCapture();
+        }
+        return;
+    }
+    float Nearest = 100;
+    for (const auto &E : Run.enemies) {
+        auto Delta = E.position - Run.player;
+        if (E.alive() && Delta.length() < Nearest) {
+            Run.yaw = std::atan2(Delta.x, Delta.y);
+            Nearest = Delta.length();
+        }
+    }
+    if (Nearest < 3)
+        Run.nova();
+    if (FParse::Param(FCommandLine::Get(), TEXT("BenchShots")) && BenchFrames % 240 == 60)
+        FScreenshotRequest::RequestScreenshot(FString::Printf(TEXT("Bench%04d.png"), BenchFrames), true,
+                                              false);
+}
+#endif
 void AScourgeHUD::Tick(float DeltaSeconds) {
     Super::Tick(DeltaSeconds);
 #if WITH_EDITOR
@@ -342,7 +429,12 @@ void AScourgeHUD::Tick(float DeltaSeconds) {
         return;
     }
 #endif
-    if (UI.desktop && Characters) {
+#if !UE_BUILD_SHIPPING
+    if (Bench && Characters)
+        Benchmark();
+    else
+#endif
+        if (UI.desktop && Characters) {
         DesktopInput();
         SyncCursor();
     }
@@ -384,7 +476,10 @@ void AScourgeHUD::Tick(float DeltaSeconds) {
     Run.advance(DeltaSeconds);
     if (Run.phase != ashgate::Phase::Running) {
         UI.cancel(Run);
-        SyncCursor();
+#if !UE_BUILD_SHIPPING
+        if (!Bench)
+#endif
+            SyncCursor();
     }
 #if WITH_EDITOR
     if (AutomatedRun) {
@@ -394,13 +489,15 @@ void AScourgeHUD::Tick(float DeltaSeconds) {
 #endif
     if (Run.kills > Best) {
         Best = Run.kills;
-        GConfig->SetInt(TEXT("Ashgate"), TEXT("Best"), Best, GGameUserSettingsIni);
-        GConfig->Flush(false, GGameUserSettingsIni);
+        BestChanged = true;
     }
+    if (Run.phase != ashgate::Phase::Running)
+        SaveBest();
     UpdateView();
 }
 void AScourgeHUD::DrawHUD() {
     Super::DrawHUD();
+    CSV_SCOPED_TIMING_STAT(Scourge, DrawHUD);
     if (!Canvas || !Camera || !Canvas->SizeY)
         return;
     Scale = Canvas->SizeY / 390.f;

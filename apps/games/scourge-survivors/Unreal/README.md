@@ -40,11 +40,25 @@ Tools/unreal.sh cook
 Tools/unreal.sh stage
 ```
 
-The editor step builds ScourgeEditor, imports the existing Host mesh and texture, generates lower-detail meshes and builds the two materials from `Shaders/`. Repeat it after code or shader changes. The foundry and gauntlet use procedural geometry, projected reflections and painted lighting. All three enemy types share the same sculpt with different proportions and shader-driven poses. They still need a skeletal rig and authored animation.
+The editor step builds ScourgeEditor, imports the existing Host mesh and texture, generates lower-detail meshes and builds the two materials from `Shaders/`. Repeat it after code or shader changes. It skips the material pass, and the editor launch that pass needs, until a shader or `Tools/material.py` changes. Delete `Content/Host` after replacing the Host model. The foundry and gauntlet use procedural geometry, projected reflections and painted lighting. All three enemy types share the same sculpt with different proportions and shader-driven poses. They still need a skeletal rig and authored animation.
+
+`Scourge.uproject` turns off the engine's default plugins and lists the few the game uses, because loading them took most of the launch. Add a plugin there before relying on it. The first Host import enables Interchange from the command line.
 
 The smoke step runs a standalone editor game with the touch HUD, enters the arena, turns and checks a frame under Saved/Screenshots. The desktop step injects keyboard and mouse events through the player controller and verifies movement, both look axes, manual casting, Nova, pause, cursor state and upgrade selection. To inspect the animations, launch the standalone editor game with `-PyreCapture`. It grants XP twice to trigger the draft and writes 151 sequential frames to Saved/Screenshots, starting with the title. This scripted recording is independent of the player's saved settings and best score.
 
 The iOS step builds an **unsigned** ARM64 development target and verifies its bundle identifier. The cook step compiles iOS shaders and prepares assets for the Entry map. The stage step assembles development content under Saved/StagedBuilds. Run these steps sequentially so SDK validation can acquire the Unreal build lock. To deploy, select the appropriate Apple team and a registered identifier in the Xcode project settings, cook and package for iOS in Unreal, then install the signed development build on the test phone. The simulator preview has its own identifier and save data. Never commit signing assets or generated build output.
+
+## Measure performance
+
+Run a Development build with `-ScourgeBench` to play a scripted 34 second run, record it with the CSV profiler under Saved/Profiling/CSV and quit. Use the same window size for every run.
+
+```sh
+"/Users/Shared/Epic Games/UE_5.9/Engine/Binaries/Mac/UnrealEditor.app/Contents/MacOS/UnrealEditor" \
+  "$PWD/Scourge.uproject" -game -windowed -ResX=1600 -ResY=800 -unattended -nosound \
+  -ScourgeBench -csvGpuStats -benchmark -fps=60
+```
+
+`-benchmark -fps=60` advances one fixed step per frame, so two builds draw the same frames. Leave it out to measure real-time pacing. The `Scourge` columns cover character geometry, mesh submission, the HUD and section rebuilds. `-BenchShots` saves a frame every four seconds and affects timing. The log reports startup time as `Bench start` and `Bench first frame`.
 
 ## Fast iPhone Simulator preview
 
