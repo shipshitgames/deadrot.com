@@ -193,6 +193,9 @@ void combat() {
     assert(!clearLine({{0, 6}, 3.9f}, {{0, 6}, 1.1f}));
     assert(clearLine({{0, 9}, 2.59f}, {{0, 3}, 2.59f}));
     assert(!clearLine({{0, 9}, 3.85f}, {{0, 3}, 1.1f}));
+    // The piers close both ends of the passage below the gallery.
+    assert(!clearLine({{-8.5f, 6.6f}, 1}, {{-4, 6.6f}, 1}));
+    assert(!clearLine({{4, 6.6f}, 1}, {{8.5f, 6.6f}, 1}));
     // Visible, but outside a sphere of radius 5.5.
     Run r = quiet({{0, 5.9f}, upper});
     r.enemies[0] = {{0, .7f}, Host::Ripper, 6};
@@ -385,6 +388,39 @@ void crowds() {
         }
     }
 }
+void arrivals() {
+    // A rush keeps its announced gate, even for a player on the ramp beside it.
+    for (int side : {0, 1}) {
+        auto ramp = map.ramps[side];
+        float x = side ? ramp.right - radius : ramp.left + radius;
+        float y = side ? ramp.bottom + .01f : 0;
+        Run r = quiet({{x, y}, map.slope(ramp, y)});
+        r.hp = 10000;
+        r.rushes = side;
+        r.nextRush = 0;
+        wait(r, 1.2f);
+        assert(!r.rushes || side);
+        while (r.rushes == side)
+            r.advance(Run::step);
+        int count[2] = {};
+        for (auto &e : r.enemies)
+            if (e.rush) {
+                ++count[e.via];
+                assert((e.position - map.gates[e.via ? East : West].center).length() < 2);
+            }
+        assert(count[0] == 2 && count[1] == 2 * side);
+    }
+    // Each planned arrival climbs its own ramp, also when the other is nearer.
+    for (int side : {0, 1}) {
+        Run r = quiet({{side ? -7.f : 7.f, 7}, upper});
+        auto &e = r.enemies[0];
+        e = {{side ? -2.f : 2.f, -6}, Host::Hound, 100};
+        e.via = side;
+        while (!e.feet && r.hp == 100)
+            r.advance(Run::step);
+        assert(e.feet > 0 && (e.position.x > 0) == bool(side));
+    }
+}
 void spawns() {
     for (auto gate : map.gates) {
         Run r = quiet({gate.center, 0});
@@ -472,8 +508,15 @@ void pressure() {
                 hp += camper.hp;
             }
             std::printf("Held (%g,%g) with upgrade %d: %d HP on average\n", post.x, post.y, upgrade, hp / 9);
-            assert(hp / 9 <= (feet == upper ? 30 : 60));
+            assert(hp / 9 <= 30);
         }
+        // No spot along either ramp may be a safe post.
+        for (auto ramp : map.ramps)
+            for (float x = ramp.left + .35f; x < ramp.right - radius; x += .5f)
+                for (float y = ramp.bottom + .5f; y < ramp.top; y += .6f) {
+                    Run camper = fight({{x, y}, map.slope(ramp, y)}, upgrade);
+                    assert(camper.phase == Phase::Lost);
+                }
     }
 }
 void stall() {
@@ -529,6 +572,7 @@ int main() {
     routing();
     crowds();
     flank();
+    arrivals();
     spawns();
     pressure();
     stall();

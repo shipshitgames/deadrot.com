@@ -26,11 +26,10 @@ bool inReach(const Run &r, const Enemy &e) {
 } // namespace
 Enemy *Run::spawn(maps::GateId gate, Host type, int slot, int via) {
     Vec pos = arena.gates[gate].spawn(slot);
-    if ((pos - player).length() < 4) {
-        if (via >= 0)
-            return nullptr; // A warned rush may cancel, never relocate unannounced.
+    // A planned arrival keeps its gate. Its warning covers the 3.3 m that
+    // remain at the closest ramp post, which must not cancel the rush.
+    if (via < 0 && (pos - player).length() < 4)
         pos = arena.gates[(gate + 2) % 4].spawn(slot);
-    }
     for (auto &e : enemies)
         if (!e.alive()) {
             e = {pos, type, type == Host::Crown ? bossHealth : type == Host::Hound ? 3 : 6,
@@ -195,7 +194,7 @@ void Run::rush() {
             if (!pack)
                 spawn(maps::South, Host::Ripper, slot, 1);
         warning = {1.25f, rushes > 0};
-        nextRush = time + 6;
+        nextRush = time + 5;
     }
 }
 void Run::pursue(Enemy &e) {

@@ -48,6 +48,7 @@ class AScourgeHUD : public AHUD {
     bool DesktopPassed = false;
     void TestDesktopInput();
     void CaptureGlove();
+    void CaptureMap();
 #endif
 #if !UE_BUILD_SHIPPING
     // -ScourgeBench plays one scripted run and records it with the CSV profiler.

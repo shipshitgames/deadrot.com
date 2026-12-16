@@ -50,6 +50,23 @@ void FieldUI::layout(const Run &r, int best) {
                     rect(mid - 70, 46, 140, 4, 0x242123);
                     rect(mid - 70, 46, 140 * float(e.health) / Run::bossHealth, 4, 0xbaff24);
                 }
+        if (r.warning.remaining > 0) {
+            // Gate bearings rotate with the camera. Down means behind the player.
+            auto warn = [&](maps::GateId id, float x, const char *name) {
+                Vec d = (maps::foundryMap.gates[id].center - r.player).unit();
+                Vec bearing{d.dot(r.facing().right()), -d.dot(r.facing())};
+                Vec center{x - 38, 70};
+                rect(x - 53, 58, 106, 24, black, .94f);
+                rect(x - 53, 80, 106, 2, orange);
+                label(x + 10, 70, 13, name, white, middle);
+                line(center - bearing * 7, center + bearing * 7, orange);
+                for (float side : {-1.f, 1.f})
+                    line(center + bearing * 7, center + bearing.right() * (side * 5), orange);
+            };
+            warn(maps::West, mid - (r.warning.pincer ? 55 : 0), "WEST RUSH");
+            if (r.warning.pincer)
+                warn(maps::East, mid + 55, "EAST RUSH");
+        }
         rect(b - 111, 19, 111, 19, black, .44f);
         label(b - 76, 29, 11, number(r.kills) + (r.kills == 1 ? "   KILL" : "   KILLS"), white, middle);
         rect(b - 41, 23, 1, 11, white, .4f);
