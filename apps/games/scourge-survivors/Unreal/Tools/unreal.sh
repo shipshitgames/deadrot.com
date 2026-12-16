@@ -14,11 +14,26 @@ fi
 case "${1:-editor}" in
     editor)
         "$build" ScourgeEditor Mac Development -Project="$project" -WaitMutex -NoHotReload
-        mkdir -p Content
+        mkdir -p Content Intermediate
+        host=Content/Host/scourge-host
+        # Booting the editor costs far more than the materials, so skip unchanged ones.
+        stamp="$(cat Shaders/*.ush Tools/material.py "$engine/Build/Build.version" | shasum -a 256)"
+        if [[ "$stamp" == "$(cat Intermediate/material.sha256 2>/dev/null)" && -s Content/M_Ashgate.uasset &&
+            -s Content/M_Host.uasset && -s $host/StaticMeshes/scourge-host.uasset ]]; then
+            echo "Materials unchanged"
+            exit
+        fi
+        rm -f Intermediate/material.sha256
+        # Only the first import needs Interchange and its forty dependent plugins.
+        plugins=()
+        if [[ ! -s $host/StaticMeshes/scourge-host.uasset || -e $host/Materials/Material_001.uasset ]]; then
+            plugins=(-EnablePlugins=Interchange,InterchangeEditor)
+        fi
         "$editor" "$project" -unattended -nosplash -nop4 -NullRHI -run=pythonscript \
-            -script="$PWD/Tools/material.py" -stdout
+            -script="$PWD/Tools/material.py" ${plugins[@]+"${plugins[@]}"} -stdout
         test -s Content/M_Ashgate.uasset
         test -s Content/M_Host.uasset
+        echo "$stamp" > Intermediate/material.sha256
         ;;
     play)
         if [[ ! -s Content/M_Ashgate.uasset || ! -s Content/M_Host.uasset || ! -s Binaries/Mac/libUnrealEditor-Scourge.dylib ]]; then

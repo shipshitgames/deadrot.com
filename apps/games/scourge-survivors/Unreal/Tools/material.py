@@ -104,4 +104,15 @@ save(host, shader(host, "Chitin.ush", Pose=pose,
                   Surface=expression(host, ue.MaterialExpressionPixelNormalWS),
                   Place=expression(host, ue.MaterialExpressionWorldPosition),
                   Viewer=expression(host, ue.MaterialExpressionCameraPositionWS)))
+
+# The imported material needs the Interchange plugin and cooks two unused 4K maps.
+imported = host_root + "Materials/Material_001"
+if assets.does_asset_exist(imported):
+    mesh.set_material(0, host)
+    if not assets.save_loaded_asset(mesh, False):
+        raise RuntimeError("Cannot save the Scourge Host")
+    for unused in (imported, host_root + "Textures/texture_pbr_20250901_normal",
+                   host_root + "Textures/texture_pbr_20250901_metallic-texture_pbr_20250901_roughness"):
+        if not assets.delete_asset(unused):
+            raise RuntimeError("Cannot delete " + unused)
 ue.log("Ashgate materials ready")

@@ -2,9 +2,16 @@
     "FileVersion": 3,
     "EngineAssociation": "5.9",
     "Modules": [{"Name": "Scourge", "Type": "Runtime", "LoadingPhase": "Default"}],
+    "DisableEnginePluginsByDefault": true,
     "Plugins": [
-        {"Name": "AndroidFileServer", "Enabled": false},
+        {"Name": "ACLPlugin", "Enabled": true},
+        {"Name": "Cascade", "Enabled": true},
+        {"Name": "EnhancedInput", "Enabled": true},
+        {"Name": "ExampleDeviceProfileSelector", "Enabled": true},
+        {"Name": "IOSDeviceProfileSelector", "Enabled": true},
         {"Name": "ProceduralMeshComponent", "Enabled": true},
-        {"Name": "PythonScriptPlugin", "Enabled": true, "TargetAllowList": ["Editor"]}
+        {"Name": "EditorScriptingUtilities", "Enabled": true, "TargetAllowList": ["Editor"]},
+        {"Name": "PythonScriptPlugin", "Enabled": true, "TargetAllowList": ["Editor"]},
+        {"Name": "SequencerScripting", "Enabled": true, "TargetAllowList": ["Editor"]}
     ]
 }
