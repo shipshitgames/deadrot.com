@@ -1,0 +1,13 @@
+/Binaries/
+/DerivedDataCache/
+/Intermediate/
+/Saved/
+/.vs/
+/*.xcworkspace
+/*.xcodeproj
+/IOSPreview/*.xcodeproj
+/Build/IOS/UBTGenerated/
+/Build/IOS/Unreal.PackageVersionCounter
+/Content/Developers/
+/Content/Collections/
+/Content/M_Ashgate.uasset
