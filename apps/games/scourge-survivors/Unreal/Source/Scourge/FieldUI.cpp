@@ -26,20 +26,19 @@ void FieldUI::layout(const Run &r, int best) {
         if (r.damageFlash > 0)
             rect(0, 0, width, 390, red, r.damageFlash * .45f);
         // Keep the arena visible. Health and progress are anchored to the margins.
-        rect(l, 19, 146, 26, black, .65f);
-        label(l + 7, 32, 14, number(r.hp), white);
-        for (int i = 0; i < 10; i++) {
-            rect(l + 38 + 10 * i, 29, 8, 6, 0x513233);
-            rect(l + 38 + 10 * i, 29, 8 * std::clamp((r.hp - i * 10) / 10.f, 0.f, 1.f), 6,
-                 r.hp < 30 ? red : orange);
+        for (int i = 0; i < 5; i++) {
+            rect(l + 21 * i - 1, 25, 21, 7, black, .65f);
+            rect(l + 21 * i, 26, 19 * std::clamp((r.hp - i * 20) / 20.f, 0.f, 1.f), 5,
+                 r.hp < 30 ? red : 0xff5018 + i * 0x000e00);
         }
-        rect(l, 46, 146, 2, black, .72f);
-        rect(l, 46, 146 * std::min(1.f, float(r.xp) / r.required()), 2, white);
+        label(l + 111, 29, 15, number(r.hp), white);
+        rect(l, 35, 103, 1, black, .55f);
+        rect(l, 35, 103 * std::min(1.f, float(r.xp) / r.required()), 1, white);
         int seconds = int(r.time);
         std::string timer =
             number(seconds / 60) + ":" + (seconds % 60 < 10 ? "0" : "") + number(seconds % 60);
-        rect(mid - 70, 19, 140, 26, black, .64f);
-        label(mid, 32, 12,
+        rect(mid - 60, 19, 120, 19, black, .44f);
+        label(mid, 29, 11,
               r.wave == 3 ? "BREACH BOSS" : ("WAVE   0" + number(r.wave) + "     /     " + timer), white,
               middle);
         if (r.wave == 3)
@@ -48,39 +47,44 @@ void FieldUI::layout(const Run &r, int best) {
                     rect(mid - 70, 46, 140, 4, 0x242123);
                     rect(mid - 70, 46, 140 * float(e.health) / Run::bossHealth, 4, 0xbaff24);
                 }
-        rect(b - 124, 19, 124, 26, black, .65f);
-        label(b - 82, 32, 12, number(r.kills) + (r.kills == 1 ? "   KILL" : "   KILLS"), white, middle);
-        rect(b - 41, 25, 1, 14, white, .4f);
+        rect(b - 111, 19, 111, 19, black, .44f);
+        label(b - 76, 29, 11, number(r.kills) + (r.kills == 1 ? "   KILL" : "   KILLS"), white, middle);
+        rect(b - 41, 23, 1, 11, white, .4f);
         for (int j : {-1, 1})
-            rect(b - 22 + j * 4, 26, 4, 12, white);
+            rect(b - 22 + j * 4, 24, 3, 10, white);
         for (int j : {-1, 1}) {
             rect(mid + j * 10 - 3, 194, 6, 2, white);
             rect(mid - 1, 195 + j * 10 - 3, 2, 6, white);
         }
         circle({mid, 195}, 2, r.target() < 0 ? white : orange, 0);
-        Vec base = stick < 0 ? Vec{l + 53, 300} : home;
-        circle(base, 43, black, 0, .37f);
-        circle(base, 43, white, 1.3f, .6f);
-        circle(stick < 0 ? base : cursor, 18, white, 0, .33f);
-        circle(stick < 0 ? base : cursor, 18, white, 1.5f, .85f);
+        if (!desktop) {
+            Vec base = stick < 0 ? Vec{l + 53, 300} : home;
+            circle(base, 43, black, 0, .23f);
+            circle(base, 43, white, 1.f, .48f);
+            circle(stick < 0 ? base : cursor, 17, white, 1.15f, .8f);
+        }
         Vec nova{b - 44, 300};
-        circle(nova, 38, black, 0, .5f);
-        circle(nova, 37, r.recharge > 0 ? white : orange, 2, .95f);
-        if (r.recharge <= 0)
-            for (int j = 0; j < 12; j++) {
-                Vec dir = heading(j * .5235988f);
-                line(nova + dir * 11, nova + dir * (j % 3 ? 16 : 21), orange);
+        float radius = desktop ? 21.f : 31.f;
+        circle(nova, radius, black, 0, .41f);
+        circle(nova, radius, white, 1.2f, .75f);
+        if (r.recharge <= 0) {
+            for (int j = 0; j < 8; j++) {
+                Vec dir = heading(j * .785398f);
+                line(nova + dir * 8, nova + dir * (j % 2 ? 11 : 16), white, .92f);
             }
-        if (r.recharge <= 0)
-            circle(nova, 7, white, 2);
-        else
-            label(nova.x, nova.y, 21, number(int(std::ceil(r.recharge))), white, middle);
-        if (r.time < 3)
-            label(nova.x, 352, 11, "NOVA", white, middle);
+            circle(nova, 6, white, 1.5f);
+        } else
+            label(nova.x, nova.y, 18, number(int(std::ceil(r.recharge))), white, middle);
+        if (desktop)
+            label(nova.x, 332, 10, "SPACE", white, middle);
+        else if (r.time < 1.6f)
+            label(nova.x, 348, 11, "NOVA", white, middle);
 
         if (r.time < 1.6f && look < 0 && stick < 0) {
             rect(mid - 113, 326, 226, 28, black, .8f);
-            label(mid, 340, 11, "DRAG TO TURN    /    AUTO-FIRE", white, middle);
+            label(mid, 340, 11,
+                  desktop ? "MOUSE TO TURN    /    AUTO-FIRE" : "DRAG TO TURN    /    AUTO-FIRE", white,
+                  middle);
         }
         // A needle on the sight ring warns about threats outside the view.
         for (const auto &e : r.enemies)
@@ -122,7 +126,9 @@ void FieldUI::layout(const Run &r, int best) {
         label(l, 122, 48, "SCOURGE");
         label(l, 169, 48, "SURVIVORS", orange);
         label(l, 217, 14, "Hold the gate. Sever the Choir.");
-        label(l, 239, 12, "Move left thumb   /   Turn right thumb");
+        label(l, 239, 12,
+              desktop ? "WASD   Move     /     Mouse   Turn     /     Space   Nova"
+                      : "Move left thumb   /   Turn right thumb");
     } else {
         label(l, 130, 33,
               r.phase == Phase::Cleared ? "GATE HELD"
@@ -131,6 +137,8 @@ void FieldUI::layout(const Run &r, int best) {
         label(l, 173, 16, number(r.kills) + " KILLS     /     LV " + number(r.level), orange);
         label(l, 208, 13, "BEST    " + number(best) + " KILLS");
     }
+    if (desktop)
+        label(l, 343, 11, "ENTER   Play     /     ESC   Pause     /     1   2   3   Upgrade");
     rect(l, 274, 237, 50, orange);
     label(l + 118, 299, 17,
           r.phase == Phase::Ready    ? "ENTER ASHGATE"

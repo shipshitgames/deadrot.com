@@ -55,7 +55,19 @@ void checkGeometry() {
     r.advance(.05f);
     actors(m, r);
     valid();
+    const auto fullSize = m.size();
+    actors(m, r, true);
+    valid();
+    assert(m.size() < fullSize);
     FieldUI ui;
+    ui.desktop = true;
+    ui.layout(r, 0);
+    for (const auto &item : ui.items)
+        assert(item.kind != Element::Circle || item.w < 40);
+    ui.desktop = false;
+    ui.layout(r, 0);
+    assert(std::any_of(ui.items.begin(), ui.items.end(),
+                       [](const Item &item) { return item.kind == Element::Circle && item.w >= 40; }));
     for (Phase phase :
          {Phase::Ready, Phase::Running, Phase::Draft, Phase::Lost, Phase::Cleared, Phase::Paused}) {
         r.phase = phase;

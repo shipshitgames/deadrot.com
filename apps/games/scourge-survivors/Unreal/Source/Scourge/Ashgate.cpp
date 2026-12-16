@@ -63,97 +63,142 @@ struct Brush {
         }
     }
 };
-void gate(Brush &g) {
-    // Work bays with recessed vents, hazard strips, trusses and hot seams.
-    g.box({0, 13.2f, 3.8f}, {26, 1, 7.6f}, 0x211c26);
-    for (int s : {-1, 1}) {
-        float x = float(s);
-        for (int i = 0; i < 3; i++) {
-            float bay = x * (5.6f + 3.1f * i);
-            g.box({bay, 12.55f, 3}, {2.92f, .65f, 6}, 0x43333a);
-            g.box({bay, 12.17f, 2.95f}, {2.6f, .2f, 4.6f}, ink);
-            for (int j = 0; j < 10; j++)
-                g.box({bay, 12.03f, 1.1f + .38f * j}, {2.4f, .12f, .17f}, j == 9 ? flare : 0x49353b);
-            g.box({bay, 12, 5.75f}, {2.85f, .28f, .1f}, ochre);
-            g.rod({bay - 1.42f, 11.93f, .2f}, {bay - 1.42f, 11.93f, 7.2f}, .18f, .18f, steel);
-        }
-        g.box({x * 3.4f, 12.05f, 4.1f}, {1.35f, 1.5f, 8.2f}, steel);
-        g.box({x * 3.4f, 11.26f, 3.6f}, {.93f, .12f, 7.2f}, ink);
-        g.box({x * 3.4f, 11.18f, 3.7f}, {.16f, .1f, 6.6f}, flare);
-        for (int i = 0; i < 6; i++)
-            g.box({x * 3.4f, 11.08f, 1.45f * i}, {1.48f, .5f, .28f}, 0x553832);
-        g.rod({x * 2.85f, 11.45f, 3.7f}, {x * 1.52f, 11.45f, 5.3f}, .54f, .54f, 0x762619);
-        g.rod({x * 2.69f, 11.08f, 3.65f}, {x * 1.44f, 11.08f, 5.15f}, .07f, .07f, light);
-        g.box({x * 2.69f, 11.06f, 1.83f}, {.13f, .12f, 3.7f}, light);
-        g.box({x * 6.4f, 12.5f, 7.2f}, {4.2f, .6f, 2.4f}, ink);
-        for (int k = 0; k < 8; k++)
-            g.box({x * (4.75f + k * .45f), 12.14f, 7.3f}, {.27f, .04f, 1.58f}, k % 3 ? 0xff5420 : 0x82240d);
-        for (int i = 0; i < 4; i++) {
-            float px = x * (5.f + 2.6f * i), top = 10.4f + float((i * 3 + s + 6) % 5);
-            g.rod({px, 16, 5}, {px, 16, top}, 1.06f, .64f, 0x31222a, 10);
-            g.rod({px, 16, top - .78f}, {px, 16, top - .53f}, .75f, .75f, flare);
-            g.rod({px, 16, top - .27f}, {px, 16, top}, .85f, .85f, ink);
-        }
-        for (int k = 0; k < 2; k++) {
-            Point prev{0, 12, 8.5f};
-            for (int j = 1; j <= 16; j++) {
-                float h = j / 16.f;
-                Point next{x * 13 * h, 12 - .9f * std::sin(h * 3.14f),
-                           8.5f + (3 + k) * h - (3.5f - k) * std::sin(3.14f * h)};
-                g.rod(prev, next, .044f, .044f, ink, 4);
-                prev = next;
-            }
-        }
-        for (int i = 0; i < 7; i++) {
-            float xx = x * (3.25f + i * 1.26f);
-            g.face({xx, 10.43f, .014f}, {xx + x * .63f, 10.43f, .014f}, {xx + x * .14f, 11.1f, .014f},
-                   {xx - x * .49f, 11.1f, .014f}, 0xd68637);
+void railing(Brush &g, float left, float right, float depth, float height) {
+    for (float z : {height + .4f, height + .82f})
+        g.box({(left + right) * .5f, depth, z}, {right - left, .048f, .048f}, ink);
+    for (float x = left; x <= right; x += 1.25f)
+        g.box({x, depth, height + .43f}, {.058f, .058f, .86f}, steel);
+}
+
+void furnace(Brush &g, float x, float y, float h, float w) {
+    // Open ribs on the upper boiler expose the kiln from every approach.
+    g.rod({x, y, 0}, {x, y, h}, w, w * .8f, 0x382a2a, 12);
+    g.rod({x, y, h * .41f}, {x, y, h * .7f}, w * .98f, w * .94f, 0xff6821, 12);
+    for (int k = 0; k < 12; ++k) {
+        Vec dir = heading(k * tau / 12);
+        float a = x + dir.x * w, b = y + dir.y * w;
+        g.rod({a, b, h * .39f}, {a, b, h * .78f}, w * .102f, w * .084f, ink, 5);
+    }
+    for (float level : {.4f, .55f, .71f, .88f, .99f})
+        g.rod({x, y, h * level - .16f}, {x, y, h * level + .14f}, w * 1.14f, w * 1.14f, ink, 12);
+    g.rod({x, y, h}, {x, y, h + 2.7f}, w * .62f, w * .51f, steel);
+    g.rod({x, y, h + 2.7f}, {x, y, h + 2.85f}, w * .65f, w * .65f, ink);
+}
+
+void standard(Brush &g) {
+    for (int i = -12; i < 12; ++i) {
+        float x = i * .072f;
+        float tear = .18f * ((i * i + 17 * i + 180) % 5) + .22f * std::cos(i * 3.1f);
+        float y = 11.11f + .047f * std::sin(i * 1.69f);
+        g.face({x, y, 7.72f}, {x + .074f, y, 7.72f}, {x + .074f, y - .17f, 5.48f + tear},
+               {x, y - .13f, 5.26f + tear}, i % 3 ? 0x9c2118 : 0x781813);
+    }
+    for (float s : {-1.f, 1.f}) {
+        g.face({s * .12f, 10.94f, 7.55f}, {s * .56f, 10.94f, 6.94f}, {s * .1f, 10.88f, 6.03f},
+               {s * .18f, 10.91f, 6.92f}, 0xe4b185);
+        g.tri({s * .18f, 10.91f, 6.92f}, {s * .1f, 10.88f, 6.03f}, {s * .04f, 10.92f, 6.64f}, rgb(bone));
+    }
+}
+
+void gate(Brush &g, int index) {
+    // Keep the side yards open above the parapet so the furnaces have depth.
+    bool doors = index % 2 == 0;
+    g.box({0, 12.58f, 1.05f}, {25, .86f, 2.1f}, 0x30292b);
+    railing(g, -12, 12, 12, 2.1f);
+    furnace(g, -12, 21, 13.4f + index, 2.2f);
+    furnace(g, 6, 25, 17 - index, 2.7f);
+    furnace(g, 14, 18, 9.3f + index, 1.3f);
+    for (int k = 0; k < 9; k++) {
+        float x = -19 + k * 4.6f, h = 8 + ((k * 13 + index * 3) % 11);
+        g.rod({x, 29, 0}, {x, 29, h}, .83f, .49f, 0x26202a);
+        g.rod({x, 29, h - .65f}, {x, 29, h - .4f}, .6f, .6f, flare);
+    }
+    float deck = 5.1f + index * .93f;
+    g.box({0, 16, deck}, {35, 1.4f, .26f}, ink);
+    railing(g, -17, 17, 15.3f, deck);
+    for (int i = -4; i <= 4; ++i) {
+        float x = i * 3.7f;
+        g.box({x, 15.34f, deck * .5f}, {.27f, .35f, deck}, steel);
+        g.rod({x, 15.34f, deck - 2.1f}, {x + 1.79f, 15.34f, deck}, .12f, .12f, ink, 4);
+        g.rod({x, 15.34f, deck - 2.1f}, {x - 1.79f, 15.34f, deck}, .12f, .12f, ink, 4);
+        g.box({x, 11.98f, 1.12f}, {.42f, .38f, 2.24f}, steel);
+        g.box({x, 11.75f, .88f}, {.075f, .045f, .8f}, flare);
+    }
+    for (int i = 0; i < 3; i++) {
+        Point last{-12, 12, 8.35f};
+        for (int j = 1; j <= 24; j++) {
+            float t = j / 24.f;
+            Point next{-12 + t * 24, 12 + .3f * i,
+                       8.35f + t * (1 + i) - (1.2f + .62f * i) * std::sin(3.14159f * t)};
+            g.rod(last, next, .034f, .034f, ink, 4);
+            last = next;
         }
     }
-    g.box({0, 12.36f, 3}, {5.4f, .54f, 6}, ink);
-    for (int i = 0; i < 11; i++)
-        g.box({0, 11.99f, .21f + i * .43f}, {5.2f, .19f, .36f}, 0x362b35);
-    g.box({0, 11.8f, 2.6f}, {.065f, .08f, 5.2f}, flare);
-    g.box({0, 11.4f, 5.46f}, {3.6f, .8f, .55f}, 0x7d291d);
-    g.box({0, 11, 5.15f}, {3.05f, .12f, .09f}, light);
-    // Pyre standard
-    g.box({0, 11.83f, 7.65f}, {2.7f, .28f, 4.1f}, 0x991518);
-    for (float side : {-1.f, 1.f}) {
-        g.tri({0, 11.65f, 9.3f}, {side * 1.04f, 11.65f, 6.62f}, {side * .31f, 11.65f, 7.02f}, rgb(bone));
-        g.tri({0, 11.64f, 6.17f}, {side * .45f, 11.64f, 6.94f}, {0, 11.64f, 7.51f}, rgb(flare));
+    if (!doors) {
+        for (int k = 0; k < 3; k++) {
+            float z = 3.1f + k * .85f, w = k == 2 ? .54f : .23f;
+            float x = -5 + k * 3.f;
+            g.rod({-13, 12.5f, z}, {x, 12.5f, z}, w, w, 0x6a3627, 12);
+            g.rod({x, 12.5f, z}, {x + .74f, 12.5f, z + .74f}, w, w, 0x663425, 12);
+            g.rod({x + .74f, 12.5f, z + .74f}, {x + .74f, 12.5f, 12}, w, w, 0x552f26, 12);
+            for (float b = -12; b < x; b += 2.05f)
+                g.rod({b, 12.5f, z}, {b + .14f, 12.5f, z}, w * 1.22f, w * 1.22f, steel, 12);
+        }
+        return;
     }
+    g.box({0, 12.66f, 4.04f}, {8.5f, 1.35f, 8.08f}, ink);
+    g.box({0, 11.78f, 7.6f}, {9.2f, .7f, .44f}, 0x503b36);
+    railing(g, -4.5f, 4.5f, 11.46f, 7.85f);
+    for (float s : {-1.f, 1.f}) {
+        for (int j = 0; j < 7; j++) {
+            float x = s * (.25f + .42f * j);
+            g.box({x, 11.9f, 3.55f}, {.404f, .29f, 7.1f}, j % 3 ? 0x3e3030 : 0x513a32);
+        }
+        for (float z : {.35f, 3.45f, 6.87f}) {
+            g.box({s * 1.55f, 11.65f, z}, {2.96f, .23f, .27f}, steel);
+            for (int j = 0; j < 9; j++)
+                g.box({s * (.22f + .32f * j), 11.51f, z}, {.071f, .072f, .071f}, 0x8c6b51);
+        }
+        for (float z : {.53f, 6.71f})
+            g.rod({s * 2.83f, 11.62f, z}, {s * .21f, 11.62f, 3.45f}, .19f, .19f, 0x564039, 4);
+        g.box({s * .16f, 11.54f, 3.5f}, {.19f, .22f, 7}, 0x6a4432);
+        g.box({s * 3.63f, 11.98f, 4.02f}, {1.37f, 1.45f, 8.04f}, 0x66544c);
+        for (float x : {3.06f, 4.22f})
+            g.box({s * x, 11.19f, 4.04f}, {.17f, .25f, 8.08f}, ink);
+        for (float z : {.36f, 3.4f, 6.21f, 7.99f})
+            g.box({s * 3.63f, 11.22f, z}, {1.69f, .5f, .19f}, 0x43332e);
+        g.box({s * 3.36f, 11.14f, 1.7f}, {.083f, .06f, 2.8f}, flare);
+        g.box({s * 3.63f, 11.16f, 7.09f}, {1.08f, .21f, 1.52f}, 0xff842a);
+        for (int j = 0; j < 4; j++) {
+            g.box({s * (3.13f + .33f * j), 10.99f, 7.09f}, {.074f, .17f, 1.62f}, ink);
+            g.box({s * 3.63f, 11, 6.31f + j * .52f}, {1.24f, .16f, .085f}, ink);
+        }
+    }
+    g.box({0, 11.79f, 3.48f}, {.047f, .21f, 6.96f}, light);
+    standard(g);
 }
 } // namespace
 void foundry(Mesh &mesh) {
     mesh.clear();
     Brush g{mesh};
-    for (int i = -6; i < 6; ++i)
-        for (int j = -6; j < 6; ++j) {
+    g.box({0, 0, -.17f}, {25, 25, .22f}, ink);
+    for (int i = -6; i < 6; i++)
+        for (int j = -6; j < 6; j++) {
             float x = i * 2 + 1.f, y = j * 2 + 1.f;
-            g.box({x, y, -.066f}, {1.97f, 1.97f, .13f}, (i + j) % 2 ? 0x42353a : 0x392f34);
-            if ((i * 11 + j * 7) % 4 == 0)
-                for (int k = 0; k < 6; k++)
-                    g.box({x - .55f + k * .22f, y, .002f}, {.1f, .81f, .005f}, ink);
+            g.box({x, y, -.06f}, {1.977f, 1.979f, .12f}, (i * 7 + j) % 3 ? 0x322d32 : 0x393336);
         }
-    g.box({0, 0, -.21f}, {25, 25, .2f}, ink);
-    for (int i = 0; i < 4; ++i) {
+    for (int i = 0; i < 4; i++) {
         g.forward = heading(tau * i / 4);
-        gate(g);
-        for (float x : {-2.36f, 2.36f}) {
-            g.box({x, 8, .014f}, {.07f, 7.6f, .01f}, 0xb36934);
-            for (int j = 0; j < 8; j++)
-                g.box({x * 1.14f, 4.6f + j, .017f}, {.14f, .54f, .012f}, j % 3 ? 0xd28043 : light);
-        }
-    }
-    g.ring({0, 0, .013f}, 4.06f, .11f, 0xb45628);
-    g.ring({0, 0, .014f}, 3.82f, .035f, 0xf2a254);
-    for (int i = 0; i < 64; i++) {
-        g.forward = heading(tau * i / 64);
-        g.box({0, 3.55f, .01f}, {.048f, i % 4 ? .17f : .32f, .012f}, i % 4 ? ochre : light);
+        gate(g, i);
+        g.box({0, 5.8f, .004f}, {11.66f, .5f, .006f}, ink);
+        for (int k = -48; k < 49; k++)
+            g.box({k * .12f, 5.8f, .009f}, {.039f, .47f, .012f}, steel);
+        for (float y : {5.54f, 6.06f})
+            g.box({0, y, .009f}, {12, .069f, .011f}, 0x8b5136);
     }
 }
 namespace {
-void host(Brush g, const Enemy &e, const Run &run) {
+void host(Brush g, const Enemy &e, const Run &run, bool sculpted) {
     g.origin = {e.position.x, e.position.y, 0};
     g.forward = (run.player - e.position).unit();
     bool hound = e.type == Host::Hound;
@@ -165,6 +210,8 @@ void host(Brush g, const Enemy &e, const Run &run) {
         g.rod({0, 0, .023f + .001f * i}, {0, 0, .024f + .001f * i}, radius, radius, 0x30252b - i * 0x090708,
               16);
     }
+    if (sculpted)
+        return;
     float height = (hound ? .68f : 1.04f) + lift;
     Point pelvis{0, 0, height}, chest{0, .24f + lunging, height + .48f};
     g.rod(pelvis, chest, .22f, .47f, hide);
@@ -238,43 +285,67 @@ void gauntlet(Brush g, const Run &run) {
     g.forward = run.facing();
     float flash = run.flash / .09f;
     g.origin.z += .015f * flash + .006f * std::cos(run.stride);
-    Point wrist{.402f, .395f, -.265f}, palm{.343f, .548f, -.201f};
-    Point tip{.274f, .67f - .035f * flash, -.16f};
-    Point arm{.534f, .162f, -.423f};
-    float flex = .009f * std::sin(run.time * 4) + .04f * flash;
-    g.rod(arm, wrist, .131f, .074f, ink, 10);
-    for (int i = 0; i < 5; i++) {
-        float f = i * .19f;
-        Point from = arm + (wrist - arm) * f;
-        float w = .14f - .061f * f;
-        g.rod(from, from + (wrist - arm) * .15f, w, w - .01f, i == 3 ? ochre : 0x344256, 10);
-        g.rod(from + (wrist - arm) * .15f, from + (wrist - arm) * .171f, w - .008f, w - .01f,
-              i == 1 ? bone : flare, 10);
+    Point wrist{.346f, .462f, -.292f}, palm{.343f, .552f, -.183f};
+    Point tip{.243f, .65f - .035f * flash, -.157f};
+    Point arm{.437f, .235f, -.499f};
+    float flex = .006f * std::sin(run.time * 4) + .034f * flash;
+    constexpr Color leather = 0x251d1d, iron = 0x434047, bronze = 0x985938;
+    Point along = wrist - arm;
+    g.rod(arm, wrist, .122f, .073f, leather, 16);
+    for (int i = 0; i < 6; i++) {
+        float t = .1f + i * .155f;
+        Point from = arm + along * t;
+        float w = .13f - .054f * t;
+        g.rod(from, from + along * .12f, w, w - .009f, i == 5 ? bronze : iron, 16);
+        g.rod(from, from + along * .018f, w + .001f, w + .001f, bronze, 16);
+        g.rod(from + along * .12f, from + along * .133f, w - .009f, w - .008f, flare, 16);
     }
-    g.rod(wrist, palm, .068f, .087f, 0x231d28, 10);
-    g.rod(wrist + Point{0, 0, .053f}, palm + Point{0, 0, .041f}, .046f, .06f, 0x465063, 8);
+    Point heel = wrist + (palm - wrist) * .36f;
+    g.rod(wrist, heel, .069f, .075f, leather, 16);
+    g.rod(heel, palm, .075f, .079f, leather, 16);
+    for (int j = 0; j < 4; ++j) {
+        Point a = wrist + (palm - wrist) * (.08f + .19f * j);
+        g.rod(a, a + (palm - wrist) * .13f, .079f, .076f, j ? iron : bronze, 16);
+        g.rod(a, a + (palm - wrist) * .022f, .081f, .08f, j ? ochre : bone, 16);
+    }
+    auto digit = [&](Point a, Point b, float radius) {
+        Point step = b - a;
+        g.rod(a - step * .08f, b + step * .1f, radius, radius * .84f, leather, 10);
+        g.rod(a + step * .18f, a + step * .76f, radius * 1.04f, radius, iron, 10);
+        g.rod(a + step * .15f, a + step * .21f, radius * 1.06f, radius * 1.06f, bronze, 10);
+        g.rod(a + step * .76f, a + step * .82f, radius, radius * .97f, ochre, 10);
+    };
     for (int k = 0; k < 4; k++) {
         float u = k - 1.5f;
-        Point knuckle = palm + Point{u * .038f, .029f, -u * .017f + .037f};
-        Point mid = knuckle + Point{.019f * u, .044f, .058f + .008f * (1 - std::abs(u))};
-        Point end = mid + Point{-.028f + u * .013f, .04f, .019f - flex};
-        Point nail = end + Point{-.024f, .024f, -.015f - flex * .45f};
-        g.rod(palm, knuckle, .031f, .024f, steel);
-        g.rod(knuckle, mid, .023f, .019f, 0x414b58);
-        g.rod(mid, end, .02f, .017f, ink);
-        g.rod(end, nail, .018f, .012f, 0x434157);
-        g.rod(knuckle, knuckle + (mid - knuckle) * .17f, .024f, .024f, flare);
-        g.rod(mid, mid + (end - mid) * .11f, .021f, .021f, ochre);
+        Point joint = palm + Point{u * .039f, .014f, -u * .017f + .034f};
+        Point mid = joint + Point{.019f * u, .033f, .072f - .012f * std::abs(u)};
+        Point end = mid + Point{-.026f + u * .012f, .04f, .028f - flex};
+        Point nail = end + Point{-.028f, .029f, -.022f - flex * .45f};
+        Point root = heel + Point{u * .029f, -.039f, .037f};
+        g.rod(root, joint, .026f, .024f, iron, 10);
+        g.rod(root + Point{0, -.021f, 0}, joint + Point{0, -.022f, 0}, .002f, .001f, flare, 5);
+        digit(joint, mid, .022f);
+        digit(mid, end, .019f);
+        digit(end, nail, .017f);
+        g.rod(nail, nail + (nail - end) * .25f, .014f, .009f, leather, 10);
     }
-    Point thumb = palm + Point{-.098f, -.031f, -.014f};
-    g.rod(palm, thumb, .048f, .028f, ink);
-    g.rod(thumb, thumb + Point{-.041f, .062f, .036f - flex}, .029f, .019f, 0x46445a);
-    for (int k = 0; k < 3; k++) {
-        float radius = .04f + .013f * k + .015f * flash;
-        Vec d = heading(run.time * 3 + k * 2.094f);
-        Point start = tip + Point{d.x * radius, d.y * radius, .028f * d.y};
-        g.rod(start, start + Point{.004f, .003f, .006f}, .008f, .002f, light, 4);
-        g.rod(start, tip, .004f, .001f, flare, 4);
+    Point thumb = palm + Point{-.087f, -.04f, -.049f};
+    g.rod(heel, thumb, .048f, .031f, leather, 12);
+    Point last = thumb + Point{-.043f, .018f, .019f};
+    digit(thumb, last, .032f);
+    digit(last, last + Point{-.015f, .046f, .024f - flex}, .026f);
+    // Filaments wind around the flame, passing between the curled digits.
+    for (int j = 0; j < 4; j++) {
+        float radius = .052f + .022f * j + .04f * flash;
+        Point previous{};
+        for (int i = 0; i <= 19; i++) {
+            float phase = run.time * (2 + j * .38f) + j * 1.78f + i * .21f;
+            Vec d = heading(phase);
+            Point next = tip + Point{d.x, .7f * d.y, d.y * (j % 2 ? .66f : -.78f) + .3f * d.x} * radius;
+            if (i)
+                g.rod(previous, next, .0017f - i * .000064f, .0011f, j ? flare : light, 3);
+            previous = next;
+        }
     }
     if (flash > 0) {
         g.rod(tip, tip + Point{-.08f, .32f, .06f}, .127f * flash, .022f, light);
@@ -286,12 +357,12 @@ void gauntlet(Brush g, const Run &run) {
     }
 }
 } // namespace
-void actors(Mesh &mesh, const Run &run) {
+void actors(Mesh &mesh, const Run &run, bool sculpted) {
     mesh.clear();
     Brush g{mesh};
     for (auto &e : run.enemies)
         if (e.alive())
-            host(g, e, run);
+            host(g, e, run, sculpted);
     for (int i = 0; i < 180; i++) {
         float t = run.time * .8f + i;
         Point p{std::sin(i * 32.7f) * 11 + .3f * std::sin(t), 11 * std::cos(14.86f * i),

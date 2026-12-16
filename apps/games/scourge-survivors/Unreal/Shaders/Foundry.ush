@@ -1,0 +1,124 @@
+// Display-space pigments. One mobile pass, no scene texture or HDR dependencies.
+struct Finish {
+    float hash(float2 u) {
+        float3 v = frac(u.xyx * .1031);
+        v += dot(v, v.yzx + 33.33);
+        return frac((v.x + v.y) * v.z);
+    }
+    float grain(float2 u) {
+        float2 i = floor(u), f = frac(u);
+        f = f*f*(3.-2.*f);
+        return lerp(lerp(hash(i),hash(i+float2(1,0)),f.x),
+                    lerp(hash(i+float2(0,1)),hash(i+1.),f.x),f.y);
+    }
+    float smoke(float2 u) {
+        float2x2 turn = float2x2(1.63,1.31,-1.31,1.63);
+        float a = grain(u);
+        u = mul(turn,u);
+        float b = grain(u + a);
+        u = mul(turn,u);
+        return a*.46 + b*.31 + grain(u+b)*.16 + grain(mul(turn,u))*.07;
+    }
+};
+Finish patina;
+float3 p = Place.yxz*.01;
+float3 eye = Viewer.yxz*.01;
+float3 v = normalize(eye-p);
+float3 n = normalize(cross(ddx(p),ddy(p)));
+n *= dot(n,v) < 0. ? -1. : 1.;
+float d = distance(p,eye);
+float3 hot = float3(1.,.345,.088);
+float3 cold = float3(.46,.51,.63);
+float3 albedo = Paint.rgb;
+float2 q = abs(p.xy);
+float edge = max(q.x,q.y);
+float bay = min(q.x,q.y);
+float2 screen = (ScreenUV.xy-.5)*float2(FrameSize.x/FrameSize.y,1.);
+float2 spark = screen-float2(.323,.152);
+float radius = length(spark);
+float3 c;
+if (length(p)>44. || p.z>30.) {
+    // Cross-fade cylindrical projections before they stretch at the corners.
+    float2 u = float2(p.x*.2,p.z*.2-Clock*.05);
+    float2 w = float2(p.y*.2,p.z*.2-Clock*.05);
+    float blend = smoothstep(.39,.89,abs(p.x)/48.);
+    float f = lerp(patina.smoke(u),patina.smoke(w),blend)
+            + .22*patina.smoke((u+w)*2.1);
+    c = lerp(float3(.21,.16,.19),float3(.98,.65,.49),smoothstep(.38,.82,f+.21-.014*p.z));
+    c += hot*.16*smoothstep(.65,.93,f);
+} else if (p.z<.035 && edge<12.1) {
+    // Pool reflections project through the four walls. The reflected slit and
+    // furnace windows break up with oil ripples and the gaps between plates.
+    float2 u = p.xy;
+    float2 r = u*float2(4.,38.);
+    float ripple = patina.grain(r)*.67 + patina.grain(r.yx*3.1)*.33;
+    float pits = patina.grain(67.*u);
+    float oil = patina.smoke(u*1.72) + .17*pits;
+    float wet = smoothstep(.52,.63,oil);
+    float2 ray = -v.xy;
+    float2 t = (12.-sign(ray)*u)/max(abs(ray),.001);
+    float travel = min(t.x,t.y);
+    float2 wall = abs(u+ray*travel);
+    float x = min(wall.x,wall.y)+(ripple-.5)*1.8;
+    float z = travel*v.z+2.*(ripple-.5);
+    float seam = exp(-abs(x)*3.) + .42*exp(-abs(abs(x)-3.36)*3.);
+    float fire = seam + smoothstep(4.,8.,abs(x))*(.2+.63*patina.grain(float2(x*2.,z*.48)));
+    float3 glint = lerp(cold*.48,hot*1.25,fire)*(.18+1.35*ripple*ripple);
+    glint += float3(1.,.78,.53)*smoothstep(.67,.89,ripple+seam*.33);
+    c = albedo*(.4+pits*.43+oil*.3);
+    c += glint*(.07+.88*wet)*smoothstep(.05,.94,1.-v.z);
+    c += hot*.27*exp(-abs(edge-11.6));
+    c *= saturate(length(albedo)*3.3);
+} else {
+    float2 u = float2(p.x+p.y*.8,p.z+.23*p.y-.18*p.x);
+    // Keep wear anchored to the gauntlet as the player turns.
+    bool glove = d<.98 && p.z>.65 && edge<11.95;
+    if (glove) u = screen*4.8;
+    float detail = 1.-smoothstep(.009,.051,d*.0015);
+    float grit = lerp(.5,patina.grain(u*64.),detail);
+    float rust = patina.smoke(u*2.7)+grit*.22;
+    float runs = patina.grain(float2(u.x*17.,p.z*1.9));
+    float ndv = saturate(dot(n,v));
+    float rim = pow(1.-ndv,3.);
+    float key = saturate(dot(n,float3(-.57,.39,.72)));
+    float fill = saturate(dot(n,float3(.65,-.62,.44)));
+    float chips = smoothstep(.72,.86,rust+.08*runs);
+    float heat = exp(-abs(bay)*2.)+.5*exp(-abs(bay-3.36)*2.);
+    heat *= smoothstep(8.,11.9,edge)*(1.-smoothstep(4.,7.,p.z));
+    c = albedo*(cold*.71 + key*.59 + fill*.4 + hot*heat);
+    c *= .38+.55*runs+.66*grit;
+    c += float3(.17,.067,.028)*chips*(.23+grit);
+    c += (float3(.98,.56,.31)*rim + cold*.29*key*key)*(.43+grit);
+    c += hot*(.43*heat+.17*exp(-p.z));
+    if (glove) {
+        float crack = abs(patina.smoke(u*3.1)+.09*grit-.52);
+        float coal = (1.-smoothstep(.014,.04,crack))*smoothstep(.44,.64,rust);
+        c *= float3(.63,.63,.66);
+        c += hot*(coal*.59+.33*exp(-8.*radius)+rim*.47);
+        c += cold*.43*smoothstep(.77,.98,grit)*key;
+    }
+    float bright = smoothstep(.84,.98,albedo.r);
+    c = lerp(c,albedo*1.25,bright);
+    c += hot*.18*bright;
+    float fog = 1.-exp(-.034*max(0.,d-5.));
+    float3 haze = lerp(float3(.36,.265,.255),float3(.97,.54,.32),exp(-abs(p.z-1.)*.57));
+    c = lerp(c,haze,fog);
+    float lamp = length(float2(bay-3.63,p.z-7.06));
+    c += hot*1.03*exp(-lamp*1.55)*smoothstep(10.,11.,edge);
+    c += hot*.22*exp(-abs(p.z-.6)*.8)*smoothstep(8.,13.,edge);
+    if (d>9. && p.z<4.) {
+        float vapour = patina.smoke(u*.74-float2(.11,.35)*Clock);
+        c += float3(.32,.23,.21)*smoothstep(.49,.81,vapour)*(1.-smoothstep(0.,4.,p.z));
+    }
+}
+// The palm sits at a fixed camera-space bearing. Depth masks the flame
+// behind the fingers. Arcs are animated in geometry with the same centre.
+if (radius<.34) {
+    float plume = patina.smoke(spark*43.+float2(.7,3.)*Clock);
+    float burn = max(0.,radius+.038*(plume-.5));
+    float glow = exp(-burn*16.)*(.41+plume);
+    float flame = smoothstep(.60,.71,d)*exp(-burn*45.);
+    c += hot*glow + float3(1.,.78,.36)*flame*3.4;
+}
+c *= 1.-.30*dot(screen,screen);
+return c*c;

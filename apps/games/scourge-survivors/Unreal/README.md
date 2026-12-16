@@ -4,27 +4,44 @@ Ashgate is a short, offline first-person arena prototype. Play the Pyre Ranger, 
 
 Drag with the left thumb to move and the right thumb to turn. The Ranger attacks targets near the reticle automatically. Tap the sun to cast Nova. At each level, choose damage, attack speed or a heal that also restores Nova. The upper right button pauses the run. Returning from the background requires a tap to resume. The best elimination count is local.
 
+## Play on Mac
+
+With the editor build below installed, double-click **Play Scourge.command** in Finder or run `Tools/unreal.sh play`. This opens the game in a standalone Unreal window. It uses the same fixed-step simulation as iPhone. The first launch can take extra time to compile materials.
+
+| Action | Control |
+| --- | --- |
+| Start, resume or retry | Return or click the button |
+| Move and strafe | W A S D |
+| Turn horizontally | Move the mouse. Attacks fire automatically near the reticle. |
+| Cast Nova | Space or right click |
+| Choose an upgrade | 1, 2, 3 or click a card |
+| Pause and release the cursor | Escape |
+| Quit | Command-Q |
+
 ## Unreal Engine 5.9
 
-Install the iOS target module, Xcode and Metal tools. Run the following from the directory containing Scourge.uproject. Set UE if you installed the engine outside the Epic launcher default.
+Install the iOS target module, Xcode and Metal tools. Fetch the Scourge Host master under `packages/assets/models/scourge-host` with Git LFS. Run the following from the directory containing Scourge.uproject. Set UE if you installed the engine outside the Epic launcher default.
 
 ```sh
 export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
 Tools/check.sh
 Tools/unreal.sh editor
 Tools/unreal.sh smoke
+Tools/unreal.sh desktop
 Tools/unreal.sh ios
 Tools/unreal.sh cook
 Tools/unreal.sh stage
 ```
 
-The editor step builds ScourgeEditor and creates a two-sided unlit material from Tools/material.py. The project generates its geometry in C++ on the engine Entry map. Regenerate the material on fresh checkouts. The smoke step runs a standalone editor game, enters the arena, turns and requests a frame under Saved/Screenshots. A first graphical launch needs time to compile shaders.
+The editor step builds ScourgeEditor, imports the existing Host mesh and texture, generates lower-detail meshes and builds the two materials from `Shaders/`. Repeat it after code or shader changes. The foundry and gauntlet use procedural geometry, projected reflections and painted lighting. All three enemy types share the same sculpt with different proportions and shader-driven poses. They still need a skeletal rig and authored animation.
+
+The smoke step runs a standalone editor game with the touch HUD, enters the arena, turns and checks a frame under Saved/Screenshots. The desktop step injects keyboard and mouse events through the player controller and verifies movement, turning, Nova, pause, cursor state and upgrade selection.
 
 The iOS step builds an **unsigned** ARM64 development target and verifies its bundle identifier. The cook step compiles iOS shaders and prepares assets for the Entry map. The stage step assembles development content under Saved/StagedBuilds. Run these steps sequentially so SDK validation can acquire the Unreal build lock. To deploy, select the appropriate Apple team and a registered identifier in the Xcode project settings, cook and package for iOS in Unreal, then install the signed development build on the test phone. The simulator preview has its own identifier and save data. Never commit signing assets or generated build output.
 
 ## Fast iPhone Simulator preview
 
-The optional XcodeGen harness in IOSPreview uses UIKit and Metal to run the same Breach, Ashgate and FieldUI sources directly. It has a separate shader and input adapter. It tests gameplay and layout independently of Unreal packaging. An iPhone Simulator capture from this target cannot establish Unreal performance or appearance on a phone.
+The optional XcodeGen harness in IOSPreview uses UIKit and Metal to run the same Breach, Ashgate and FieldUI sources directly. It keeps the lightweight procedural enemies, a separate shader and its own input adapter. It tests gameplay and layout independently of Unreal packaging. An iPhone Simulator capture from this target cannot establish Unreal performance or appearance on a phone.
 
 ```sh
 cd IOSPreview
@@ -35,4 +52,4 @@ xcodebuild -project ScourgePreview.xcodeproj -scheme ScourgePreview \
 
 Choose an installed simulator if the named device is unavailable. The UI test attaches landscape gameplay and upgrade captures. Tools/check.sh only needs a C++20 compiler and covers the fixed update, input ownership, drafts, pause, failure, restart, geometry and a boss clear.
 
-Before a beta, profile simultaneous movement and turning, frame times, memory, heat, interruptions and persistence on physical iPhones. The procedural characters are temporary. Keep the existing source meshes, illustrations and lore as references for the art pass.
+Before a beta, profile simultaneous movement and turning, frame times, memory, heat, interruptions and persistence on physical iPhones. The Mac tests cannot establish the iPhone frame budget.

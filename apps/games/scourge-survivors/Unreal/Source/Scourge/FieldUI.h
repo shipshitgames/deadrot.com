@@ -14,6 +14,7 @@ struct Item {
 struct FieldUI {
     std::vector<Item> items;
     // The logical canvas is 390 points high, with controls inset from both cutouts.
+    bool desktop = false;
     float width = 844;
     float inset = 42;
     int stick = -1, look = -1;

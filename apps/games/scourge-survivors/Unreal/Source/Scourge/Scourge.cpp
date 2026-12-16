@@ -1,5 +1,8 @@
 #include "Scourge.h"
 #include "UnrealClient.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
+#include "InputKeyEventArgs.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "Components/InputComponent.h"
@@ -33,15 +36,7 @@ void AddSky(ashgate::Mesh &Mesh) {
 }
 FColor Pigment(const ashgate::Vertex &V) {
     auto C = V.color;
-    float X = FMath::Abs(V.p.x), Y = FMath::Abs(V.p.y);
-    float Edge = FMath::Max(X, Y);
-    float Seam = FMath::Min(X, Y) - 2.7f;
-    if (Edge < 30) {
-        float Glow = FMath::Clamp((Edge - 6) * .18f, 0.f, 1.f) * (.05f + .3f / (1 + Seam * Seam));
-        C = C + ashgate::Point{1, .28f, .06f} * Glow;
-    }
-    // VertexColor goes directly to linear emissive. Decode painted values once.
-    return FLinearColor(C.x * C.x, C.y * C.y, C.z * C.z).ToFColor(false);
+    return FLinearColor(C.x, C.y, C.z).ToFColor(false);
 }
 void Submit(UProceduralMeshComponent &Component, const ashgate::Mesh &Mesh) {
     TArray<FVector> Positions;
@@ -96,6 +91,25 @@ void AScourgeHUD::BeginPlay() {
     AddSky(Stage);
     Submit(*MakeMesh(), Stage);
     Characters = MakeMesh();
+    auto *Model = LoadObject<UStaticMesh>(
+        nullptr, TEXT("/Game/Host/scourge-host/StaticMeshes/scourge-host.scourge-host"));
+    auto *Hide = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/M_Host.M_Host"));
+    if (!Model || !Hide)
+        UE_LOG(LogTemp, Fatal, TEXT("Rebuild the Host with Tools/unreal.sh editor"));
+    for (int32 I = 0; I < ashgate::Run::capacity; ++I) {
+        auto *Part = NewObject<UStaticMeshComponent>(this);
+        Part->SetStaticMesh(Model);
+        Part->SetMaterial(0, Hide);
+        Part->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        Part->SetCastShadow(false);
+        Part->SetBoundsScale(1.35f);
+        Part->RegisterComponent();
+        Hosts.Add(Part);
+    }
+#if PLATFORM_DESKTOP
+    UI.desktop = !FParse::Param(FCommandLine::Get(), TEXT("AshgateSmoke"));
+    SyncCursor();
+#endif
     UpdateView();
     EnableInput(PlayerOwner);
     InputComponent->BindTouch(IE_Pressed, this, &AScourgeHUD::Press);
@@ -127,12 +141,132 @@ void AScourgeHUD::Release(ETouchIndex::Type Finger, FVector Location) {
 void AScourgeHUD::UpdateView() {
     Camera->SetActorLocationAndRotation(InWorld({Run.player.x, Run.player.y, ashgate::eye(Run)}),
                                         FRotator(-3.16, FMath::RadiansToDegrees(Run.yaw), 0));
-    ashgate::actors(Geometry, Run);
+    for (int32 I = 0; I < Hosts.Num(); ++I) {
+        const auto &E = Run.enemies[I];
+        auto *Part = Hosts[I].Get();
+        bool Visible = E.alive();
+        Part->SetVisibility(Visible);
+        if (!Visible)
+            continue;
+        auto Direction = Run.player - E.position;
+        float Yaw = FMath::RadiansToDegrees(std::atan2(Direction.x, Direction.y)) - 90.f;
+        bool Hound = E.type == ashgate::Host::Hound;
+        float Size = E.type == ashgate::Host::Crown ? 3.85f : Hound ? 1.57f : 2.45f;
+        Part->SetWorldTransform(FTransform(FRotator(0, Yaw, 0), InWorld({E.position.x, E.position.y, 0}),
+                                           FVector(Size, Size, Hound ? 1.29f : Size)));
+        float Attack = FMath::Clamp((E.attack - .85f) / .3f, 0.f, 1.f);
+        Part->SetCustomPrimitiveDataVector3f(
+            0, FVector3f(std::sin(E.gait), E.hit / .12f, Hound ? -1.f - Attack : Attack));
+    }
+    ashgate::actors(Geometry, Run, true);
     Submit(*Characters, Geometry);
 }
+void AScourgeHUD::SyncCursor() {
+    bool Capture = Run.phase == ashgate::Phase::Running;
+    if (!UI.desktop || MouseCaptured == Capture)
+        return;
+    MouseCaptured = Capture;
+    PlayerOwner->SetShowMouseCursor(!Capture);
+    if (Capture)
+        PlayerOwner->SetInputMode(FInputModeGameOnly().SetConsumeCaptureMouseDown(false));
+    else
+        PlayerOwner->SetInputMode(
+            FInputModeGameAndUI().SetHideCursorDuringCapture(false).SetLockMouseToViewportBehavior(
+                EMouseLockMode::DoNotLock));
+}
+void AScourgeHUD::DesktopInput() {
+    using ashgate::Phase;
+    auto Pressed = [this](const FKey &Key) { return PlayerOwner->WasInputKeyJustPressed(Key); };
+    if (Run.phase == Phase::Running) {
+        if (Pressed(EKeys::Escape)) {
+            Suspend();
+            return;
+        }
+        auto Down = [this](const FKey &Key) { return PlayerOwner->IsInputKeyDown(Key) ? 1.f : 0.f; };
+        Run.move = {Down(EKeys::D) - Down(EKeys::A), Down(EKeys::W) - Down(EKeys::S)};
+        float DX, DY;
+        PlayerOwner->GetInputMouseDelta(DX, DY);
+        Run.yaw += DX * .024f;
+        if (Pressed(EKeys::SpaceBar) || Pressed(EKeys::RightMouseButton))
+            Run.nova();
+    } else if (Pressed(EKeys::LeftMouseButton)) {
+        float X, Y;
+        if (PlayerOwner->GetMousePosition(X, Y))
+            UI.press(Run, 0, {X / Scale, Y / Scale});
+    } else if (Run.phase == Phase::Draft) {
+        if (Pressed(EKeys::One))
+            Run.choose(0);
+        else if (Pressed(EKeys::Two))
+            Run.choose(1);
+        else if (Pressed(EKeys::Three))
+            Run.choose(2);
+    } else if (Pressed(EKeys::Enter) || (Run.phase == Phase::Paused && Pressed(EKeys::Escape))) {
+        if (Run.phase == Phase::Paused)
+            Run.phase = Phase::Running;
+        else
+            Run.start();
+    }
+}
+#if WITH_EDITOR
+// Send events through the player controller so the test exercises Unreal input
+// processing, cursor ownership and the same simulation as a normal game.
+void AScourgeHUD::TestDesktopInput() {
+    using ashgate::Phase;
+    auto Send = [this](const FKey &Key, EInputEvent Event = IE_Pressed, float Amount = 1.f) {
+        PlayerOwner->InputKey(FInputKeyEventArgs::CreateSimulated(Key, Event, Amount, 1));
+    };
+    auto Tap = [&](const FKey &Key) {
+        Send(Key);
+        Send(Key, IE_Released, 0);
+    };
+    switch (++InputFrame) {
+    case 1:
+        Tap(EKeys::Enter);
+        break;
+    case 5:
+        Send(EKeys::W);
+        Send(EKeys::MouseX, IE_Axis, -23.f);
+        break;
+    case 12:
+        Send(EKeys::W, IE_Released, 0);
+        Tap(EKeys::SpaceBar);
+        break;
+    case 15:
+        UE_LOG(LogTemp, Display, TEXT("Desktop move=%.3f turn=%.3f nova=%.3f"), Run.player.y, Run.yaw,
+               Run.recharge);
+        DesktopPassed = Run.player.y > -4 && Run.yaw < 0 && Run.recharge > 0 && MouseCaptured;
+        Tap(EKeys::Escape);
+        break;
+    case 18:
+        DesktopPassed &= Run.phase == Phase::Paused && !MouseCaptured;
+        Tap(EKeys::Enter);
+        break;
+    case 21:
+        DesktopPassed &= Run.phase == Phase::Running && MouseCaptured;
+        Run.xp = Run.required();
+        break;
+    case 28:
+        DesktopPassed &= Run.phase == Phase::Draft && !MouseCaptured;
+        Tap(EKeys::Two);
+        break;
+    case 32:
+        DesktopPassed &= Run.phase == Phase::Running && Run.interval < .31f && MouseCaptured;
+        UE_LOG(LogTemp, Display, TEXT("Desktop smoke %s"), DesktopPassed ? TEXT("passed") : TEXT("failed"));
+        FPlatformMisc::RequestExitWithStatus(false, DesktopPassed ? 0 : 1);
+        break;
+    }
+}
+#endif
 void AScourgeHUD::Tick(float DeltaSeconds) {
     Super::Tick(DeltaSeconds);
+    if (UI.desktop && Characters) {
+        DesktopInput();
+        SyncCursor();
+    }
 #if WITH_EDITOR
+    if (UI.desktop && FParse::Param(FCommandLine::Get(), TEXT("DesktopSmoke")) &&
+        !GetWorld()->IsPlayInEditor() && GetWorld()->GetTimeSeconds() > 2)
+        TestDesktopInput();
     // Exercise the same entry point as a tap in a standalone editor game.
     if (Characters && FParse::Param(FCommandLine::Get(), TEXT("AshgateSmoke")) &&
         !GetWorld()->IsPlayInEditor()) {
@@ -158,9 +292,17 @@ void AScourgeHUD::Tick(float DeltaSeconds) {
 #endif
     if (!Characters || Run.phase != ashgate::Phase::Running)
         return;
+#if WITH_EDITOR
+    // A repeatable 60 Hz simulation makes art comparisons independent of shader warm-up.
+    if (FParse::Param(FCommandLine::Get(), TEXT("AshgateSmoke")) ||
+        FParse::Param(FCommandLine::Get(), TEXT("DesktopSmoke")))
+        DeltaSeconds = ashgate::Run::step;
+#endif
     Run.advance(DeltaSeconds);
-    if (Run.phase != ashgate::Phase::Running)
+    if (Run.phase != ashgate::Phase::Running) {
         UI.cancel(Run);
+        SyncCursor();
+    }
 #if WITH_EDITOR
     if (FParse::Param(FCommandLine::Get(), TEXT("AshgateSmoke"))) {
         UpdateView();

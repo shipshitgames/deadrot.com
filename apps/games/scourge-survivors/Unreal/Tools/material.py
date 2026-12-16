@@ -1,18 +1,105 @@
-"""Generate the mobile two-sided vertex-color material with the Unreal editor."""
-import unreal
+"""Rebuild Ashgate's generated Unreal materials and import the owned Host master."""
+from pathlib import Path
+import unreal as ue
 
-path = "/Game/M_Ashgate"
-assets = unreal.EditorAssetLibrary
-if not assets.does_asset_exist(path):
-    material = unreal.AssetToolsHelpers.get_asset_tools().create_asset(
-        "M_Ashgate", "/Game", unreal.Material, unreal.MaterialFactoryNew()
-    )
-    material.set_editor_property("shading_model", unreal.MaterialShadingModel.MSM_UNLIT)
-    material.set_editor_property("two_sided", True)
-    edit = unreal.MaterialEditingLibrary
-    color = edit.create_material_expression(material, unreal.MaterialExpressionVertexColor, -320, 0)
-    if not edit.connect_material_property(color, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR):
-        raise RuntimeError("Unable to wire vertex color to emissive")
-    if not assets.save_loaded_asset(material):
-        raise RuntimeError("Could not save " + path)
-unreal.log("Ashgate material ready")
+project = Path(__file__).resolve().parents[1]
+assets = ue.EditorAssetLibrary
+tools = ue.AssetToolsHelpers.get_asset_tools()
+edit = ue.MaterialEditingLibrary
+
+
+def material(name):
+    path = "/Game/" + name
+    if assets.does_asset_exist(path):
+        result = assets.load_asset(path)
+        edit.delete_all_material_expressions(result)
+    else:
+        result = tools.create_asset(name, "/Game", ue.Material, ue.MaterialFactoryNew())
+    result.set_editor_property("shading_model", ue.MaterialShadingModel.MSM_UNLIT)
+    result.set_editor_property("two_sided", True)
+    return result
+
+
+def expression(mat, kind, **properties):
+    node = edit.create_material_expression(mat, kind, -850, 0)
+    for name, value in properties.items():
+        node.set_editor_property(name, value)
+    return node
+
+
+def wire(source, target, name):
+    if not edit.connect_material_expressions(source, "", target, name):
+        raise RuntimeError("Cannot connect " + name)
+
+
+def shader(mat, filename, **sources):
+    pins = []
+    for name in sources:
+        pin = ue.CustomInput()
+        pin.set_editor_property("input_name", name)
+        pins.append(pin)
+    code = (project / "Shaders" / filename).read_text()
+    node = expression(mat, ue.MaterialExpressionCustom, description=filename, code=code,
+                      inputs=pins, output_type=ue.CustomMaterialOutputType.CMOT_FLOAT3)
+    for name, source in sources.items():
+        wire(source, node, name)
+    return node
+
+
+def save(mat, color):
+    if not edit.connect_material_property(color, "", ue.MaterialProperty.MP_EMISSIVE_COLOR):
+        raise RuntimeError("Cannot connect emissive color")
+    edit.layout_material_expressions(mat)
+    if not assets.save_loaded_asset(mat, False):
+        raise RuntimeError("Cannot save " + mat.get_name())
+
+
+stage = material("M_Ashgate")
+save(stage, shader(stage, "Foundry.ush",
+                   Paint=expression(stage, ue.MaterialExpressionVertexColor),
+                   Place=expression(stage, ue.MaterialExpressionWorldPosition),
+                   Viewer=expression(stage, ue.MaterialExpressionCameraPositionWS),
+                   ScreenUV=expression(stage, ue.MaterialExpressionScreenPosition),
+                   FrameSize=expression(stage, ue.MaterialExpressionViewSize),
+                   Clock=expression(stage, ue.MaterialExpressionTime)))
+
+host_root = "/Game/Host/scourge-host/"
+mesh_path = host_root + "StaticMeshes/scourge-host"
+if not assets.does_asset_exist(mesh_path):
+    task = ue.AssetImportTask()
+    task.filename = str(project.parents[3] / "packages/assets/models/scourge-host/scourge-host.glb")
+    task.destination_path = "/Game/Host"
+    task.automated = True
+    task.save = True
+    tools.import_asset_tasks([task])
+mesh = assets.load_asset(mesh_path)
+if not mesh:
+    raise RuntimeError("Missing Scourge Host. Fetch the model with Git LFS before building.")
+if mesh.get_num_lods() == 1:
+    reduction = ue.StaticMeshReductionOptions()
+    reduction.auto_compute_lod_screen_size = True
+    reduction.reduction_settings = [
+        ue.StaticMeshReductionSettings(percent_triangles=fraction)
+        for fraction in (1.0, .24, .065, .018)
+    ]
+    ue.get_default_object(ue.StaticMeshEditorSubsystem).set_lods(mesh, reduction)
+    assets.save_loaded_asset(mesh)
+
+host = material("M_Host")
+pose = expression(host, ue.MaterialExpressionVectorParameter, parameter_name="Pose",
+                  use_custom_primitive_data=True, primitive_data_index=0)
+local = expression(host, ue.MaterialExpressionLocalPosition,
+                   included_offsets=ue.PositionIncludedOffsets.EXCLUDE_OFFSETS)
+stride = shader(host, "Stride.ush", Rest=local, Pose=pose)
+offset = expression(host, ue.MaterialExpressionTransform,
+                    transform_source_type=ue.MaterialVectorCoordTransformSource.TRANSFORMSOURCE_LOCAL)
+wire(stride, offset, "")
+if not edit.connect_material_property(offset, "", ue.MaterialProperty.MP_WORLD_POSITION_OFFSET):
+    raise RuntimeError("Cannot connect host movement")
+texture = assets.load_asset(host_root + "Textures/texture_pbr_20250901")
+save(host, shader(host, "Chitin.ush", Pose=pose,
+                  Hide=expression(host, ue.MaterialExpressionTextureSample, texture=texture),
+                  Surface=expression(host, ue.MaterialExpressionPixelNormalWS),
+                  Place=expression(host, ue.MaterialExpressionWorldPosition),
+                  Viewer=expression(host, ue.MaterialExpressionCameraPositionWS)))
+ue.log("Ashgate materials ready")
