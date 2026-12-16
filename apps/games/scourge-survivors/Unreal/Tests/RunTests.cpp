@@ -75,7 +75,57 @@ void checkGeometry() {
         assert(!ui.items.empty());
     }
 }
+void checkGlove() {
+    Run r;
+    FieldUI ui;
+    for (int i = 0; i < 4; ++i)
+        ui.press(r, 1, {660, 133.f + 50 * i});
+    assert(!r.options.automatic && r.options.sensitivity == 3 && r.options.brightness == 2 &&
+           r.options.reducedMotion);
+    auto settings = r.options;
+    r.start();
+    assert(r.options == settings && r.target() >= 0);
+    r.advance(.1f);
+    assert(r.shots == 0);
+    ui.press(r, 1, {655, 300});
+    ui.press(r, 2, {535, 190});
+    ui.drag(r, 2, {535, 30});
+    assert(r.firing && r.pitch > 1 && r.target() == -1);
+    r.advance(Run::step);
+    assert(r.shots == 1 && r.flash == 0 && r.lastCast == r.time);
+    ui.drag(r, 2, {535, 190});
+    assert(r.target() >= 0);
+    ui.release(r, 2);
+    assert(r.firing);
+    ui.cancel(r);
+    assert(!r.firing);
+    r.start();
+    r.options.reducedMotion = false;
+    for (int i = 0; i < 3; i++) {
+        r.phase = Phase::Draft;
+        r.choose(i);
+        assert(r.augments[i] == 1 && r.lastAugment == i && r.attuned == r.time);
+        Mesh raised, rest;
+        Run copy = r;
+        copy.time += .58f;
+        actors(raised, copy, true);
+        copy.time += 1;
+        actors(rest, copy, true);
+        assert(raised.size() > rest.size() && raised.size() < 24000);
+        for (auto &v : raised)
+            assert(std::isfinite(v.p.x + v.p.y + v.p.z));
+    }
+    r.start();
+    assert(r.augments[0] + r.augments[1] + r.augments[2] == 0);
+    r.advance(.2f);
+    assert(r.enemies[0].movement > .8f && r.enemies[0].gait > 0);
+    r.look(0, 200);
+    assert(r.pitch <= 1.12f);
+    r.look(0, -200);
+    assert(r.pitch >= -.97f);
+}
 int main() {
+    checkGlove();
     checkTouch();
     checkGeometry();
     Run r;

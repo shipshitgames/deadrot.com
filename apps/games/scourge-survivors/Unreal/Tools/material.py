@@ -90,7 +90,9 @@ pose = expression(host, ue.MaterialExpressionVectorParameter, parameter_name="Po
                   use_custom_primitive_data=True, primitive_data_index=0)
 local = expression(host, ue.MaterialExpressionLocalPosition,
                    included_offsets=ue.PositionIncludedOffsets.EXCLUDE_OFFSETS)
-stride = shader(host, "Stride.ush", Rest=local, Pose=pose)
+motion = expression(host, ue.MaterialExpressionVectorParameter, parameter_name="Locomotion",
+                    use_custom_primitive_data=True, primitive_data_index=4)
+stride = shader(host, "Stride.ush", Rest=local, Pose=pose, Motion=motion)
 offset = expression(host, ue.MaterialExpressionTransform,
                     transform_source_type=ue.MaterialVectorCoordTransformSource.TRANSFORMSOURCE_LOCAL)
 wire(stride, offset, "")

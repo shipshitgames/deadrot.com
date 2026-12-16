@@ -22,9 +22,12 @@ void FieldUI::line(Vec a, Vec b, unsigned c, float opacity) {
 void FieldUI::layout(const Run &r, int best) {
     items.clear();
     float l = inset + 12, b = width - l, mid = width * .5f;
+    // Dim the arena independently of text, the reticle and touch controls.
+    if (r.options.brightness < 2)
+        rect(0, 0, width, 390, 0x03050a, r.options.brightness == 0 ? .4f : .15f);
     if (r.phase == Phase::Running) {
         if (r.damageFlash > 0)
-            rect(0, 0, width, 390, red, r.damageFlash * .45f);
+            rect(0, 0, width, 390, red, r.damageFlash * (r.options.reducedMotion ? .065f : .22f));
         // Keep the arena visible. Health and progress are anchored to the margins.
         for (int i = 0; i < 5; i++) {
             rect(l + 21 * i - 1, 25, 21, 7, black, .65f);
@@ -58,6 +61,11 @@ void FieldUI::layout(const Run &r, int best) {
         }
         circle({mid, 195}, 2, r.target() < 0 ? white : orange, 0);
         if (!desktop) {
+            if (!r.options.automatic) {
+                circle({b - 135, 300}, 32, black, 0, .5f);
+                circle({b - 135, 300}, 32, trigger < 0 ? white : orange, 1.3f, .85f);
+                label(b - 135, 300, 12, "CAST", white, middle);
+            }
             Vec base = stick < 0 ? Vec{l + 53, 300} : home;
             circle(base, 43, black, 0, .23f);
             circle(base, 43, white, 1.f, .48f);
@@ -83,8 +91,11 @@ void FieldUI::layout(const Run &r, int best) {
         if (r.time < 1.6f && look < 0 && stick < 0) {
             rect(mid - 113, 326, 226, 28, black, .8f);
             label(mid, 340, 11,
-                  desktop ? "MOUSE TO TURN    /    AUTO-FIRE" : "DRAG TO TURN    /    AUTO-FIRE", white,
-                  middle);
+                  (desktop ? std::string("MOUSE TO AIM") : std::string("DRAG TO AIM")) +
+                      (r.options.automatic ? "    /    AUTO-FIRE"
+                       : desktop           ? "    /    LEFT CLICK"
+                                           : "    /    HOLD CAST"),
+                  white, middle);
         }
         // A needle on the sight ring warns about threats outside the view.
         for (const auto &e : r.enemies)
@@ -127,7 +138,7 @@ void FieldUI::layout(const Run &r, int best) {
         label(l, 169, 48, "SURVIVORS", orange);
         label(l, 217, 14, "Hold the gate. Sever the Choir.");
         label(l, 239, 12,
-              desktop ? "WASD   Move     /     Mouse   Turn     /     Space   Nova"
+              desktop ? "WASD   Move     /     Click   Cast     /     Space   Nova"
                       : "Move left thumb   /   Turn right thumb");
     } else {
         label(l, 130, 33,
@@ -136,6 +147,23 @@ void FieldUI::layout(const Run &r, int best) {
                                         : "PAUSED");
         label(l, 173, 16, number(r.kills) + " KILLS     /     LV " + number(r.level), orange);
         label(l, 208, 13, "BEST    " + number(best) + " KILLS");
+    }
+    if (r.phase == Phase::Ready || r.phase == Phase::Paused) {
+        const float x = b - 222;
+        rect(x - 12, 65, 246, 256, black, .87f);
+        label(x, 88, 13, "SETTINGS", orange);
+        const char *names[] = {"CASTING", "LOOK SPEED", "BRIGHTNESS", "MOTION"};
+        const char *light[] = {"DIM", "STANDARD", "BRIGHT"};
+        const std::string values[] = {
+            r.options.automatic ? "AUTO" : "MANUAL", number(50 + 25 * r.options.sensitivity) + "%",
+            light[r.options.brightness], r.options.reducedMotion ? "REDUCED" : "FULL"};
+        for (int i = 0; i < 4; i++) {
+            float y = 133 + i * 50;
+            rect(x, y - 22, 222, 44, 0x28252a, .94f);
+            label(x + 11, y, 11, desktop ? number(i + 1) + "   " + names[i] : names[i], white);
+            label(x + 153, y, 12, values[i], orange, middle);
+            label(x + 205, y, 14, ">", white, middle);
+        }
     }
     if (desktop)
         label(l, 343, 11, "ENTER   Play     /     ESC   Pause     /     1   2   3   Upgrade");
@@ -146,8 +174,25 @@ void FieldUI::layout(const Run &r, int best) {
                                      : "RUN AGAIN",
           black, middle);
 }
+void FieldUI::cycleSetting(Run &r, int row) {
+    auto &o = r.options;
+    if (row == 0)
+        o.automatic = !o.automatic;
+    if (row == 1)
+        o.sensitivity = (o.sensitivity + 1) % 5;
+    if (row == 2)
+        o.brightness = (o.brightness + 1) % 3;
+    if (row == 3)
+        o.reducedMotion = !o.reducedMotion;
+}
 void FieldUI::press(Run &r, int id, Vec p) {
     float l = inset + 12, b = width - l;
+    if ((r.phase == Phase::Ready || r.phase == Phase::Paused) && p.x >= b - 222 && p.x <= b && p.y >= 111 &&
+        p.y < 311) {
+        int row = int((p.y - 111) / 50);
+        cycleSetting(r, row);
+        return;
+    }
     if (r.phase == Phase::Draft) {
         if (p.y < 140 || p.y > 296 || p.x < l || p.x >= b)
             return;
@@ -169,7 +214,10 @@ void FieldUI::press(Run &r, int id, Vec p) {
         r.pause();
     } else if ((p - Vec{b - 44, 300}).length() < 47)
         r.nova();
-    else if (p.x < width * .45f) {
+    else if (!desktop && !r.options.automatic && trigger < 0 && (p - Vec{b - 135, 300}).length() < 43) {
+        trigger = id;
+        r.firing = true;
+    } else if (p.x < width * .45f) {
         if (stick < 0) {
             stick = id;
             home = cursor = p;
@@ -188,11 +236,15 @@ void FieldUI::drag(Run &r, int id, Vec p) {
         r.move = {(cursor.x - home.x) / 39, (home.y - cursor.y) / 39};
     }
     if (id == look) {
-        r.yaw += (p.x - previous.x) * .009f;
+        r.look((p.x - previous.x) * .009f, (previous.y - p.y) * .006f);
         previous = p;
     }
 }
 void FieldUI::release(Run &r, int id) {
+    if (id == trigger) {
+        trigger = -1;
+        r.firing = false;
+    }
     if (id == stick) {
         stick = -1;
         r.move = {};
@@ -201,7 +253,8 @@ void FieldUI::release(Run &r, int id) {
         look = -1;
 }
 void FieldUI::cancel(Run &r) {
-    stick = look = -1;
+    stick = look = trigger = -1;
+    r.firing = false;
     r.move = {};
 }
 } // namespace ashgate

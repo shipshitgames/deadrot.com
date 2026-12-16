@@ -9,7 +9,9 @@ void Run::spawn(Vec pos, Host type) {
         }
 }
 void Run::start() {
+    auto saved = options;
     *this = Run{};
+    options = saved;
     phase = Phase::Running;
     spawn({-2.6f, 1.4f}, Host::Ripper);
     spawn({3.4f, 3.8f}, Host::Hound);
@@ -21,10 +23,14 @@ void Run::pause() {
     if (phase == Phase::Running)
         phase = Phase::Paused;
     move = {};
+    firing = false;
 }
 void Run::choose(int index) {
     if (phase != Phase::Draft || index < 0 || index > 2)
         return;
+    ++augments[index];
+    lastAugment = index;
+    attuned = time;
     if (index == 0)
         power += 2;
     if (index == 1)
@@ -45,6 +51,12 @@ int Run::target() const {
         Vec d = e.position - player;
         float z = d.dot(facing()), side = std::abs(d.dot(facing().right()));
         if (z < 0 || side > (e.type == Host::Crown ? 1.15f : .5f) + z * .16f)
+            continue;
+        // A little vertical assistance keeps small, close targets playable on touch.
+        float aim = 1.53f + z * std::tan(pitch - .05515f);
+        float top = e.type == Host::Crown ? 3.95f : e.type == Host::Hound ? 1.18f : 2.48f;
+        float margin = (options.automatic ? .35f : .07f) + .035f * z;
+        if (aim < -margin || aim > top + margin)
             continue;
         float score = d.length() + side * 3;
         if (score < closest) {
@@ -111,12 +123,16 @@ void Run::tick() {
         nextSpawn = time + (wave == 1 ? 1.95f : wave == 2 ? 1.22f : 2.4f);
     }
     int lock = target();
-    if (lock >= 0 && cooldown <= 0) {
-        auto &e = enemies[lock];
-        impact = e.position;
-        strike(e, power);
+    if ((options.automatic ? lock >= 0 : firing) && cooldown <= 0) {
+        // A manual cast can miss. It still animates and consumes the cooldown.
+        if (lock >= 0) {
+            auto &e = enemies[lock];
+            impact = e.position;
+            strike(e, power);
+        }
+        lastCast = time;
         ++shots;
-        flash = .09f;
+        flash = lock >= 0 ? .09f : 0.f;
         cooldown = interval;
         if (phase == Phase::Cleared)
             return;
@@ -143,9 +159,9 @@ void Run::tick() {
                     if (diff.length() < space)
                         separation = separation + diff.unit() * (space - diff.length());
                 }
+            Vec previous = e.position;
             if (d.length() > (boss ? 1.85f : 1.12f)) {
                 e.position = e.position + d.unit() * (step * speed);
-                e.gait += step * speed * 5;
             } else if (e.attack <= 0 && damageFlash <= 0) {
                 hp = std::max(0, hp - (boss ? 21 : 9));
                 e.attack = 1.15f;
@@ -159,6 +175,11 @@ void Run::tick() {
             e.position = e.position + separation * (step * 3);
             e.position.x = std::clamp(e.position.x, -11.6f, 11.6f);
             e.position.y = std::clamp(e.position.y, -11.6f, 11.6f);
+            float travel = (e.position - previous).length();
+            float size = boss ? 3.85f : e.type == Host::Hound ? 1.57f : 2.45f;
+            // Each planted foot travels 26 model centimetres in half a cycle.
+            e.gait += travel * 3.14159265f / (.26f * size);
+            e.movement += (std::min(1.f, travel / (speed * step)) - e.movement) * .23f;
         }
 }
 } // namespace ashgate

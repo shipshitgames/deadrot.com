@@ -23,10 +23,26 @@ struct Enemy {
     Vec position;
     Host type = Host::Ripper;
     int health = 0;
-    float hit = 0, attack = 0, gait = 0;
+    float hit = 0, attack = 0, gait = 0, movement = 0;
     bool alive() const { return health > 0; }
 };
+struct Preferences {
+    bool automatic = true, reducedMotion = false;
+    int sensitivity = 2, brightness = 1;
+    float lookScale() const { return .5f + .25f * sensitivity; }
+    bool operator==(const Preferences &) const = default;
+};
 struct Run {
+    Preferences options;
+    bool firing = false;
+    float pitch = 0;
+    float lastCast = -10, attuned = -10;
+    std::array<int, 3> augments{};
+    int lastAugment = 0;
+    void look(float dx, float dy) {
+        yaw += dx * options.lookScale();
+        pitch = std::clamp(pitch + dy * options.lookScale(), -.97f, 1.12f);
+    }
     static constexpr int bossHealth = 105;
     static constexpr int capacity = 24;
     static constexpr float step = 1.f / 60.f;

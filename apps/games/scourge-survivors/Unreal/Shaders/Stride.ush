@@ -1,12 +1,25 @@
-// Centimetres in the Host master's bind pose. X separates the two sides.
-// Bend the outer arms in counterphase to the legs, keeping the hips joined.
+// Centimetres in the sculpt's local frame (+Y forward). The master has
+// staggered feet at Y=9 and -19. Centre them before applying the gait.
 float side = clamp(Rest.x*.35,-1.,1.);
-float arm = smoothstep(13.,23.,abs(Rest.x)) * (1.-smoothstep(48.,85.,Rest.z));
-float foot = (1.-smoothstep(4.,54.,Rest.z))*(1.-arm);
-float torso = smoothstep(24.,85.,Rest.z);
-float swing = side*Pose.x;
+float torso = smoothstep(25.,83.,Rest.z);
+// Outer toes reach as far sideways as the forearms. Exclude the feet.
+float arm = smoothstep(18.,24.,abs(Rest.x)) * smoothstep(12.,24.,Rest.z)
+            * (1.-smoothstep(54.,88.,Rest.z));
+float foot = (1.-smoothstep(7.,54.,Rest.z))*(1.-arm);
+float knee = smoothstep(7.,26.,Rest.z)*(1.-smoothstep(26.,49.,Rest.z))*(1.-arm);
 float low = Pose.z<0. ? 1. : 0.;
 float attack = abs(Pose.z)-low;
-return float3(2.*torso*Pose.x+arm*side*3.,
-              swing*(foot*13.-arm*12.)+torso*(4.+attack*8.+low*15.-Pose.y*4.)+arm*attack*21.,
-              foot*max(0.,swing)*8.+torso*(abs(swing)*2.-attack*5.-low*16.)+arm*(4.+attack*16.-low*11.));
+float walk = Motion.x;
+float breath = Motion.y;
+float cycle = frac(Pose.x*.15915494 + (side>0. ? .5 : 0.));
+float swing = saturate((cycle-.5)*2.);
+float lift = 4.*swing*(1.-swing);
+float stride = cycle<.5 ? 13.-52.*cycle : lerp(-13.,13.,smoothstep(0.,1.,swing));
+float travel = walk*(side*14.+stride);
+float sway = sin(Pose.x)*walk;
+float heave = abs(sway)*3.-attack*6.+breath*1.15;
+return float3(torso*(sway*3.1+side*attack*2.)+arm*side*(3.+breath*2.),
+              foot*travel+knee*lift*walk*6.+torso*(3.+attack*10.+low*14.-Pose.y*5.)
+                  +arm*(attack*25.-walk*stride*1.18+breath*2.),
+              foot*lift*walk*9.+torso*(heave-low*14.)
+                  +arm*(4.+attack*19.-low*11.+heave+walk*lift*4.));

@@ -180,7 +180,7 @@ static UIColor *tint(unsigned c, float alpha) {
                       ui.width / 390,
                       run.time,
                       float(view.drawableSize.width),
-                      float(view.drawableSize.height)};
+                      float(view.drawableSize.height),run.pitch,0,0,0};
     [enc setFragmentBytes:camera length:sizeof camera atIndex:1];
     [enc setRenderPipelineState:sky];
     [enc drawPrimitives:MTLPrimitiveTypeTriangle vertexStart:0 vertexCount:3];
