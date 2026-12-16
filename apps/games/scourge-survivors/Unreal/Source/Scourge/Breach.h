@@ -1,29 +1,24 @@
 #pragma once
-#include <algorithm>
-#include <array>
-#include <cmath>
+#include "Maps/Arena.h"
 
 namespace ashgate {
-struct Vec {
-    float x = 0, y = 0;
-    Vec operator+(Vec v) const { return {x + v.x, y + v.y}; }
-    Vec operator-(Vec v) const { return {x - v.x, y - v.y}; }
-    Vec operator*(float s) const { return {x * s, y * s}; }
-    float length() const { return std::sqrt(x * x + y * y); }
-    Vec unit() const { return *this * (1.f / std::max(.0001f, length())); }
-    Vec right() const { return {y, -x}; }
-    float dot(Vec v) const { return x * v.x + y * v.y; }
-};
-inline Vec heading(float a) {
-    return {std::sin(a), std::cos(a)};
-}
 enum class Phase { Ready, Running, Paused, Draft, Lost, Cleared };
 enum class Host { Ripper, Hound, Crown };
+// An announced flank: always through the west gate, and through the east gate
+// as well once the gallery has already been rushed.
+struct Rush {
+    float remaining = 0;
+    bool pincer = false;
+};
 struct Enemy {
     Vec position;
     Host type = Host::Ripper;
     int health = 0;
     float hit = 0, attack = 0, gait = 0, movement = 0;
+    float feet = 0;
+    Vec waypoint{};
+    int rethink = 0, via = -1;
+    bool rush = false;
     bool alive() const { return health > 0; }
 };
 struct Preferences {
@@ -44,17 +39,23 @@ struct Run {
         pitch = std::clamp(pitch + dy * options.lookScale(), -.97f, 1.12f);
     }
     static constexpr int bossHealth = 105;
+    static constexpr int rushHealth = 10; // Survives one Nova.
     static constexpr int capacity = 24;
     static constexpr float step = 1.f / 60.f;
-    static constexpr float bounds = 11;
+    static constexpr float bounds = maps::foundryMap.bounds;
     Phase phase = Phase::Ready;
     std::array<Enemy, capacity> enemies{};
-    Vec player{0, -4}, move{}, impact{};
+    Vec player = maps::foundryMap.start, move{}, impact{};
+    float feet = 0, fallSpeed = 0, impactHeight = 0;
+    Rush warning{};
+    float nextRush = 6, perch = 0;
+    int rushes = 0;
     float yaw = 0, time = 0, damageFlash = 0, flash = 0, pulse = 0, recharge = 0;
     int hp = 100, kills = 0, level = 1, xp = 0, wave = 1, shots = 0;
     int power = 2;
     float interval = .31f;
-    float nextSpawn = 0, cooldown = 0, remainder = 0;
+    float nextSpawn = 0, cooldown = 0;
+    double remainder = 0;
     int spawned = 0;
     float stride = 0;
     void start();
@@ -67,7 +68,11 @@ struct Run {
     int target() const;
 
   private:
-    void spawn(Vec pos, Host type);
+    Enemy *spawn(maps::GateId gate, Host type, int slot = 0, int via = -1);
+    void rush();
+    void waves();
+    void pursue(Enemy &enemy);
+    void travel();
     void strike(Enemy &enemy, int amount);
     void tick();
 };

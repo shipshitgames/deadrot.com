@@ -28,7 +28,8 @@ def expression(mat, kind, **properties):
 
 
 def wire(source, target, name):
-    if not edit.connect_material_expressions(source, "", target, name):
+    node, output = source if isinstance(source, tuple) else (source, "")
+    if not edit.connect_material_expressions(node, output, target, name):
         raise RuntimeError("Cannot connect " + name)
 
 
@@ -55,8 +56,9 @@ def save(mat, color):
 
 
 stage = material("M_Ashgate")
+paint = expression(stage, ue.MaterialExpressionVertexColor)
 save(stage, shader(stage, "Foundry.ush",
-                   Paint=expression(stage, ue.MaterialExpressionVertexColor),
+                   Paint=paint, FinishId=(paint, "A"),
                    Place=expression(stage, ue.MaterialExpressionWorldPosition),
                    Viewer=expression(stage, ue.MaterialExpressionCameraPositionWS),
                    ScreenUV=expression(stage, ue.MaterialExpressionScreenPosition),
@@ -92,14 +94,18 @@ local = expression(host, ue.MaterialExpressionLocalPosition,
                    included_offsets=ue.PositionIncludedOffsets.EXCLUDE_OFFSETS)
 motion = expression(host, ue.MaterialExpressionVectorParameter, parameter_name="Locomotion",
                     use_custom_primitive_data=True, primitive_data_index=4)
-stride = shader(host, "Stride.ush", Rest=local, Pose=pose, Motion=motion)
+plane = expression(host, ue.MaterialExpressionVectorParameter, parameter_name="Incline",
+                   use_custom_primitive_data=True, primitive_data_index=8)
+levels = expression(host, ue.MaterialExpressionVectorParameter, parameter_name="Levels",
+                    use_custom_primitive_data=True, primitive_data_index=12)
+stride = shader(host, "Stride.ush", Rest=local, Pose=pose, Motion=motion, Incline=plane, Levels=levels)
 offset = expression(host, ue.MaterialExpressionTransform,
                     transform_source_type=ue.MaterialVectorCoordTransformSource.TRANSFORMSOURCE_LOCAL)
 wire(stride, offset, "")
 if not edit.connect_material_property(offset, "", ue.MaterialProperty.MP_WORLD_POSITION_OFFSET):
     raise RuntimeError("Cannot connect host movement")
 texture = assets.load_asset(host_root + "Textures/texture_pbr_20250901")
-save(host, shader(host, "Chitin.ush", Pose=pose,
+save(host, shader(host, "Chitin.ush", Pose=pose, Motion=motion,
                   Hide=expression(host, ue.MaterialExpressionTextureSample, texture=texture),
                   Surface=expression(host, ue.MaterialExpressionPixelNormalWS),
                   Place=expression(host, ue.MaterialExpressionWorldPosition),

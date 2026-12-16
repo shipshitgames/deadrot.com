@@ -124,7 +124,82 @@ void checkGlove() {
     r.look(0, -200);
     assert(r.pitch >= -.97f);
 }
+void checkGallery() {
+    constexpr auto &map = maps::foundryMap;
+    Run r;
+    r.phase = Phase::Running;
+    r.options.reducedMotion = true;
+    r.feet = map.deck();
+    r.player = {0, map.gallery.box.bottom + .5f};
+    assert(std::abs(eye(r) - r.feet - 1.53f) < .00001f);
+    Mesh mesh;
+    // The effect positions and the glove must follow the player vertically.
+    r.pulse = .25f;
+    r.flash = .09f;
+    r.impact = map.ramps[0].north();
+    r.impactHeight = map.deck() + .82f;
+    actors(mesh, r, true);
+    int ring = 0, sparks = 0, glove = 0;
+    for (const auto &v : mesh) {
+        Vec xy{v.p.x, v.p.y};
+        if (v.finish == Finish::Glove) {
+            assert(std::abs(v.p.z - eye(r)) < .4f);
+            ++glove;
+        } else if (std::abs(v.p.z - r.feet - .24f) < .00001f && (xy - r.player).length() > 2.5f)
+            ++ring;
+        else if ((xy - r.impact).length() < .00001f && std::abs(v.p.z - r.impactHeight) < .00001f)
+            ++sparks;
+    }
+    assert(ring && sparks && glove);
+    r.pulse = r.flash = 0;
+    auto &e = r.enemies.front();
+    e.health = 10;
+    for (auto ramp : map.ramps) {
+        for (float y : {ramp.bottom - .15f, ramp.bottom + .1f, (ramp.bottom + ramp.top) * .5f,
+                        ramp.top - .1f, ramp.top + .15f}) {
+            e.position = {ramp.south().x, y};
+            e.feet = std::clamp(map.slope(ramp, y), 0.f, map.deck());
+            actors(mesh, r, true);
+            int count = 0;
+            for (const auto &v : mesh) {
+                if (v.finish != Finish::Shadow)
+                    continue;
+                float z = std::clamp(map.slope(ramp, v.p.y), 0.f, map.deck());
+                assert(v.p.z > z && v.p.z < z + .025f);
+                ++count;
+            }
+            assert(count > 0);
+        }
+    }
+    e.feet = 0;
+    e.position = r.player;
+    actors(mesh, r, true);
+    for (const auto &v : mesh)
+        if (v.finish == Finish::Shadow)
+            assert(v.p.z < .025f);
+    FieldUI ui;
+    ui.width = 680;
+    for (bool pincer : {false, true}) {
+        r.warning = {.75f, pincer};
+        ui.layout(r, 0);
+        auto shown = [&](const char *name) {
+            return std::any_of(ui.items.begin(), ui.items.end(), [&](const Item &i) {
+                return i.text == name && i.y > 50 && i.y < 100;
+            });
+        };
+        assert(shown("WEST RUSH") && shown("EAST RUSH") == pincer);
+        actors(mesh, r, true);
+        bool west = false, east = false;
+        for (const auto &v : mesh)
+            if (v.finish == Finish::Signal) {
+                west |= v.p.x < map.gates[maps::West].center.x;
+                east |= v.p.x > map.gates[maps::East].center.x;
+            }
+        assert(west && east == pincer);
+    }
+}
 int main() {
+    checkGallery();
     checkGlove();
     checkTouch();
     checkGeometry();

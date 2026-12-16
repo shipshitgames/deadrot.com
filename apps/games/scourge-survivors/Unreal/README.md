@@ -4,6 +4,10 @@ Ashgate is a short, offline first-person arena prototype. Play the Pyre Ranger, 
 
 Drag with the left thumb to move and the right thumb to aim horizontally and vertically. Auto casting is on by default for touch. In manual mode, hold CAST to attack. Tap the sun to cast Nova. At each level, choose damage, attack speed or a heal that also restores Nova. The upper right button pauses the run. Returning from the background requires a tap to resume. The best elimination count is local.
 
+The long west ramp and short east ramp lead to the gallery. Follow the paired chevrons up, or run between the marked ends of the front rail to drop back into the furnace loop. The opening under the gallery stays clear. Nova spreads horizontally from your current height, including across the open drop.
+
+Holding high ground draws a west rush, then a rush from both sides. Lit gateposts and chevrons mark each entrance. The HUD names each gate and points toward it relative to your view. A down arrow means behind you. Rush Hounds glow orange. Reduced motion keeps the warning lights steady.
+
 ### Pyre glove and comfort settings
 
 Click or tap the rows on the title or pause screen to cycle casting mode, look speed, brightness and motion. On desktop, keys 1–4 also cycle the four settings in order. During the upgrade draft, 1–3 choose an augment. Unreal saves the choices on the device. Reduced motion removes walking bob and upgrade spirals, softens the damage tint and reduces glove movement.
@@ -48,9 +52,21 @@ The smoke step runs a standalone editor game with the touch HUD, enters the aren
 
 The iOS step builds an **unsigned** ARM64 development target and verifies its bundle identifier. The cook step compiles iOS shaders and prepares assets for the Entry map. The stage step assembles development content under Saved/StagedBuilds. Run these steps sequentially so SDK validation can acquire the Unreal build lock. To deploy, select the appropriate Apple team and a registered identifier in the Xcode project settings, cook and package for iOS in Unreal, then install the signed development build on the test phone. The simulator preview has its own identifier and save data. Never commit signing assets or generated build output.
 
+## Capture the two levels
+
+After the editor build, run these separately from the project directory. Each run holds the gallery at a fixed 60 Hz with manual casting, freezes the simulation at selected ticks and repositions the observer for each shot. Three shots also advance through the drop, a Nova and a manual cast. The Mac run uses full motion. The phone framing uses reduced motion and includes both touch buttons. Neither writes the player's settings or best score.
+
+```sh
+editor="/Users/Shared/Epic Games/UE_5.9/Engine/Binaries/Mac/UnrealEditor.app/Contents/MacOS/UnrealEditor"
+"$editor" "$PWD/Scourge.uproject" -game -windowed -ResX=1600 -ResY=800 -unattended -nosound -AshgateCapture -NoScreenMessages
+"$editor" "$PWD/Scourge.uproject" -game -windowed -ResX=1280 -ResY=590 -unattended -nosound -AshgateCapture -TouchHUD -NoScreenMessages
+```
+
+Look for `AshgateMac-*.png` and `AshgatePhone-*.png` under `Saved/Screenshots/MacEditor`. Both runs render in Unreal on Mac. Phone framing verifies HUD placement only.
+
 ## Measure performance
 
-Run a Development build with `-ScourgeBench` to play a scripted 34 second run, record it with the CSV profiler under Saved/Profiling/CSV and quit. Use the same window size for every run.
+Run a Development build with `-ScourgeBench` to play a scripted run of about 35 seconds, record it with the CSV profiler under Saved/Profiling/CSV and quit. Use the same window size for every run.
 
 ```sh
 "/Users/Shared/Epic Games/UE_5.9/Engine/Binaries/Mac/UnrealEditor.app/Contents/MacOS/UnrealEditor" \

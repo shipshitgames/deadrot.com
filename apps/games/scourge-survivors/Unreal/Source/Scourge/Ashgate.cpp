@@ -1,6 +1,7 @@
 #include "Ashgate.h"
 namespace ashgate {
 namespace {
+constexpr auto &arena = maps::foundryMap;
 constexpr float tau = 6.2831853f;
 using Color = unsigned;
 constexpr Color ink = 0x100f16, steel = 0x48424a, bone = 0xe6c6a0, acid = 0xbaff24, flare = 0xff7224,
@@ -13,12 +14,13 @@ struct Brush {
     Point origin{};
     Vec forward{0, 1};
     float scale = 1;
+    Finish finish = Finish::World;
     Point world(Point p) const {
         return origin +
                Point{p.x * forward.y + p.y * forward.x, p.y * forward.y - p.x * forward.x, p.z} * scale;
     }
     void tri(Point a, Point b, Point c, Point color) {
-        m.insert(m.end(), {{world(a), color}, {world(b), color}, {world(c), color}});
+        m.insert(m.end(), {{world(a), color, finish}, {world(b), color, finish}, {world(c), color, finish}});
     }
     void face(Point a, Point b, Point c, Point d, Color col, float strength = 1) {
         Point color = rgb(col) * strength;
@@ -72,7 +74,7 @@ void railing(Brush &g, float left, float right, float depth, float height) {
 
 void furnace(Brush &g, float x, float y, float h, float w) {
     // Open ribs on the upper boiler expose the kiln from every approach.
-    g.rod({x, y, 0}, {x, y, h}, w, w * .8f, 0x382a2a, 12);
+    g.rod({x, y, -10}, {x, y, h}, w, w * .8f, 0x382a2a, 12);
     g.rod({x, y, h * .41f}, {x, y, h * .7f}, w * .98f, w * .94f, 0xff6821, 12);
     for (int k = 0; k < 12; ++k) {
         Vec dir = heading(k * tau / 12);
@@ -100,17 +102,147 @@ void standard(Brush &g) {
     }
 }
 
+Brush portal(Mesh &mesh, const maps::Gate &entry) {
+    // The spawn slots sit just inside the lintel, clear of the wall.
+    Vec outward = entry.inward * -1;
+    Vec jamb = entry.center + outward * (arena.floorHalfSize - .94f - entry.center.dot(outward));
+    return {mesh, {jamb.x, jamb.y, 0}, outward};
+}
+void sideGate(Brush g) {
+    // A dark throat behind the signal stays legible in furnace haze.
+    g.finish = Finish::Matte;
+    g.box({0, .13f, 1.8f}, {4.65f, .22f, 3.6f}, ink);
+    // Iron shutters with a hot seam at the bottom of the shaft.
+    for (int j = -4; j <= 4; ++j) {
+        float x = j * .44f;
+        g.box({x, 0, 1.53f}, {.41f, .022f, 2.95f}, j % 2 ? 0x39282c : 0x30222b);
+        for (float z : {.2f, .51f})
+            g.box({x, -.02f, z}, {.29f, .012f, .105f}, z < .3f ? 0xed6422 : 0x963c1a);
+    }
+    g.finish = Finish::World;
+    g.box({0, 0, 3.56f}, {5.14f, .42f, .46f}, steel);
+    for (float s : {-1.f, 1.f}) {
+        g.box({s * 2.26f, 0, 1.66f}, {.44f, .42f, 3.32f}, 0x674234);
+        for (float z : {.32f, 1.62f, 3.16f})
+            g.box({s * 2.26f, -.06f, z}, {.55f, .37f, .15f}, steel);
+        g.box({s * 2, -.09f, 1.58f}, {.09f, .15f, 3.16f}, flare);
+        g.rod({s * 2, -.08f, 2.58f}, {s * 1.25f, -.08f, 3.35f}, .16f, .16f, steel, 4);
+    }
+    for (int j = -4; j <= 4; ++j)
+        g.box({j * .39f, -.05f, 3.12f}, {.28f, .14f, .5f}, 0x443335);
+}
+void signal(Brush g, const Run &r) {
+    // Only the two light strips and chevrons change during the warning.
+    g.finish = Finish::Signal;
+    float glow = r.options.reducedMotion ? 1.f : .88f + .12f * std::cos(r.warning.remaining * 10);
+    for (float s : {-1.f, 1.f}) {
+        float x = s * 2.26f;
+        g.face({x - .13f, -.26f, .45f}, {x + .13f, -.26f, .45f}, {x + .13f, -.26f, 3.05f},
+               {x - .13f, -.26f, 3.05f}, flare, glow);
+        for (float z : {3.55f, 4.12f})
+            g.face({0, -.27f, z}, {s * 1.14f, -.27f, z + .48f}, {s * 1.14f, -.27f, z + .78f},
+                   {0, -.27f, z + .3f}, light, glow);
+    }
+}
+
+void block(Brush &g, maps::Block b, Color color) {
+    const auto &r = b.box;
+    g.box({r.south().x, (r.bottom + r.top) * .5f, b.base + b.height * .5f},
+          {r.right - r.left, r.top - r.bottom, b.height}, color);
+}
+void stack(Brush &g, maps::Block b) {
+    // Solid furnace casing with a recessed grille painted onto each face.
+    block(g, b, 0x513839);
+    auto r = b.box;
+    for (Vec n : {Vec{0, 1}, Vec{1, 0}, Vec{0, -1}, Vec{-1, 0}}) {
+        float w = (n.x ? r.top - r.bottom : r.right - r.left) * .5f;
+        Vec center{r.south().x, (r.bottom + r.top) * .5f};
+        Vec p = center - n * ((n.x ? r.right - r.left : r.top - r.bottom) * .5f);
+        Brush wall{g.m, {p.x, p.y, b.base}, n};
+        auto panel = [&](float x, float z, float width, float height, float offset, Color c) {
+            wall.face({x, -offset, z}, {x + width, -offset, z}, {x + width, -offset, z + height},
+                      {x, -offset, z + height}, c);
+        };
+        for (float z : {.06f, b.height - .32f})
+            panel(-w, z, 2 * w, .25f, .005f, ink);
+        for (float x : {-w, w - .12f})
+            panel(x, .32f, .12f, b.height - .64f, .005f, steel);
+        panel(-w * .7f, b.height * .36f, 1.4f * w, .78f, .006f, ink);
+        for (int j = -2; j <= 2; ++j)
+            panel((j * .24f - .06f) * w, b.height * .36f + .1f, w * .12f, .58f, .012f, 0xff6321);
+    }
+}
+
+// Paint chevrons in the plane of the walking surface, pointing along the exit.
+void arrows(Brush g, Vec p, float z, float grade, float direction) {
+    g.finish = Finish::Signal;
+    for (float offset : {0.f, .44f})
+        for (float s : {-1.f, 1.f}) {
+            auto mark = [&](float x, float y) {
+                float dy = direction * (offset + y);
+                return Point{p.x + s * x, p.y + dy, z + grade * dy + .008f};
+            };
+            g.face(mark(0, .29f), mark(.58f, 0), mark(.58f, .15f), mark(0, .44f), light);
+        }
+}
+void ramp(Brush g, maps::Rect r) {
+    auto point = [r](float x, float y) { return Point{x, y, arena.slope(r, y)}; };
+    for (float x : {r.left, r.right})
+        g.tri(point(x, r.bottom), {x, r.top, 0}, point(x, r.top), rgb(0x47343a));
+    g.finish = Finish::Tread;
+    g.face(point(r.left, r.bottom), point(r.right, r.bottom), point(r.right, r.top),
+           point(r.left, r.top), 0x454451);
+    g.finish = Finish::Signal;
+    for (float x : {r.left, r.right - .11f}) {
+        Point a = point(x, r.bottom) + Point{0, 0, .005f}, b = point(x, r.top) + Point{0, 0, .005f};
+        Point strip{.11f, 0, 0};
+        g.face(a, a + strip, b + strip, b, flare);
+    }
+    arrows(g, r.south(), 0, arena.deck() / (r.top - r.bottom), 1);
+}
+void gallery(Brush g) {
+    for (auto cover : arena.cover)
+        stack(g, cover);
+    for (int i = 0; i < 2; ++i) {
+        block(g, arena.pier(i), 0x413139);
+        ramp(g, arena.ramps[i]);
+    }
+    auto r = arena.gallery.box;
+    float z = arena.deck();
+    block(g, arena.gallery, ink);
+    g.finish = Finish::Tread;
+    g.face({r.left, r.bottom, z + .003f}, {r.right, r.bottom, z + .003f},
+           {r.right, r.top, z + .003f}, {r.left, r.top, z + .003f}, 0x454451);
+    g.finish = Finish::World;
+    for (auto rail : arena.rails()) {
+        auto cap = rail;
+        cap.height = .085f;
+        rail.height -= cap.height;
+        cap.base += rail.height;
+        block(g, rail, steel);
+        block(g, cap, 0xd78042);
+    }
+    float y = r.bottom;
+    g.finish = Finish::Signal;
+    g.face({arena.gapLeft, y - .005f, arena.gallery.base}, {arena.gapRight, y - .005f, arena.gallery.base},
+           {arena.gapRight, y - .005f, z}, {arena.gapLeft, y - .005f, z}, flare);
+    arrows(g, {(arena.gapLeft + arena.gapRight) * .5f, y + 1.03f}, z, 0, -1);
+    for (float x : {arena.gapLeft, arena.gapRight - .14f})
+        g.face({x, y, z + .007f}, {x + .14f, y, z + .007f}, {x + .14f, y + .93f, z + .007f},
+               {x, y + .93f, z + .007f}, flare);
+}
+
 void gate(Brush &g, int index) {
     // Keep the side yards open above the parapet so the furnaces have depth.
-    bool doors = index % 2 == 0;
-    g.box({0, 12.58f, 1.05f}, {25, .86f, 2.1f}, 0x30292b);
+    bool doors = index == maps::North || index == maps::South;
+    g.box({0, 12.58f, 1.05f}, {2 * arena.floorHalfSize, .86f, 2.1f}, 0x30292b);
     railing(g, -12, 12, 12, 2.1f);
     furnace(g, -12, 21, 13.4f + index, 2.2f);
     furnace(g, 6, 25, 17 - index, 2.7f);
     furnace(g, 14, 18, 9.3f + index, 1.3f);
     for (int k = 0; k < 9; k++) {
         float x = -19 + k * 4.6f, h = 8 + ((k * 13 + index * 3) % 11);
-        g.rod({x, 29, 0}, {x, 29, h}, .83f, .49f, 0x26202a);
+        g.rod({x, 29, -10}, {x, 29, h}, .83f, .49f, 0x26202a);
         g.rod({x, 29, h - .65f}, {x, 29, h - .4f}, .6f, .6f, flare);
     }
     float deck = 5.1f + index * .93f;
@@ -135,6 +267,7 @@ void gate(Brush &g, int index) {
         }
     }
     if (!doors) {
+        sideGate(portal(g.m, arena.gates[index]));
         for (int k = 0; k < 3; k++) {
             float z = 3.1f + k * .85f, w = k == 2 ? .54f : .23f;
             float x = -5 + k * 3.f;
@@ -181,35 +314,76 @@ void gate(Brush &g, int index) {
 void foundry(Mesh &mesh) {
     mesh.clear();
     Brush g{mesh};
-    g.box({0, 0, -.17f}, {25, 25, .22f}, ink);
+    g.box({0, 0, -.17f}, {2 * arena.floorHalfSize, 2 * arena.floorHalfSize, .22f}, ink);
     for (int i = -6; i < 6; i++)
         for (int j = -6; j < 6; j++) {
             float x = i * 2 + 1.f, y = j * 2 + 1.f;
             g.box({x, y, -.06f}, {1.977f, 1.979f, .12f}, (i * 7 + j) % 3 ? 0x322d32 : 0x393336);
         }
     for (int i = 0; i < 4; i++) {
-        g.forward = heading(tau * i / 4);
+        g.forward = arena.gates[i].inward * -1;
         gate(g, i);
-        g.box({0, 5.8f, .004f}, {11.66f, .5f, .006f}, ink);
-        for (int k = -48; k < 49; k++)
-            g.box({k * .12f, 5.8f, .009f}, {.039f, .47f, .012f}, steel);
-        for (float y : {5.54f, 6.06f})
-            g.box({0, y, .009f}, {12, .069f, .011f}, 0x8b5136);
     }
+    gallery(Brush{mesh});
 }
 namespace {
+// Clip one shaded disc to each supporting plane. The pieces meet at the
+// changes of grade without bridging the gap or projecting past the sides.
+void shadow(Mesh &mesh, const Enemy &e, float scale) {
+    auto ramp = footRamp(e);
+    auto deck = arena.gallery.box;
+    float radius = scale * .86f;
+    auto slice = [&](float low, float high, float left, float right, float level, bool inclined) {
+        float a = std::max(low, e.position.y - radius), b = std::min(high, e.position.y + radius);
+        if (a >= b)
+            return;
+        // Fade to the floor beneath: dry steel reads lighter than the wet plates.
+        Point fall = rgb(inclined || level > 0 ? 0x43444f : 0x312c31);
+        auto vertex = [&](float x, float y) {
+            Vec d = Vec{x, y} - e.position;
+            float fade = std::min(1.f, d.dot(d) / (radius * radius));
+            float z = inclined ? arena.slope(*ramp, y) : level;
+            // Give darker pixels depth priority wherever two shadows overlap.
+            float bias = .019f - .008f * fade;
+            return Vertex{{x, y, z + bias}, rgb(0x0b0910) + fall * fade, Finish::Shadow};
+        };
+        Vertex center = vertex(e.position.x, std::clamp(e.position.y, a, b));
+        Vertex lastL{}, lastR{};
+        // A triangle fan costs 24 vertices on a single plane. Add a chord at a cut.
+        for (float t : {0.f, .146447f, .5f, .853553f, 1.f}) {
+            float y = a + (b - a) * t;
+            float dy = y - e.position.y;
+            float w = std::sqrt(std::max(0.f, radius * radius - dy * dy));
+            Vertex l = vertex(std::max(left, e.position.x - w), y);
+            Vertex r = vertex(std::min(right, e.position.x + w), y);
+            if (t > 0)
+                mesh.insert(mesh.end(), {center, lastL, l, center, r, lastR});
+            if (((t == 0 && a == low) || (t == 1 && b == high)) && y != center.p.y) {
+                Vertex mid = vertex(e.position.x, y);
+                mesh.insert(mesh.end(), {center, l, mid, center, mid, r});
+            }
+            lastL = l;
+            lastR = r;
+        }
+    };
+    float edge = arena.floorHalfSize;
+    if (e.feet == 0 || ramp)
+        slice(-edge, ramp ? ramp->bottom : edge, -edge, edge, 0, false);
+    if (ramp)
+        slice(ramp->bottom, ramp->top, ramp->left, ramp->right, 0, true);
+    if (e.feet > 0)
+        slice(deck.bottom, deck.top, deck.left, deck.right, arena.deck(), false);
+}
 void host(Brush g, const Enemy &e, const Run &run, bool sculpted) {
-    g.origin = {e.position.x, e.position.y, 0};
+    g.origin = {e.position.x, e.position.y, e.feet};
     g.forward = (run.player - e.position).unit();
     bool hound = e.type == Host::Hound;
     g.scale = e.type == Host::Crown ? 1.85f : hound ? .63f : 1;
     float walk = std::sin(e.gait), lift = .058f * std::abs(walk), lunging = std::max(0.f, e.attack - .85f);
     Color shell = e.hit > 0 ? 0xffdc87 : 0x593942, hide = e.hit > 0 ? flare : 0x30222b;
-    for (int i = 0; i < 4; i++) {
-        float radius = .94f - .127f * i;
-        g.rod({0, 0, .023f + .001f * i}, {0, 0, .024f + .001f * i}, radius, radius, 0x30252b - i * 0x090708,
-              16);
-    }
+    shadow(g.m, e, g.scale);
+    if (e.rush && !e.hit)
+        shell = flare;
     if (sculpted)
         return;
     float height = (hound ? .68f : 1.04f) + lift;
@@ -221,6 +395,10 @@ void host(Brush g, const Enemy &e, const Run &run, bool sculpted) {
         Point hip = pelvis + Point{side * .2f, 0, 0};
         Point knee{side * .34f, .19f + .24f * stride, height * .48f};
         Point foot{side * .35f, .48f * stride - .23f, .12f + .2f * std::max(0.f, stride)};
+        if (auto *ramp = footRamp(e)) {
+            float ground = std::clamp(arena.slope(*ramp, g.world(foot).y), 0.f, arena.deck());
+            foot.z += (ground - e.feet) / g.scale;
+        }
         g.rod(hip, knee, .2f, .15f, shell);
         g.rod(knee, foot, .16f, .083f, hide);
         g.rod(knee + Point{0, .11f, .1f}, knee + Point{0, .16f, -.21f}, .115f, .028f, bone);
@@ -442,7 +620,10 @@ void gauntlet(Brush g, const Run &r) {
     float cs = std::cos(r.pitch), sn = std::sin(r.pitch);
     g.origin = {r.player.x, r.player.y, eye(r)};
     g.forward = r.facing();
+    // Uniform eye-space scaling preserves the silhouette inside the player's clearance.
+    g.scale = .32f;
     for (auto i = first; i < g.m.size(); ++i) {
+        g.m[i].finish = Finish::Glove;
         Point p = g.m[i].p;
         g.m[i].p = g.world({p.x, p.y * cs - p.z * sn, p.z * cs + p.y * sn});
     }
@@ -460,10 +641,16 @@ void actors(Mesh &mesh, const Run &run, bool sculpted) {
                 std::fmod(t * .82f, 7.f)};
         g.tri(p, p + Point{.016f, .012f, 0}, p + Point{.03f, .02f, .075f}, rgb(i % 3 ? flare : light));
     }
+    if (run.warning.remaining > 0) {
+        signal(portal(mesh, arena.gates[maps::West]), run);
+        if (run.warning.pincer)
+            signal(portal(mesh, arena.gates[maps::East]), run);
+    }
+    // Nova is a wave in air. Keep it level as it crosses the open drop.
     if (run.pulse > 0)
-        g.ring({run.player.x, run.player.y, .24f}, (.45f - run.pulse) * 13, .22f, light);
+        g.ring({run.player.x, run.player.y, run.feet + .24f}, (.45f - run.pulse) * 13, .22f, light);
     if (run.flash > 0) {
-        Point hit{run.impact.x, run.impact.y, 1.35f};
+        Point hit{run.impact.x, run.impact.y, run.impactHeight};
         for (int i = 0; i < 12; i++) {
             Vec h = heading(i * tau / 12);
             g.rod(hit, hit + Point{h.x * run.flash * 6, h.y * run.flash * 6, .32f * std::sin(i * 2.f)}, .035f,

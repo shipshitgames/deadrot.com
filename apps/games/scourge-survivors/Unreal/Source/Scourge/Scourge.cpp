@@ -31,7 +31,8 @@ void AddSky(ashgate::Mesh &Mesh) {
         auto A = ashgate::heading(I * UE_TWO_PI / 32) * 48;
         auto B = ashgate::heading((I + 1) * UE_TWO_PI / 32) * 48;
         ashgate::Point Dusk{.39f, .08f, .1f}, Fire{1, .54f, .24f};
-        ashgate::Vertex P{{A.x, A.y, 0}, Fire}, Q{{B.x, B.y, 0}, Fire};
+        // The gallery can see below the horizon through the outer gantries.
+        ashgate::Vertex P{{A.x, A.y, -32}, Fire}, Q{{B.x, B.y, -32}, Fire};
         ashgate::Vertex R{{B.x, B.y, 31}, Dusk}, S{{A.x, A.y, 31}, Dusk};
         ashgate::Vertex Zenith{{0, 0, 42}, Dusk};
         Mesh.insert(Mesh.end(), {P, Q, R, P, R, S, S, R, Zenith});
@@ -39,15 +40,17 @@ void AddSky(ashgate::Mesh &Mesh) {
 }
 FColor Pigment(const ashgate::Vertex &V) {
     auto C = V.color;
-    return FLinearColor(C.x, C.y, C.z).ToFColor(false);
+    FColor Color = FLinearColor(C.x, C.y, C.z).ToFColor(false);
+    Color.A = static_cast<uint8>(V.finish);
+    return Color;
 }
 // A new vertex count recreates the section and its render proxy. Spare vertices
 // collapse onto one point, so hosts and effects can come and go within a section.
 void Submit(UProceduralMeshComponent &Component, const ashgate::Mesh &Mesh, TArray<FVector> &Positions,
-            TArray<FColor> &Colors) {
+            TArray<FColor> &Colors, int32 MinimumBuckets = 0) {
     CSV_SCOPED_TIMING_STAT(Scourge, Submit);
     constexpr int32 Bucket = 1536; // whole triangles
-    const int32 Used = static_cast<int32>(Mesh.size());
+    const int32 Used = FMath::Max(static_cast<int32>(Mesh.size()), MinimumBuckets * Bucket);
     const auto *Section = Component.GetProcMeshSection(0);
     const int32 Held = Section ? Section->ProcVertexBuffer.Num() : 0;
     const bool Fits = Held >= Used && Held - Used < 2 * Bucket;
@@ -133,7 +136,10 @@ void AScourgeHUD::BeginPlay() {
 #if WITH_EDITOR
     AutomatedRun = FParse::Param(FCommandLine::Get(), TEXT("AshgateSmoke")) ||
                    FParse::Param(FCommandLine::Get(), TEXT("DesktopSmoke")) ||
-                   FParse::Param(FCommandLine::Get(), TEXT("PyreCapture"));
+                   FParse::Param(FCommandLine::Get(), TEXT("PyreCapture")) ||
+                   FParse::Param(FCommandLine::Get(), TEXT("AshgateCapture"));
+    if (FParse::Param(FCommandLine::Get(), TEXT("AshgateCapture")))
+        UI.desktop = !FParse::Param(FCommandLine::Get(), TEXT("TouchHUD"));
 #endif
     Run.options.automatic = !UI.desktop;
     bool OwnOptions = AutomatedRun;
@@ -223,18 +229,34 @@ void AScourgeHUD::UpdateView() {
         float Yaw = FMath::RadiansToDegrees(std::atan2(Direction.x, Direction.y)) - 90.f;
         bool Hound = E.type == ashgate::Host::Hound;
         float Size = E.type == ashgate::Host::Crown ? 3.85f : Hound ? 1.57f : 2.45f;
-        Part->SetWorldTransform(FTransform(FRotator(0, Yaw, 0), InWorld({E.position.x, E.position.y, 0}),
-                                           FVector(Size, Size, Hound ? 1.29f : Size)));
+        float Height = Hound ? 1.29f : Size;
+        Part->SetWorldTransform(FTransform(FRotator(0, Yaw, 0), InWorld({E.position.x, E.position.y, E.feet}),
+                                           FVector(Size, Size, Height)));
+        // Project the animated toes onto the incline in the sculpt's local centimetres.
+        FVector3f Plane(0, 0, E.feet * 100 / Height);
+        if (auto *Ramp = ashgate::footRamp(E)) {
+            constexpr auto &Map = ashgate::maps::foundryMap;
+            auto Facing = Direction.unit();
+            float Grade = Map.deck() / (Ramp->top - Ramp->bottom) * Size / Height;
+            Plane = FVector3f(Facing.x * Grade, Facing.y * Grade,
+                              Map.slope(*Ramp, E.position.y) * 100 / Height);
+        }
+        Part->SetCustomPrimitiveDataVector3f(8, Plane);
+        Part->SetCustomPrimitiveDataVector3f(
+            12, FVector3f(E.feet, ashgate::maps::foundryMap.deck(), 0) * (100 / Height));
         float Attack = FMath::Clamp((E.attack - .85f) / .3f, 0.f, 1.f);
         Part->SetCustomPrimitiveDataVector3f(0,
                                              FVector3f(E.gait, E.hit / .12f, Hound ? -1.f - Attack : Attack));
-        Part->SetCustomPrimitiveDataVector3f(4, FVector3f(E.movement, std::sin(Run.time * 3.1f + I), 0));
+        Part->SetCustomPrimitiveDataVector3f(4, FVector3f(E.movement, std::sin(Run.time * 3.1f + I),
+                                                       E.rush ? 1.f : 0.f));
     }
     {
         CSV_SCOPED_TIMING_STAT(Scourge, Actors);
         ashgate::actors(Geometry, Run, true);
     }
-    Submit(*Characters, Geometry, Positions, Colors);
+    // The scripted upgrade peaks at 10,116 vertices. Keep seven buckets
+    // (10,752) through the quiet frames so each cast reuses the same section.
+    Submit(*Characters, Geometry, Positions, Colors, 7);
 }
 void AScourgeHUD::SyncCursor() {
     bool Capture = Run.phase == ashgate::Phase::Running;
@@ -295,6 +317,86 @@ void AScourgeHUD::DesktopInput() {
     }
 }
 #if WITH_EDITOR
+// Sample a gallery hold at fixed ticks, then frame each approach.
+// Enemy routes, warnings and hit reactions use the ordinary simulation.
+void AScourgeHUD::CaptureMap() {
+    if (FScreenshotRequest::IsScreenshotRequested())
+        return;
+    constexpr auto &Map = ashgate::maps::foundryMap;
+    constexpr auto West = Map.ramps[0], East = Map.ramps[1];
+    constexpr float Deck = Map.deck(), South = UE_PI;
+    constexpr ashgate::Vec Hold{0, (Map.gallery.box.bottom + Map.gallery.box.top) * .5f};
+    enum class Action { HoldStill, Drop, Nova, Cast };
+    struct Shot {
+        const TCHAR *Name;
+        int32 Steps;
+        ashgate::Vec Eye;
+        float Feet, Yaw, Pitch;
+        Action Input = Action::HoldStill;
+    };
+    const Shot Shots[] = {
+        {TEXT("Loop"), 150, Map.start, 0, 0, .06f},
+        {TEXT("Underpass"), 270, {0, 2.45f}, 0, .04f, .03f},
+        {TEXT("WestRamp"), 360, West.south() - ashgate::Vec{.65f, 3.2f}, 0, .12f, .08f},
+        {TEXT("EastRamp"), 150, East.south() - ashgate::Vec{-.5f, 3.5f}, 0, -.09f, .13f},
+        {TEXT("Drop"), 285, {0, Map.gallery.box.top - .33f}, Deck, South, -.77f},
+        {TEXT("Falling"), 474, Hold, Deck, South, -.22f, Action::Drop},
+        {TEXT("Nova"), 490, Hold, Deck, South, -.36f, Action::Nova},
+        {TEXT("Impact"), 655, {East.south().x, Hold.y}, Deck, South, -.31f, Action::Cast},
+        {TEXT("LowerPack"), 567, Hold, Deck, South, -.35f},
+        {TEXT("WestWarning"), 390, {West.south().x, Hold.y}, Deck, -2.55f, -.16f},
+        {TEXT("Pincer"), 710, {0, Map.gallery.box.bottom + .42f}, Deck, South, -.29f},
+        {TEXT("EastWarning"), 732, {East.right - .4f, Hold.y}, Deck, 2.63f, -.19f},
+        {TEXT("WestPack"), 655, {West.right - .35f, Map.gallery.box.bottom + .22f}, Deck, -2.78f, -.47f},
+        {TEXT("EastPack"), 655, {East.south().x, Map.gallery.box.top - .43f}, Deck, South, -.44f},
+        {TEXT("Crest"), 747, {-2.15f, Hold.y}, Deck, -UE_HALF_PI, -.18f},
+        {TEXT("Contact"), 140, {Map.cover[0].box.right + .3f, 1.65f}, 0, -.65f, -.15f},
+        {TEXT("Landing"), 631, {East.right + 1.6f, East.bottom - .4f}, 0, -.62f, .05f},
+        {TEXT("Rail"), 188, {2.3f, Map.gallery.box.bottom + .3f}, Deck, 2.68f, -.94f},
+    };
+    // Allow the camera and texture streaming to settle between cuts.
+    // A cold shader launch can use up the time delay on the first frame.
+    const int32 Frame = InputFrame++ - 60;
+    if (Frame < 0)
+        return;
+    constexpr int32 Settle = 6;
+    const int32 Index = Frame / Settle;
+    if (Index == UE_ARRAY_COUNT(Shots)) {
+        UE_LOG(LogTemp, Display, TEXT("Ashgate map capture complete: %d frames"), Index);
+        FPlatformMisc::RequestExit(false);
+        return;
+    }
+    const auto &View = Shots[Index];
+    if (Frame % Settle == 0) {
+        Run.options.automatic = false;
+        Run.options.reducedMotion = !UI.desktop;
+        Run.start();
+        Run.player = Hold;
+        Run.feet = Deck;
+        for (int32 I = 0; I < View.Steps; ++I)
+            Run.advance(ashgate::Run::step);
+        Run.player = View.Eye;
+        Run.feet = View.Feet;
+        Run.yaw = View.Yaw;
+        Run.pitch = View.Pitch;
+        if (View.Input == Action::Drop) {
+            Run.move = {0, 1};
+            for (int32 I = 0; I < 33; ++I)
+                Run.advance(ashgate::Run::step);
+        } else if (View.Input == Action::Nova) {
+            Run.nova();
+            Run.advance(.2f);
+        } else if (View.Input == Action::Cast) {
+            Run.firing = true;
+            Run.advance(ashgate::Run::step);
+        }
+    }
+    UpdateView();
+    if (Frame % Settle == Settle - 1)
+        FScreenshotRequest::RequestScreenshot(
+            FString::Printf(TEXT("Ashgate%s-%s.png"), UI.desktop ? TEXT("Mac") : TEXT("Phone"), View.Name),
+            false, false);
+}
 // A scripted animation reel. Grant XP to reach the draft on cue, then use
 // normal upgrade, movement and casting paths at a reproducible 30 fps.
 void AScourgeHUD::CaptureGlove() {
@@ -422,6 +524,12 @@ void AScourgeHUD::Benchmark() {
 void AScourgeHUD::Tick(float DeltaSeconds) {
     Super::Tick(DeltaSeconds);
 #if WITH_EDITOR
+    if (Characters && AutomatedRun && FParse::Param(FCommandLine::Get(), TEXT("AshgateCapture")) &&
+        !GetWorld()->IsPlayInEditor()) {
+        if (GetWorld()->GetTimeSeconds() > 2)
+            CaptureMap();
+        return;
+    }
     if (Characters && AutomatedRun && FParse::Param(FCommandLine::Get(), TEXT("PyreCapture")) &&
         !GetWorld()->IsPlayInEditor()) {
         if (GetWorld()->GetTimeSeconds() > 2)
