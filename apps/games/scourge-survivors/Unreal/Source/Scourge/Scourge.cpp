@@ -7,6 +7,7 @@
 #include "Camera/CameraComponent.h"
 #include "Components/InputComponent.h"
 #include "Engine/Canvas.h"
+#include "Engine/GameViewportClient.h"
 #include "Engine/Engine.h"
 #include "Engine/World.h"
 #include "GameFramework/PlayerController.h"
@@ -220,17 +221,28 @@ void AScourgeHUD::DesktopInput() {
         if (Pressed(EKeys::SpaceBar) || Pressed(EKeys::RightMouseButton))
             Run.nova();
     } else if (Pressed(EKeys::LeftMouseButton)) {
-        float X, Y;
-        if (PlayerOwner->GetMousePosition(X, Y))
-            UI.press(Run, 0, {X / Scale, Y / Scale});
-    } else if (Run.phase == Phase::Draft) {
-        if (Pressed(EKeys::One))
-            Run.choose(0);
-        else if (Pressed(EKeys::Two))
-            Run.choose(1);
-        else if (Pressed(EKeys::Three))
-            Run.choose(2);
-    } else if (Pressed(EKeys::Enter) || (Run.phase == Phase::Paused && Pressed(EKeys::Escape))) {
+        // A remote pointing device can deliver a click even when Slate reports no mouse attached.
+        auto *Client = GetWorld()->GetGameViewport();
+        if (Client && Client->Viewport) {
+            FIntPoint Pos;
+            Client->Viewport->GetMousePos(Pos);
+            UE_LOG(LogTemp, Verbose, TEXT("Menu pointer %d,%d at scale %.2f"), Pos.X, Pos.Y, Scale);
+            UI.press(Run, 0, {Pos.X / Scale, Pos.Y / Scale});
+        }
+    } else if (Run.phase == Phase::Draft || Run.phase == Phase::Ready || Run.phase == Phase::Paused) {
+        const FKey Keys[] = {EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four};
+        for (int32 Row = 0; Row < 4; ++Row) {
+            if (!Pressed(Keys[Row]))
+                continue;
+            if (Run.phase != Phase::Draft)
+                UI.cycleSetting(Run, Row);
+            else if (Row < 3)
+                Run.choose(Row);
+            return;
+        }
+    }
+    if (Run.phase != Phase::Running && Run.phase != Phase::Draft &&
+        (Pressed(EKeys::Enter) || (Run.phase == Phase::Paused && Pressed(EKeys::Escape)))) {
         if (Run.phase == Phase::Paused)
             Run.phase = Phase::Running;
         else
@@ -298,6 +310,10 @@ void AScourgeHUD::TestDesktopInput() {
         break;
     case 18:
         DesktopPassed &= Run.phase == Phase::Paused && !MouseCaptured;
+        Tap(EKeys::Three);
+        break;
+    case 20:
+        DesktopPassed &= Run.options.brightness == 2 && Run.phase == Phase::Paused;
         Tap(EKeys::Enter);
         break;
     case 21:

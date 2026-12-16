@@ -138,7 +138,7 @@ void FieldUI::layout(const Run &r, int best) {
         label(l, 169, 48, "SURVIVORS", orange);
         label(l, 217, 14, "Hold the gate. Sever the Choir.");
         label(l, 239, 12,
-              desktop ? "WASD   Move     /     Mouse   Turn     /     Space   Nova"
+              desktop ? "WASD   Move     /     Click   Cast     /     Space   Nova"
                       : "Move left thumb   /   Turn right thumb");
     } else {
         label(l, 130, 33,
@@ -160,7 +160,7 @@ void FieldUI::layout(const Run &r, int best) {
         for (int i = 0; i < 4; i++) {
             float y = 133 + i * 50;
             rect(x, y - 22, 222, 44, 0x28252a, .94f);
-            label(x + 11, y, 11, names[i], white);
+            label(x + 11, y, 11, desktop ? number(i + 1) + "   " + names[i] : names[i], white);
             label(x + 153, y, 12, values[i], orange, middle);
             label(x + 205, y, 14, ">", white, middle);
         }
@@ -174,20 +174,23 @@ void FieldUI::layout(const Run &r, int best) {
                                      : "RUN AGAIN",
           black, middle);
 }
+void FieldUI::cycleSetting(Run &r, int row) {
+    auto &o = r.options;
+    if (row == 0)
+        o.automatic = !o.automatic;
+    if (row == 1)
+        o.sensitivity = (o.sensitivity + 1) % 5;
+    if (row == 2)
+        o.brightness = (o.brightness + 1) % 3;
+    if (row == 3)
+        o.reducedMotion = !o.reducedMotion;
+}
 void FieldUI::press(Run &r, int id, Vec p) {
     float l = inset + 12, b = width - l;
     if ((r.phase == Phase::Ready || r.phase == Phase::Paused) && p.x >= b - 222 && p.x <= b && p.y >= 111 &&
         p.y < 311) {
         int row = int((p.y - 111) / 50);
-        auto &o = r.options;
-        if (row == 0)
-            o.automatic = !o.automatic;
-        if (row == 1)
-            o.sensitivity = (o.sensitivity + 1) % 5;
-        if (row == 2)
-            o.brightness = (o.brightness + 1) % 3;
-        if (row == 3)
-            o.reducedMotion = !o.reducedMotion;
+        cycleSetting(r, row);
         return;
     }
     if (r.phase == Phase::Draft) {

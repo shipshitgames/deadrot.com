@@ -6,7 +6,7 @@ Drag with the left thumb to move and the right thumb to aim horizontally and ver
 
 ### Pyre glove and comfort settings
 
-Click or tap the rows on the title or pause screen to cycle casting mode, look speed, brightness and motion. Unreal saves the choices on the device. Reduced motion removes walking bob and upgrade spirals, softens the damage tint and reduces glove movement.
+Click or tap the rows on the title or pause screen to cycle casting mode, look speed, brightness and motion. On desktop, keys 1–4 also cycle the four settings in order. During the upgrade draft, 1–3 choose an augment. Unreal saves the choices on the device. Reduced motion removes walking bob and upgrade spirals, softens the damage tint and reduces glove movement.
 
 The glove curls and reopens when you choose an augment. Ember Core adds an orange mark, Overdrive a blue one and Field Patch a gold one. The crest on the back of the hand grows with the first three upgrades. A new run clears the marks and keeps your settings.
 
