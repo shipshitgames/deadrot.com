@@ -16,7 +16,7 @@ struct Vertex {
 };
 using Mesh = std::vector<Vertex>;
 void foundry(Mesh &mesh);
-void actors(Mesh &mesh, const Run &run);
+void actors(Mesh &mesh, const Run &run, bool sculpted = false);
 inline float eye(const Run &r) {
     return 1.53f + .032f * std::sin(r.stride);
 }

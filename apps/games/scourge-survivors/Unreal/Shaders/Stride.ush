@@ -1,0 +1,12 @@
+// Centimetres in the Host master's bind pose. X separates the two sides.
+// Bend the outer arms in counterphase to the legs, keeping the hips joined.
+float side = clamp(Rest.x*.35,-1.,1.);
+float arm = smoothstep(13.,23.,abs(Rest.x)) * (1.-smoothstep(48.,85.,Rest.z));
+float foot = (1.-smoothstep(4.,54.,Rest.z))*(1.-arm);
+float torso = smoothstep(24.,85.,Rest.z);
+float swing = side*Pose.x;
+float low = Pose.z<0. ? 1. : 0.;
+float attack = abs(Pose.z)-low;
+return float3(2.*torso*Pose.x+arm*side*3.,
+              swing*(foot*13.-arm*12.)+torso*(4.+attack*8.+low*15.-Pose.y*4.)+arm*attack*21.,
+              foot*max(0.,swing)*8.+torso*(abs(swing)*2.-attack*5.-low*16.)+arm*(4.+attack*16.-low*11.));

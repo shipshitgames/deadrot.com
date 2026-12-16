@@ -30,9 +30,19 @@ class AScourgeHUD : public AHUD {
     TObjectPtr<ACameraActor> Camera;
     UPROPERTY()
     TObjectPtr<UProceduralMeshComponent> Characters;
+    UPROPERTY()
+    TArray<TObjectPtr<UStaticMeshComponent>> Hosts;
     ashgate::Run Run;
+    void DesktopInput();
+    void SyncCursor();
+    bool MouseCaptured = true;
     ashgate::FieldUI UI;
     ashgate::Mesh Geometry;
+#if WITH_EDITOR
+    int32 InputFrame = 0;
+    bool DesktopPassed = false;
+    void TestDesktopInput();
+#endif
     bool Captured = false;
     int32 Best = 0;
     float Scale = 1;
