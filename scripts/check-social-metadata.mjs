@@ -207,8 +207,11 @@ async function checkGameEntry(entry) {
 
   const viteConfigPath = path.join(repoRoot, "apps/games", entry.slug, "vite.config.ts");
   const viteConfig = await readFile(viteConfigPath, "utf8");
-  if (!viteConfig.includes("packages/assets/masters/ui/brand/favicon")) {
-    fail(`${rel(viteConfigPath)} must use the canonical package favicon directory as publicDir`);
+  if (
+    !viteConfig.includes('from "../vite.config"') ||
+    !viteConfig.includes(`export default createDeadrotViteConfig("${entry.slug}"`)
+  ) {
+    fail(`${rel(viteConfigPath)} must use the shared game config for ${entry.slug}`);
   }
 
   await assertReadableFile(publicPathFromSiteUrl(entry.image), `${entry.slug} social image`);
@@ -300,6 +303,15 @@ async function checkQuartzSocialImages() {
       fail(`${rel(emitterPath)} is missing "${token}"`);
     }
   }
+}
+
+const sharedConfig = await readFile(path.join(repoRoot, "apps/games/vite.config.ts"), "utf8");
+if (
+  !sharedConfig.includes(
+    'publicDir: fileURLToPath(new URL("../../packages/assets/masters/ui/brand/favicon", import.meta.url))',
+  )
+) {
+  fail("The shared game config must use the canonical package favicon directory as publicDir");
 }
 
 await checkNoUnlistedGameEntries();
