@@ -34,8 +34,6 @@ float2 q = abs(p.xy);
 float edge = max(q.x,q.y);
 float bay = min(q.x,q.y);
 float2 screen = (ScreenUV.xy-.5)*float2(FrameSize.x/FrameSize.y,1.);
-float2 spark = screen-float2(.323,.152);
-float radius = length(spark);
 float3 c;
 if (length(p)>44. || p.z>30.) {
     // Cross-fade cylindrical projections before they stretch at the corners.
@@ -44,8 +42,8 @@ if (length(p)>44. || p.z>30.) {
     float blend = smoothstep(.39,.89,abs(p.x)/48.);
     float f = lerp(patina.smoke(u),patina.smoke(w),blend)
             + .22*patina.smoke((u+w)*2.1);
-    c = lerp(float3(.21,.16,.19),float3(.98,.65,.49),smoothstep(.38,.82,f+.21-.014*p.z));
-    c += hot*.16*smoothstep(.65,.93,f);
+    c = lerp(float3(.21,.16,.19),float3(.79,.52,.40),smoothstep(.38,.82,f+.21-.014*p.z));
+    c += hot*.075*smoothstep(.65,.93,f);
 } else if (p.z<.035 && edge<12.1) {
     // Pool reflections project through the four walls. The reflected slit and
     // furnace windows break up with oil ripples and the gaps between plates.
@@ -66,14 +64,14 @@ if (length(p)>44. || p.z>30.) {
     float3 glint = lerp(cold*.48,hot*1.25,fire)*(.18+1.35*ripple*ripple);
     glint += float3(1.,.78,.53)*smoothstep(.67,.89,ripple+seam*.33);
     c = albedo*(.4+pits*.43+oil*.3);
-    c += glint*(.07+.88*wet)*smoothstep(.05,.94,1.-v.z);
-    c += hot*.27*exp(-abs(edge-11.6));
+    c += glint*(.04+.62*wet)*smoothstep(.05,.94,1.-v.z);
+    c += hot*.15*exp(-abs(edge-11.6));
     c *= saturate(length(albedo)*3.3);
 } else {
     float2 u = float2(p.x+p.y*.8,p.z+.23*p.y-.18*p.x);
     // Keep wear anchored to the gauntlet as the player turns.
-    bool glove = d<.98 && p.z>.65 && edge<11.95;
-    if (glove) u = screen*4.8;
+    bool glove = d<.93 && p.z>.45 && edge<11.95;
+    if (glove) u = screen*6.2;
     float detail = 1.-smoothstep(.009,.051,d*.0015);
     float grit = lerp(.5,patina.grain(u*64.),detail);
     float rust = patina.smoke(u*2.7)+grit*.22;
@@ -91,34 +89,29 @@ if (length(p)>44. || p.z>30.) {
     c += (float3(.98,.56,.31)*rim + cold*.29*key*key)*(.43+grit);
     c += hot*(.43*heat+.17*exp(-p.z));
     if (glove) {
-        float crack = abs(patina.smoke(u*3.1)+.09*grit-.52);
-        float coal = (1.-smoothstep(.014,.04,crack))*smoothstep(.44,.64,rust);
-        c *= float3(.63,.63,.66);
-        c += hot*(coal*.59+.33*exp(-8.*radius)+rim*.47);
-        c += cold*.43*smoothstep(.77,.98,grit)*key;
+        // Dark leather and brushed brass take a broad highlight. Keep the
+        // close-up free of the coarse, world-scale corrosion on the walls.
+        float spec = pow(saturate(dot(n,normalize(v+float3(-.4,.15,.78)))),14.);
+        c = albedo*(.62 + .64*key + .26*fill)*(.9+.16*grit);
+        c += cold*(.43*spec+.08*chips) + float3(.76,.39,.18)*rim*.61;
+        c += float3(.07,.04,.025)*key;
+        if (albedo.b>.6 && albedo.b>albedo.r) c = albedo;
     }
     float bright = smoothstep(.84,.98,albedo.r);
-    c = lerp(c,albedo*1.25,bright);
-    c += hot*.18*bright;
+    c = lerp(c,albedo*.91,bright);
+    c += hot*.035*bright;
     float fog = 1.-exp(-.034*max(0.,d-5.));
     float3 haze = lerp(float3(.36,.265,.255),float3(.97,.54,.32),exp(-abs(p.z-1.)*.57));
     c = lerp(c,haze,fog);
     float lamp = length(float2(bay-3.63,p.z-7.06));
-    c += hot*1.03*exp(-lamp*1.55)*smoothstep(10.,11.,edge);
-    c += hot*.22*exp(-abs(p.z-.6)*.8)*smoothstep(8.,13.,edge);
+    c += hot*.48*exp(-lamp*1.55)*smoothstep(10.,11.,edge);
+    c += hot*.105*exp(-abs(p.z-.6)*.8)*smoothstep(8.,13.,edge);
     if (d>9. && p.z<4.) {
         float vapour = patina.smoke(u*.74-float2(.11,.35)*Clock);
-        c += float3(.32,.23,.21)*smoothstep(.49,.81,vapour)*(1.-smoothstep(0.,4.,p.z));
+        c += float3(.18,.14,.13)*smoothstep(.49,.81,vapour)*(1.-smoothstep(0.,4.,p.z));
     }
 }
-// The palm sits at a fixed camera-space bearing. Depth masks the flame
-// behind the fingers. Arcs are animated in geometry with the same centre.
-if (radius<.34) {
-    float plume = patina.smoke(spark*43.+float2(.7,3.)*Clock);
-    float burn = max(0.,radius+.038*(plume-.5));
-    float glow = exp(-burn*16.)*(.41+plume);
-    float flame = smoothstep(.60,.71,d)*exp(-burn*45.);
-    c += hot*glow + float3(1.,.78,.36)*flame*3.4;
-}
-c *= 1.-.30*dot(screen,screen);
-return c*c;
+// Compress highlights independently of the HUD. Preserve dark surface detail.
+c *= 1.-.25*dot(screen,screen);
+c = c/(1.+.42*max(c-.4,0.));
+return min(c*c,.78);

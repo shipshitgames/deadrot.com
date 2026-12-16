@@ -110,6 +110,22 @@ void AScourgeHUD::BeginPlay() {
     UI.desktop = !FParse::Param(FCommandLine::Get(), TEXT("AshgateSmoke"));
     SyncCursor();
 #endif
+#if WITH_EDITOR
+    AutomatedRun = FParse::Param(FCommandLine::Get(), TEXT("AshgateSmoke")) ||
+                   FParse::Param(FCommandLine::Get(), TEXT("DesktopSmoke")) ||
+                   FParse::Param(FCommandLine::Get(), TEXT("PyreCapture"));
+#endif
+    Run.options.automatic = !UI.desktop;
+    if (!AutomatedRun) {
+        GConfig->GetBool(TEXT("Ashgate"), TEXT("AutoCast"), Run.options.automatic, GGameUserSettingsIni);
+        GConfig->GetBool(TEXT("Ashgate"), TEXT("ReducedMotion"), Run.options.reducedMotion,
+                         GGameUserSettingsIni);
+        GConfig->GetInt(TEXT("Ashgate"), TEXT("Brightness"), Run.options.brightness, GGameUserSettingsIni);
+        GConfig->GetInt(TEXT("Ashgate"), TEXT("Sensitivity"), Run.options.sensitivity, GGameUserSettingsIni);
+        Run.options.brightness = FMath::Clamp(Run.options.brightness, 0, 2);
+        Run.options.sensitivity = FMath::Clamp(Run.options.sensitivity, 0, 4);
+    }
+    SavedOptions = Run.options;
     UpdateView();
     EnableInput(PlayerOwner);
     InputComponent->BindTouch(IE_Pressed, this, &AScourgeHUD::Press);
@@ -125,6 +141,17 @@ void AScourgeHUD::EndPlay(const EEndPlayReason::Type Reason) {
         Camera->Destroy();
     Super::EndPlay(Reason);
 }
+void AScourgeHUD::SaveOptions() {
+    if (AutomatedRun || SavedOptions == Run.options)
+        return;
+    SavedOptions = Run.options;
+    GConfig->SetBool(TEXT("Ashgate"), TEXT("AutoCast"), SavedOptions.automatic, GGameUserSettingsIni);
+    GConfig->SetBool(TEXT("Ashgate"), TEXT("ReducedMotion"), SavedOptions.reducedMotion,
+                     GGameUserSettingsIni);
+    GConfig->SetInt(TEXT("Ashgate"), TEXT("Brightness"), SavedOptions.brightness, GGameUserSettingsIni);
+    GConfig->SetInt(TEXT("Ashgate"), TEXT("Sensitivity"), SavedOptions.sensitivity, GGameUserSettingsIni);
+    GConfig->Flush(false, GGameUserSettingsIni);
+}
 void AScourgeHUD::Suspend() {
     UI.cancel(Run);
     Run.pause();
@@ -139,8 +166,9 @@ void AScourgeHUD::Release(ETouchIndex::Type Finger, FVector Location) {
     UI.release(Run, Finger);
 }
 void AScourgeHUD::UpdateView() {
-    Camera->SetActorLocationAndRotation(InWorld({Run.player.x, Run.player.y, ashgate::eye(Run)}),
-                                        FRotator(-3.16, FMath::RadiansToDegrees(Run.yaw), 0));
+    Camera->SetActorLocationAndRotation(
+        InWorld({Run.player.x, Run.player.y, ashgate::eye(Run)}),
+        FRotator(-3.16 + FMath::RadiansToDegrees(Run.pitch), FMath::RadiansToDegrees(Run.yaw), 0));
     for (int32 I = 0; I < Hosts.Num(); ++I) {
         const auto &E = Run.enemies[I];
         auto *Part = Hosts[I].Get();
@@ -155,8 +183,9 @@ void AScourgeHUD::UpdateView() {
         Part->SetWorldTransform(FTransform(FRotator(0, Yaw, 0), InWorld({E.position.x, E.position.y, 0}),
                                            FVector(Size, Size, Hound ? 1.29f : Size)));
         float Attack = FMath::Clamp((E.attack - .85f) / .3f, 0.f, 1.f);
-        Part->SetCustomPrimitiveDataVector3f(
-            0, FVector3f(std::sin(E.gait), E.hit / .12f, Hound ? -1.f - Attack : Attack));
+        Part->SetCustomPrimitiveDataVector3f(0,
+                                             FVector3f(E.gait, E.hit / .12f, Hound ? -1.f - Attack : Attack));
+        Part->SetCustomPrimitiveDataVector3f(4, FVector3f(E.movement, std::sin(Run.time * 3.1f + I), 0));
     }
     ashgate::actors(Geometry, Run, true);
     Submit(*Characters, Geometry);
@@ -186,7 +215,8 @@ void AScourgeHUD::DesktopInput() {
         Run.move = {Down(EKeys::D) - Down(EKeys::A), Down(EKeys::W) - Down(EKeys::S)};
         float DX, DY;
         PlayerOwner->GetInputMouseDelta(DX, DY);
-        Run.yaw += DX * .024f;
+        Run.look(DX * .024f, DY * .024f);
+        Run.firing = PlayerOwner->IsInputKeyDown(EKeys::LeftMouseButton) || Pressed(EKeys::LeftMouseButton);
         if (Pressed(EKeys::SpaceBar) || Pressed(EKeys::RightMouseButton))
             Run.nova();
     } else if (Pressed(EKeys::LeftMouseButton)) {
@@ -208,6 +238,30 @@ void AScourgeHUD::DesktopInput() {
     }
 }
 #if WITH_EDITOR
+// A scripted animation reel. Grant XP to reach the draft on cue, then use
+// normal upgrade, movement and casting paths at a reproducible 30 fps.
+void AScourgeHUD::CaptureGlove() {
+    if (FScreenshotRequest::IsScreenshotRequested())
+        return;
+    if (InputFrame == 151) {
+        bool OK = Run.augments[0] && Run.augments[1] && Run.shots > 0;
+        UE_LOG(LogTemp, Display, TEXT("Pyre capture complete: %d casts, level %d"), Run.shots, Run.level);
+        FPlatformMisc::RequestExitWithStatus(false, OK ? 0 : 1);
+        return;
+    }
+    if (InputFrame == 1) {
+        Run.start();
+        Run.yaw = -.45f;
+    }
+    if (InputFrame == 31 || InputFrame == 100)
+        Run.xp = Run.required();
+    if (InputFrame == 40 || InputFrame == 109)
+        Run.choose(InputFrame == 40 ? 0 : 1);
+    Run.firing = (InputFrame >= 79 && InputFrame < 95) || InputFrame >= 144;
+    Run.advance(2 * ashgate::Run::step);
+    UpdateView();
+    FScreenshotRequest::RequestScreenshot(FString::Printf(TEXT("Pyre%03d.png"), InputFrame++), false, false);
+}
 // Send events through the player controller so the test exercises Unreal input
 // processing, cursor ownership and the same simulation as a normal game.
 void AScourgeHUD::TestDesktopInput() {
@@ -226,15 +280,20 @@ void AScourgeHUD::TestDesktopInput() {
     case 5:
         Send(EKeys::W);
         Send(EKeys::MouseX, IE_Axis, -23.f);
+        Send(EKeys::MouseY, IE_Axis, 16.f);
+        DesktopPassed = Run.shots == 0;
+        Send(EKeys::LeftMouseButton);
         break;
     case 12:
         Send(EKeys::W, IE_Released, 0);
+        Send(EKeys::LeftMouseButton, IE_Released, 0);
         Tap(EKeys::SpaceBar);
         break;
     case 15:
         UE_LOG(LogTemp, Display, TEXT("Desktop move=%.3f turn=%.3f nova=%.3f"), Run.player.y, Run.yaw,
                Run.recharge);
-        DesktopPassed = Run.player.y > -4 && Run.yaw < 0 && Run.recharge > 0 && MouseCaptured;
+        DesktopPassed &= Run.shots == 1 && Run.pitch != 0 && Run.player.y > -4 && Run.yaw < 0 &&
+                         Run.recharge > 0 && MouseCaptured;
         Tap(EKeys::Escape);
         break;
     case 18:
@@ -259,6 +318,14 @@ void AScourgeHUD::TestDesktopInput() {
 #endif
 void AScourgeHUD::Tick(float DeltaSeconds) {
     Super::Tick(DeltaSeconds);
+#if WITH_EDITOR
+    if (Characters && AutomatedRun && FParse::Param(FCommandLine::Get(), TEXT("PyreCapture")) &&
+        !GetWorld()->IsPlayInEditor()) {
+        if (GetWorld()->GetTimeSeconds() > 2)
+            CaptureGlove();
+        return;
+    }
+#endif
     if (UI.desktop && Characters) {
         DesktopInput();
         SyncCursor();
@@ -290,12 +357,12 @@ void AScourgeHUD::Tick(float DeltaSeconds) {
         }
     }
 #endif
+    SaveOptions();
     if (!Characters || Run.phase != ashgate::Phase::Running)
         return;
 #if WITH_EDITOR
     // A repeatable 60 Hz simulation makes art comparisons independent of shader warm-up.
-    if (FParse::Param(FCommandLine::Get(), TEXT("AshgateSmoke")) ||
-        FParse::Param(FCommandLine::Get(), TEXT("DesktopSmoke")))
+    if (AutomatedRun)
         DeltaSeconds = ashgate::Run::step;
 #endif
     Run.advance(DeltaSeconds);
@@ -304,7 +371,7 @@ void AScourgeHUD::Tick(float DeltaSeconds) {
         SyncCursor();
     }
 #if WITH_EDITOR
-    if (FParse::Param(FCommandLine::Get(), TEXT("AshgateSmoke"))) {
+    if (AutomatedRun) {
         UpdateView();
         return;
     }

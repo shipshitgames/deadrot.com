@@ -1,13 +1,15 @@
 #include <metal_stdlib>
 using namespace metal;
 struct Vertex {packed_float3 p, color;};
-struct Scene {float4 camera;float4 data;};
+struct Scene {float4 camera;float4 data;float4 view;};
 struct Out {float4 position [[position]];float3 color;float3 world;float depth;};
 vertex Out foundry(uint i [[vertex_id]],device const Vertex *points [[buffer(0)]],constant Scene& s [[buffer(1)]]){
     float3 pos=points[i].p, delta=pos-s.camera.xyz;
     float2 f=float2(sin(s.camera.w),cos(s.camera.w));
     float z=dot(delta.xy,f),x=dot(delta.xy,float2(f.y,-f.x));
-    float4 clip=float4(x*1.72/s.data.x,delta.z*1.72+.095*z,z*1.001-.045,z);
+    float height=delta.z*cos(s.view.x)-z*sin(s.view.x);
+    z=z*cos(s.view.x)+delta.z*sin(s.view.x);
+    float4 clip=float4(x*1.72/s.data.x,height*1.72+.095*z,z*1.001-.045,z);
     return {clip,float3(points[i].color),pos,z};
 }
 float hash(float2 xy){

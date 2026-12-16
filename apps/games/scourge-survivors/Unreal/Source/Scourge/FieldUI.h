@@ -17,7 +17,7 @@ struct FieldUI {
     bool desktop = false;
     float width = 844;
     float inset = 42;
-    int stick = -1, look = -1;
+    int stick = -1, look = -1, trigger = -1;
     Vec home{}, cursor{}, previous{};
     void layout(const Run &r, int best);
     void press(Run &r, int id, Vec p);

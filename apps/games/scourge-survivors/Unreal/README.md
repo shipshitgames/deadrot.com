@@ -2,7 +2,13 @@
 
 Ashgate is a short, offline first-person arena prototype. Play the Pyre Ranger, survive two timed waves, then defeat the Breach Boss. The first boss arrives after 30 seconds of active play. A full multi-room run, production models, audio, account sync, purchases and Warline integration are outside this prototype.
 
-Drag with the left thumb to move and the right thumb to turn. The Ranger attacks targets near the reticle automatically. Tap the sun to cast Nova. At each level, choose damage, attack speed or a heal that also restores Nova. The upper right button pauses the run. Returning from the background requires a tap to resume. The best elimination count is local.
+Drag with the left thumb to move and the right thumb to aim horizontally and vertically. Auto casting is on by default for touch. In manual mode, hold CAST to attack. Tap the sun to cast Nova. At each level, choose damage, attack speed or a heal that also restores Nova. The upper right button pauses the run. Returning from the background requires a tap to resume. The best elimination count is local.
+
+### Pyre glove and comfort settings
+
+Click or tap the rows on the title or pause screen to cycle casting mode, look speed, brightness and motion. Unreal saves the choices on the device. Reduced motion removes walking bob and upgrade spirals, softens the damage tint and reduces glove movement.
+
+The glove curls and reopens when you choose an augment. Ember Core adds an orange mark, Overdrive a blue one and Field Patch a gold one. The crest on the back of the hand grows with the first three upgrades. A new run clears the marks and keeps your settings.
 
 ## Play on Mac
 
@@ -12,7 +18,8 @@ With the editor build below installed, double-click **Play Scourge.command** in 
 | --- | --- |
 | Start, resume or retry | Return or click the button |
 | Move and strafe | W A S D |
-| Turn horizontally | Move the mouse. Attacks fire automatically near the reticle. |
+| Look around | Move the mouse on both axes |
+| Cast | Left click or hold. Select Auto in Settings for automatic casting. |
 | Cast Nova | Space or right click |
 | Choose an upgrade | 1, 2, 3 or click a card |
 | Pause and release the cursor | Escape |
@@ -35,7 +42,7 @@ Tools/unreal.sh stage
 
 The editor step builds ScourgeEditor, imports the existing Host mesh and texture, generates lower-detail meshes and builds the two materials from `Shaders/`. Repeat it after code or shader changes. The foundry and gauntlet use procedural geometry, projected reflections and painted lighting. All three enemy types share the same sculpt with different proportions and shader-driven poses. They still need a skeletal rig and authored animation.
 
-The smoke step runs a standalone editor game with the touch HUD, enters the arena, turns and checks a frame under Saved/Screenshots. The desktop step injects keyboard and mouse events through the player controller and verifies movement, turning, Nova, pause, cursor state and upgrade selection.
+The smoke step runs a standalone editor game with the touch HUD, enters the arena, turns and checks a frame under Saved/Screenshots. The desktop step injects keyboard and mouse events through the player controller and verifies movement, both look axes, manual casting, Nova, pause, cursor state and upgrade selection. To inspect the animations, launch the standalone editor game with `-PyreCapture`. It grants XP twice to trigger the draft and writes 151 sequential frames to Saved/Screenshots, starting with the title. This scripted recording is independent of the player's saved settings and best score.
 
 The iOS step builds an **unsigned** ARM64 development target and verifies its bundle identifier. The cook step compiles iOS shaders and prepares assets for the Entry map. The stage step assembles development content under Saved/StagedBuilds. Run these steps sequentially so SDK validation can acquire the Unreal build lock. To deploy, select the appropriate Apple team and a registered identifier in the Xcode project settings, cook and package for iOS in Unreal, then install the signed development build on the test phone. The simulator preview has its own identifier and save data. Never commit signing assets or generated build output.
 

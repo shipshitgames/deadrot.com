@@ -33,6 +33,9 @@ class AScourgeHUD : public AHUD {
     UPROPERTY()
     TArray<TObjectPtr<UStaticMeshComponent>> Hosts;
     ashgate::Run Run;
+    ashgate::Preferences SavedOptions;
+    bool AutomatedRun = false;
+    void SaveOptions();
     void DesktopInput();
     void SyncCursor();
     bool MouseCaptured = true;
@@ -42,6 +45,7 @@ class AScourgeHUD : public AHUD {
     int32 InputFrame = 0;
     bool DesktopPassed = false;
     void TestDesktopInput();
+    void CaptureGlove();
 #endif
     bool Captured = false;
     int32 Best = 0;
