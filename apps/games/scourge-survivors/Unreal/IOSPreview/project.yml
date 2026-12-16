@@ -1,0 +1,48 @@
+name: ScourgePreview
+options:
+  deploymentTarget:
+    iOS: "18.0"
+targets:
+  ScourgePreview:
+    type: application
+    platform: iOS
+    sources:
+      - main.mm
+      - Foundry.metal
+      - path: ../Source/Scourge
+        includes: [Breach.cpp, FieldUI.cpp, Ashgate.cpp]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.deadrot.scourge.preview
+        CLANG_CXX_LANGUAGE_STANDARD: c++20
+        HEADER_SEARCH_PATHS: "$(SRCROOT)/../Source/Scourge"
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIStatusBarHidden: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+    dependencies:
+      - sdk: UIKit.framework
+      - sdk: QuartzCore.framework
+      - sdk: Foundation.framework
+      - sdk: CoreGraphics.framework
+      - sdk: Metal.framework
+      - sdk: MetalKit.framework
+  ScourgeUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [RunUITests.swift]
+    dependencies:
+      - target: ScourgePreview
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.deadrot.scourge.preview.tests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: 5.0
+schemes:
+  ScourgePreview:
+    build:
+      targets:
+        ScourgePreview: all
+    test:
+      targets: [ScourgeUITests]

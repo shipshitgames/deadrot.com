@@ -1,0 +1,44 @@
+#pragma once
+#include "CoreMinimal.h"
+#include "GameFramework/GameModeBase.h"
+#include "GameFramework/HUD.h"
+#include "Ashgate.h"
+#include "FieldUI.h"
+#include "Scourge.generated.h"
+
+class ACameraActor;
+class UProceduralMeshComponent;
+
+UCLASS()
+class AScourgeMode : public AGameModeBase {
+    GENERATED_BODY()
+  public:
+    AScourgeMode();
+};
+
+UCLASS()
+class AScourgeHUD : public AHUD {
+    GENERATED_BODY()
+  public:
+    virtual void BeginPlay() override;
+    virtual void DrawHUD() override;
+    virtual void Tick(float DeltaSeconds) override;
+    virtual void EndPlay(const EEndPlayReason::Type Reason) override;
+
+  private:
+    UPROPERTY()
+    TObjectPtr<ACameraActor> Camera;
+    UPROPERTY()
+    TObjectPtr<UProceduralMeshComponent> Characters;
+    ashgate::Run Run;
+    ashgate::FieldUI UI;
+    ashgate::Mesh Geometry;
+    bool Captured = false;
+    int32 Best = 0;
+    float Scale = 1;
+    void Suspend();
+    void Press(ETouchIndex::Type Finger, FVector Location);
+    void Drag(ETouchIndex::Type Finger, FVector Location);
+    void Release(ETouchIndex::Type Finger, FVector Location);
+    void UpdateView();
+};
