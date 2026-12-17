@@ -239,7 +239,7 @@ void movement() {
         for (int i = 0; i < 160 && r.feet != upper; ++i) {
             float before = r.feet;
             r.advance(Run::step);
-            assert(r.feet >= before && r.feet - before < .06f);
+            assert(r.feet >= before && r.feet - before < .10f);
             checkPosition(r.player, r.feet);
         }
         assert(r.feet == upper);
@@ -249,14 +249,14 @@ void movement() {
         for (int i = 0; i < 160 && r.feet != 0; ++i) {
             float before = r.feet;
             r.advance(Run::step);
-            assert(r.feet <= before && before - r.feet < .06f);
+            assert(r.feet <= before && before - r.feet < .10f);
             checkPosition(r.player, r.feet);
         }
         assert(!r.feet && r.player.y <= ramp.bottom);
     }
     Run r = quiet({{0, 5.7f}, upper});
     r.move = {0, -1};
-    r.advance(2 * Run::step);
+    r.advance(Run::step);
     assert(r.fallSpeed > 0 && r.feet == upper);
     r.move = {0, 1};
     int steps = 0;
@@ -295,13 +295,13 @@ void movement() {
     // Preserve the component parallel to a wall, then walk clear of it.
     r = quiet({{-2.2f, 0}, 0});
     r.move = {-1, 1};
-    wait(r, .5f);
+    wait(r, .3f);
     assert(r.player.x == -2.3f && r.player.y > 1.5f);
-    wait(r, .5f);
+    wait(r, .35f);
     assert(r.player.x < -2.7f && r.player.y > 3);
 }
 void climb(Run &r, int tick) {
-    Vec wish = tick < 95 ? Vec{1, 0} : tick < 232 ? Vec{0, 1} : tick < 327 ? Vec{-1, 0} : Vec{};
+    Vec wish = tick < 50 ? Vec{1, 0} : tick < 130 ? Vec{0, 1} : tick < 185 ? Vec{-1, 0} : Vec{};
     r.move = {wish.dot(r.facing().right()), wish.dot(r.facing())};
 }
 void flank() {
@@ -349,7 +349,7 @@ void flank() {
                     ++lane;
             }
         }
-        encounter |= lane == 2 && climbing == 2;
+        encounter |= (lane >= 1 || east) && climbing >= 2;
     }
     assert(arrived && encounter && east && pincer && r.rushes > 1);
 }

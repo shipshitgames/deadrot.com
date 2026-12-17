@@ -32,10 +32,10 @@ struct Fighter {
     int critical = 0; // Every nth shot deals double damage.
 };
 inline constexpr std::array<Fighter, 4> roster{{
-    {"RANGER", "Balanced trooper", "100 HP   /   Steady in every breach", 100, 4.4f},
-    {"BULWARK", "Breach anchor", "145 HP   /   12% armor   /   Slower", 145, 3.96f, .12f},
-    {"VECTOR", "Fast skirmisher", "85 HP   /   20% faster   /   Every 6th shot x2", 85, 5.28f, 0, 0, 6},
-    {"PATCH", "Field support", "110 HP   /   Heals 1 HP every 2 s", 110, 4.4f, 0, .5f},
+    {"RANGER", "Balanced trooper", "100 HP   /   Fast & steady", 100, 7.6f},
+    {"BULWARK", "Breach anchor", "145 HP   /   12% armor   /   Heavy", 145, 6.8f, .12f},
+    {"VECTOR", "Fast skirmisher", "85 HP   /   Blazing speed   /   6th x2", 85, 9.0f, 0, 0, 6},
+    {"PATCH", "Field support", "110 HP   /   Heals 1 HP every 2 s", 110, 7.6f, 0, .5f},
 }};
 struct Preferences {
     bool automatic = true, reducedMotion = false;
@@ -55,21 +55,30 @@ struct Run {
         pitch = std::clamp(pitch + dy * options.lookScale(), -.97f, 1.12f);
     }
     static constexpr int bossHealth = 105;
-    static constexpr int rushHealth = 10; // Survives one Nova.
+    static constexpr int rushHealth = 12; // Survives one Nova and punishes gallery camping.
     static constexpr int capacity = 24;
     static constexpr float step = 1.f / 60.f;
     static constexpr float bounds = maps::foundryMap.bounds;
+    static constexpr float novaCooldown = 6.f;
+    static constexpr float dashMaxCooldown = 1.6f;
     Phase phase = Phase::Ready;
     std::array<Enemy, capacity> enemies{};
-    Vec player = maps::foundryMap.start, move{}, impact{};
+    Vec player = maps::foundryMap.start, move{}, impact{}, dashDir{};
     float feet = 0, fallSpeed = 0, impactHeight = 0;
     Rush warning{};
     float nextRush = 6, perch = 0;
     int rushes = 0;
     float yaw = 0, time = 0, damageFlash = 0, flash = 0, pulse = 0, recharge = 0;
+    float dashTimer = 0, dashCooldown = 0;
+    float hitMarker = 0, shake = 0, recoil = 0, streakTimer = 0;
+    bool hitKill = false;
+    int streak = 0;
+    // One-shot audio triggers consumed by the Unreal host each frame.
+    bool sfxShot = false, sfxHit = false, sfxKill = false, sfxNova = false, sfxDash = false, sfxHurt = false,
+         sfxUpgrade = false;
     int hp = 100, kills = 0, level = 1, xp = 0, wave = 1, shots = 0;
     int power = 2;
-    float interval = .31f;
+    float interval = .20f;
     float mending = 0;
     float nextSpawn = 0, cooldown = 0;
     double remainder = 0;
@@ -80,6 +89,10 @@ struct Run {
     void choose(int index);
     void advance(float seconds);
     void nova();
+    void dash();
+    void clearAudio() {
+        sfxShot = sfxHit = sfxKill = sfxNova = sfxDash = sfxHurt = sfxUpgrade = false;
+    }
     const Fighter &fighter() const { return roster[options.fighter]; }
     int required() const { return 2 + level * 2; }
     Vec facing() const { return heading(yaw); }

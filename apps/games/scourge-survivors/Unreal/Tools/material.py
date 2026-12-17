@@ -1,5 +1,7 @@
-"""Rebuild Ashgate's generated Unreal materials and import the owned Host and title art."""
+"""Rebuild Ashgate's generated Unreal materials and import the owned Host, title art and audio."""
 from pathlib import Path
+import shutil
+import subprocess
 import unreal as ue
 
 project = Path(__file__).resolve().parents[1]
@@ -122,11 +124,15 @@ if assets.does_asset_exist(imported):
         if not assets.delete_asset(unused):
             raise RuntimeError("Cannot delete " + unused)
 art = project.parents[3] / "packages/assets/masters/ui/scourge-survivors-v01"
-names = ("logo", "ranger", "bulwark", "vector", "patch")
+poster = project / "Intermediate/ashgate.png"
+subprocess.run([shutil.which("ffmpeg") or "/opt/homebrew/opt/ffmpeg-full/bin/ffmpeg",
+                "-v", "error", "-y", "-i", str(project / "Content/Movies/ashgate.mp4"),
+                "-frames:v", "1", str(poster)], check=True)
+names = ("ashgate", "logo", "ranger", "bulwark", "vector", "patch")
 tasks = []
 for name in names:
     task = ue.AssetImportTask()
-    task.filename = str(art / (name + ".png"))
+    task.filename = str(poster if name == "ashgate" else art / (name + ".png"))
     task.destination_path = "/Game/UI"
     task.destination_name = name.upper()
     task.factory = ue.TextureFactory()
@@ -143,4 +149,44 @@ for name in names:
     picture.set_editor_property("never_stream", True)
     if not assets.save_loaded_asset(picture, False):
         raise RuntimeError("Cannot save " + name)
-ue.log("Ashgate materials ready")
+
+# Transcode and import DOOM-style metal music + weapon SFX from packages/assets.
+ffmpeg = shutil.which("ffmpeg") or "/opt/homebrew/opt/ffmpeg-full/bin/ffmpeg"
+audio_src = project.parents[3] / "packages/assets/games/scourge-survivors/audio"
+wav_dir = project / "Intermediate/Audio"
+wav_dir.mkdir(parents=True, exist_ok=True)
+clips = (
+    ("MUSIC_COMBAT", audio_src / "music/ash-reactor.webm", True),
+    ("MUSIC_BOSS", audio_src / "music/blood-circuit-ascension.webm", True),
+    ("SFX_SHOT", audio_src / "sfx/weapons/shotgun.webm", False),
+    ("SFX_NOVA", audio_src / "sfx/weapons/cannon.webm", False),
+    ("SFX_HIT", audio_src / "sfx/weapons/pistol-pyre.webm", False),
+    ("SFX_DASH", audio_src / "sfx/weapons/smg.webm", False),
+    ("SFX_KILL", audio_src / "sfx/weapons/sniper.webm", False),
+)
+audio_tasks = []
+for name, src, _loop in clips:
+    if not src.exists():
+        raise RuntimeError("Missing audio source " + str(src))
+    wav = wav_dir / (name + ".wav")
+    subprocess.run(
+        [ffmpeg, "-v", "error", "-y", "-i", str(src), "-ar", "44100", "-ac", "2", "-c:a", "pcm_s16le", str(wav)],
+        check=True,
+    )
+    task = ue.AssetImportTask()
+    task.filename = str(wav)
+    task.destination_path = "/Game/Audio"
+    task.destination_name = name
+    task.factory = ue.SoundFactory()
+    task.automated = True
+    task.replace_existing = True
+    audio_tasks.append(task)
+tools.import_asset_tasks(audio_tasks)
+for name, _src, loop in clips:
+    sound = assets.load_asset("/Game/Audio/" + name)
+    if not sound:
+        raise RuntimeError("Missing imported sound " + name)
+    sound.set_editor_property("looping", loop)
+    if not assets.save_loaded_asset(sound, False):
+        raise RuntimeError("Cannot save sound " + name)
+ue.log("Ashgate materials and audio ready")

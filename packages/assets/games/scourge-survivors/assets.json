@@ -2439,6 +2439,19 @@
         "scope": "Scourge Survivors runtime UI"
       }
     },
+    "ui-menu-ashgate": {
+      "type": "video",
+      "path": "games/scourge-survivors/ui/menu/ashgate.mp4",
+      "role": "menu-background",
+      "dimensions": [1364, 768],
+      "license": {
+        "tool": "Genfeed / Hailuo 2.3 Fast",
+        "plan": "shipshitdev",
+        "date": "2026-12-17",
+        "kind": "Animated adaptation of ui-menu-comic-pyre-assault",
+        "scope": "Scourge Survivors Unreal title screen"
+      }
+    },
     "ui-menu-comic-pyre-assault": {
       "type": "ui",
       "path": "games/scourge-survivors/ui/menu/comic-pyre-assault.webp",

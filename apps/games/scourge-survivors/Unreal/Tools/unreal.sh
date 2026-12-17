@@ -14,13 +14,16 @@ fi
 case "${1:-editor}" in
     editor)
         "$build" ScourgeEditor Mac Development -Project="$project" -WaitMutex -NoHotReload
-        mkdir -p Content Intermediate
+        mkdir -p Content/Movies Intermediate
+        movie=../../../../packages/assets/games/scourge-survivors/ui/menu/ashgate.mp4
+        cp "$movie" Content/Movies/ashgate.mp4
         host=Content/Host/scourge-host
         art=../../../../packages/assets/masters/ui/scourge-survivors-v01
         # Booting the editor costs far more than the materials, so skip unchanged ones.
-        stamp="$(cat Shaders/*.ush Tools/material.py "$art"/*.png "$engine/Build/Build.version" | shasum -a 256)"
+        stamp="$(cat Shaders/*.ush Tools/material.py "$movie" "$art"/*.png "$engine/Build/Build.version" | shasum -a 256)"
         if [[ "$stamp" == "$(cat Intermediate/material.sha256 2>/dev/null)" && -s Content/M_Ashgate.uasset &&
-            -s Content/M_Host.uasset && -s $host/StaticMeshes/scourge-host.uasset && -s Content/UI/LOGO.uasset ]]; then
+            -s Content/M_Host.uasset && -s $host/StaticMeshes/scourge-host.uasset && -s Content/UI/LOGO.uasset &&
+            -s Content/UI/ASHGATE.uasset && -s Content/Audio/MUSIC_COMBAT.uasset ]]; then
             echo "Materials unchanged"
             exit
         fi
@@ -35,6 +38,7 @@ case "${1:-editor}" in
         test -s Content/M_Ashgate.uasset
         test -s Content/M_Host.uasset
         test -s Content/UI/LOGO.uasset
+        test -s Content/Audio/MUSIC_COMBAT.uasset
         echo "$stamp" > Intermediate/material.sha256
         ;;
     play)
