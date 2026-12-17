@@ -1,0 +1,34 @@
+{
+    "FileVersion": 3,
+    "EngineAssociation": "5.9",
+    "Modules": [
+        {
+            "Name": "Warline",
+            "Type": "Runtime",
+            "LoadingPhase": "Default"
+        }
+    ],
+    "DisableEnginePluginsByDefault": true,
+    "Plugins": [
+        {
+            "Name": "ACLPlugin",
+            "Enabled": true
+        },
+        {
+            "Name": "Cascade",
+            "Enabled": true
+        },
+        {
+            "Name": "EnhancedInput",
+            "Enabled": true
+        },
+        {
+            "Name": "ExampleDeviceProfileSelector",
+            "Enabled": true
+        },
+        {
+            "Name": "IOSDeviceProfileSelector",
+            "Enabled": true
+        }
+    ]
+}
