@@ -23,6 +23,12 @@ describe("asset catalog resolution (#76)", () => {
     expect(ASSET_CATALOG.manifest.runtime).toBeTruthy();
   });
 
+  it("resolves every UI image enumerated by the sandbox asset browser", () => {
+    for (const id of Object.keys(ASSET_MANIFEST.ui)) {
+      expect(uiUrl(id)).toMatch(URL_EXT);
+    }
+  });
+
   describe("runtime enemy lookups", () => {
     it("resolves a known enemy id to its runtime ref and a real sprite entry", () => {
       const ref = ASSET_CATALOG.enemy("melee");

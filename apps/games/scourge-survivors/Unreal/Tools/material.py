@@ -67,6 +67,38 @@ save(stage, shader(stage, "Foundry.ush",
                    FrameSize=expression(stage, ue.MaterialExpressionViewSize),
                    Clock=expression(stage, ue.MaterialExpressionTime)))
 
+# Blender exports a single draw with a finish and slide selector in UV0.
+weapon = material("M_Pyre")
+uv = expression(weapon, ue.MaterialExpressionTextureCoordinate)
+sockets = expression(weapon, ue.MaterialExpressionVectorParameter, parameter_name="Sockets",
+                     use_custom_primitive_data=True, primitive_data_index=0)
+slides = expression(weapon, ue.MaterialExpressionVectorParameter, parameter_name="Slides",
+                    use_custom_primitive_data=True, primitive_data_index=4)
+slide = shader(weapon, "Slide.ush", FinishUV=uv, Slides=slides)
+travel = expression(weapon, ue.MaterialExpressionTransform,
+                    transform_source_type=ue.MaterialVectorCoordTransformSource.TRANSFORMSOURCE_LOCAL)
+wire(slide, travel, "")
+if not edit.connect_material_property(travel, "", ue.MaterialProperty.MP_WORLD_POSITION_OFFSET):
+    raise RuntimeError("Cannot connect cannon recoil")
+save(weapon, shader(weapon, "Pyre.ush", FinishUV=uv, Sockets=sockets, Slides=slides,
+                    Surface=expression(weapon, ue.MaterialExpressionPixelNormalWS),
+                    ModelPos=expression(weapon, ue.MaterialExpressionLocalPosition,
+                                        included_offsets=ue.PositionIncludedOffsets.EXCLUDE_OFFSETS),
+                    EyeDir=expression(weapon, ue.MaterialExpressionCameraVectorWS)))
+task = ue.AssetImportTask()
+task.filename = str(project.parents[3] / "packages/assets/models/pyre-cannon/pyre-cannon.glb")
+task.destination_path = "/Game/Pyre"
+task.automated = True
+task.replace_existing = True
+task.save = True
+tools.import_asset_tasks([task])
+gun = assets.load_asset("/Game/Pyre/pyre-cannon/StaticMeshes/pyre-cannon")
+if not gun:
+    raise RuntimeError("Missing Pyre cannon. Fetch the model with Git LFS.")
+gun.set_material(0, weapon)
+if not assets.save_loaded_asset(gun, False):
+    raise RuntimeError("Cannot save the Pyre cannon")
+
 host_root = "/Game/Host/scourge-host/"
 mesh_path = host_root + "StaticMeshes/scourge-host"
 if not assets.does_asset_exist(mesh_path):

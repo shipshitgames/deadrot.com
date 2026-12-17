@@ -149,7 +149,7 @@ void FieldUI::layout(const Run &r, int best) {
             circle(stick < 0 ? base : cursor, 17, orange, 1.4f, .88f);
         }
         // Nova button with radial cooldown ring wrapped directly AROUND the button rim
-        Vec nova{desktop ? l + 84 : b - 44, 300};
+        Vec nova{desktop ? b - 22 : b - 44, 300};
         float radius = desktop ? 22.f : 31.f;
         float novaFill = 1.f - r.recharge / Run::novaCooldown;
         bool novaReady = r.recharge <= 0;
@@ -171,7 +171,7 @@ void FieldUI::layout(const Run &r, int best) {
         }
 
         // Dash button with radial cooldown ring wrapped directly AROUND the button rim
-        Vec dashPos = desktop ? Vec{l + 26, 300} : Vec{b - 44, 224};
+        Vec dashPos = desktop ? Vec{b - 22, 224} : Vec{b - 44, 224};
         float dashRadius = desktop ? 22.f : 24.f;
         float dashFill = 1.f - r.dashCooldown / Run::dashMaxCooldown;
         bool dashReady = r.dashCooldown <= 0;
@@ -184,8 +184,8 @@ void FieldUI::layout(const Run &r, int best) {
             line({dashPos.x + off + 3, dashPos.y}, {dashPos.x + off - 4, dashPos.y + 6}, white, dAlpha);
         }
         if (desktop) {
-            rect(dashPos.x - 22, 325, 44, 15, black, .72f);
-            label(dashPos.x, 333, 10, "SHIFT", dashReady ? orange : white, middle);
+            rect(dashPos.x - 22, dashPos.y + 25, 44, 15, black, .72f);
+            label(dashPos.x, dashPos.y + 33, 10, "SHIFT", dashReady ? orange : white, middle);
         }
 
         if (r.time < 1.6f && look < 0 && stick < 0) {

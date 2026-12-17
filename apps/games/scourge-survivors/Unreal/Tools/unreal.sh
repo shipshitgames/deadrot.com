@@ -18,23 +18,23 @@ case "${1:-editor}" in
         movie=../../../../packages/assets/games/scourge-survivors/ui/menu/ashgate.mp4
         cp "$movie" Content/Movies/ashgate.mp4
         host=Content/Host/scourge-host
+        cannon=Content/Pyre/pyre-cannon/StaticMeshes/pyre-cannon.uasset
+        model=../../../../packages/assets/models/pyre-cannon/pyre-cannon.glb
+        test -s "$model"
         art=../../../../packages/assets/masters/ui/scourge-survivors-v01
         # Booting the editor costs far more than the materials, so skip unchanged ones.
-        stamp="$(cat Shaders/*.ush Tools/material.py "$movie" "$art"/*.png "$engine/Build/Build.version" | shasum -a 256)"
+        stamp="$(cat Shaders/*.ush Tools/material.py "$model" "$movie" "$art"/*.png "$engine/Build/Build.version" | shasum -a 256)"
         if [[ "$stamp" == "$(cat Intermediate/material.sha256 2>/dev/null)" && -s Content/M_Ashgate.uasset &&
-            -s Content/M_Host.uasset && -s $host/StaticMeshes/scourge-host.uasset && -s Content/UI/LOGO.uasset &&
+            -s Content/M_Host.uasset && -s $host/StaticMeshes/scourge-host.uasset &&
+            -s "$cannon" && -s Content/M_Pyre.uasset && -s Content/UI/LOGO.uasset &&
             -s Content/UI/ASHGATE.uasset && -s Content/Audio/MUSIC_COMBAT.uasset ]]; then
             echo "Materials unchanged"
             exit
         fi
         rm -f Intermediate/material.sha256
-        # Only the first import needs Interchange and its forty dependent plugins.
-        plugins=()
-        if [[ ! -s $host/StaticMeshes/scourge-host.uasset || -e $host/Materials/Material_001.uasset ]]; then
-            plugins=(-EnablePlugins=Interchange,InterchangeEditor)
-        fi
         "$editor" "$project" -unattended -nosplash -nop4 -NullRHI -run=pythonscript \
-            -script="$PWD/Tools/material.py" ${plugins[@]+"${plugins[@]}"} -stdout
+            -script="$PWD/Tools/material.py" -EnablePlugins=Interchange,InterchangeEditor -stdout
+        test -s "$cannon"
         test -s Content/M_Ashgate.uasset
         test -s Content/M_Host.uasset
         test -s Content/UI/LOGO.uasset
@@ -42,7 +42,7 @@ case "${1:-editor}" in
         echo "$stamp" > Intermediate/material.sha256
         ;;
     play)
-        if [[ ! -s Content/M_Ashgate.uasset || ! -s Content/M_Host.uasset || ! -s Content/UI/LOGO.uasset || ! -s Binaries/Mac/libUnrealEditor-Scourge.dylib ]]; then
+        if [[ ! -s Content/M_Pyre.uasset || ! -s Content/M_Ashgate.uasset || ! -s Content/M_Host.uasset || ! -s Content/UI/LOGO.uasset || ! -s Binaries/Mac/libUnrealEditor-Scourge.dylib ]]; then
             Tools/unreal.sh editor
         fi
         exec "$editor" "$project" -game '-ini:Engine:[DevOptions.Shaders]:bAllowAsynchronousShaderCompiling=False' \

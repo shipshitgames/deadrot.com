@@ -1,0 +1,30 @@
+// UV0.x selects one of the enamel, ceramic, steel and furnace finishes.
+// The three upgrade lenses stay dark until the corresponding socket is filled.
+const float3 palette[15] = {
+    float3(.005,.004,.008), float3(.023,.021,.032), float3(.082,.083,.101),
+    float3(.33,.31,.32), float3(.65,.48,.29), float3(.95,.83,.62),
+    float3(.31,.015,.006), float3(.8,.055,.008), float3(2,.13,.004),
+    float3(4,1.3,.14), float3(.46,.22,.047), float3(.04,.018,.012),
+    float3(2,.12,.01), float3(.08,.72,2), float3(2,.85,.05)
+};
+int id = clamp(int(FinishUV.x * 16),0,14);
+if (id >= 12 && Sockets[id-12] < .5) id = 0;
+float3 pigment = palette[id];
+if (id == 8 || id == 9 || id >= 12) return pigment * (1 + Slides.z);
+// Broken paint lines follow the casting, including during camera turns.
+float2 p = float2(ModelPos.y + .28*ModelPos.z, ModelPos.x + .61*ModelPos.z);
+float2 cell = p * float2(1.7, 13);
+float2 seed = frac(floor(cell) * float2(.1031,.11369));
+float chip = frac((seed.x + seed.y) * (seed.x + 19.19) * (seed.y + 3.17));
+float cut = smoothstep(.91,.97,chip) * (1-smoothstep(.04,.18,abs(frac(cell.y)-.5)));
+cut *= 1-smoothstep(.08,.27,length(fwidth(p)));
+pigment = lerp(pigment,float3(.21,.17,.14),cut*.64);
+float3 n = normalize(Surface);
+float3 v = normalize(EyeDir);
+float facing = abs(dot(n,v));
+float key = dot(n,normalize(float3(-.38,-.48,.78)));
+float spec = saturate(dot(n,normalize(v + float3(-.38,-.48,.78))));
+float3 light = pigment * (key>.58 ? 1.12 : key>.04 ? .68 : .32);
+light += float3(.29,.32,.38) * smoothstep(.91,.97,spec) * (id==0 ? .08 : .8);
+light += float3(.42,.12,.018) * pow(1-facing,4) * saturate(1+n.z);
+return light * smoothstep(.015,.13,facing);

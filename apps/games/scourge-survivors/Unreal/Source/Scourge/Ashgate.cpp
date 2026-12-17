@@ -463,7 +463,7 @@ float ease(float t) {
 }
 
 // The breech stays planted at the shoulder. The two slides cycle independently.
-void cannon(Brush g, const Run &r) {
+void cannon(Brush g, const Run &r, CannonPose *weapon) {
     const auto first = g.m.size();
     constexpr Color enamel = 0x922416, edge = 0xe3491c, iron = 0x292831;
     constexpr Color gems[] = {flare, 0x68bbff, 0xffbd66};
@@ -475,9 +475,9 @@ void cannon(Brush g, const Run &r) {
     const float nova = r.pulse / .45f;
     const float motion = r.options.reducedMotion ? .18f : 1.f;
     const float kick = motion * (cycle + nova * 1.4f);
-    Point root{.164f + motion * (.008f * std::sin(r.stride) - inspect * .045f),
+    Point root{.151f + motion * (.008f * std::sin(r.stride) - inspect * .045f),
                .44f - .034f * kick, -.224f + motion * (.005f * std::cos(2 * r.stride) + inspect * .04f)};
-    Point axis = Point{-.205f, 1, .085f + .065f * kick}.unit();
+    Point axis = Point{-.18f, 1, .085f + .065f * kick}.unit();
     Point right = axis.cross({0, 0, 1}).unit();
     Point top = right.cross(axis);
     float roll = -.09f - inspect * .47f * motion;
@@ -485,60 +485,78 @@ void cannon(Brush g, const Run &r) {
     top = right.cross(axis);
     auto at = [&](float x, float y, float z) { return root + right * x + axis * y + top * z; };
 
-    // Cut corners leave a narrow lit bevel between the top and the inked sides.
-    auto shell = [&](float x, float y, float z, float w, float length, float h, Color paint) {
-        float c = std::min(w, h) * .32f;
-        const Vec rim[] = {{-w, h-c}, {c-w, h}, {w-c, h}, {w, h-c},
-                           {w, c-h}, {w-c, -h}, {c-w, -h}, {-w, c-h}};
-        const float shade[] = {1.38f, 1, .84f, .43f, .27f, .2f, .31f, .58f};
-        for (int i = 0; i < 8; ++i) {
-            Vec a = rim[i], b = rim[(i+1)%8];
-            Point u = at(x+a.x, y, z+a.y), v = at(x+b.x, y, z+b.y);
-            Point d = axis * length;
-            g.face(u, v, v+d, u+d, paint, shade[i]);
-            g.tri(at(x,y,z), v, u, rgb(paint) * .48f);
-            g.tri(at(x,y+length,z), u+d, v+d, rgb(paint) * .7f);
+    if (!weapon) {
+        // Cut corners leave a narrow lit bevel between the top and the inked sides.
+        auto shell = [&](float x, float y, float z, float w, float length, float h, Color paint) {
+            float c = std::min(w, h) * .32f;
+            const Vec rim[] = {{-w, h-c}, {c-w, h}, {w-c, h}, {w, h-c},
+                               {w, c-h}, {w-c, -h}, {c-w, -h}, {-w, c-h}};
+            const float shade[] = {1.38f, 1, .84f, .43f, .27f, .2f, .31f, .58f};
+            for (int i = 0; i < 8; ++i) {
+                Vec a = rim[i], b = rim[(i+1)%8];
+                Point u = at(x+a.x, y, z+a.y), v = at(x+b.x, y, z+b.y);
+                Point d = axis * length;
+                g.face(u, v, v+d, u+d, paint, shade[i]);
+                g.tri(at(x,y,z), v, u, rgb(paint) * .48f);
+                g.tri(at(x,y+length,z), u+d, v+d, rgb(paint) * .7f);
+            }
+        };
+        shell(0, -.19f, -.024f, .096f, .435f, .081f, ink);
+        shell(0, -.14f, -.014f, .099f, .212f, .083f, iron);
+        shell(0, .076f, -.017f, .097f, .068f, .082f, enamel);
+        shell(0, .15f, -.012f, .092f, .053f, .071f, iron);
+        for (int side : {-1, 1}) {
+            float x = side * .054f;
+            bool firing = side == (r.shots % 2 ? -1 : 1);
+            float slide = (firing ? cycle : 0) + nova;
+            float end = .471f - .052f * slide;
+            auto tube = [&](float y, float len, float radius, Color color) {
+                g.rod(at(x,y,0), at(x,y+len,0), radius, radius, color, 10);
+            };
+            tube(.18f, end-.18f, .043f, ink);
+            tube(.21f, .15f, .045f, slide > .3f ? light : flare);
+            for (int i = 0; i < 5; ++i)
+                tube(.206f + .031f*i, .024f, .049f, i == 0 ? ink : iron);
+            tube(end-.07f, .084f, .052f, ink);
+            tube(end-.061f, .043f, .054f, steel);
+            tube(end-.015f, .007f, .053f, edge);
+            shell(x, -.113f, .046f, .041f, .174f, .029f, enamel);
+            shell(x, .062f, .048f, .043f, .016f, .031f, ink);
+            shell(x, .082f, .046f, .037f, .054f, .026f, edge);
+            for (int i = 0; i < 5; ++i) {
+                float y = -.082f + .027f * i;
+                shell(x, y, .075f, .027f, .016f, .002f, ink);
+                shell(x, y+.002f, .077f, .022f, .008f, .001f, slide > .18f ? light : 0xce4215);
+            }
+            // Recessed side plates, locking pins and a short exposed piston.
+            shell(side*.098f, -.104f, 0, .009f, .156f, .04f, ink);
+            shell(side*.108f, -.098f, 0, .003f, .143f, .032f, steel);
+            for (float y : {-.078f, .026f}) {
+                g.rod(at(side*.11f,y,0), at(side*.114f,y,0), .012f, .011f, ink, 6);
+                g.rod(at(side*.114f,y,0), at(side*.115f,y,0), .005f, .005f, bone, 6);
+            }
+            g.rod(at(side*.094f,.052f,-.024f), at(side*.094f,.21f,-.024f), .014f, .014f, steel);
+            shell(side*.094f, .126f - slide*.025f, -.024f, .018f, .07f, .019f, ink);
+            // Split iron sights frame the hot front bead.
+            shell(side*.026f, .109f, .087f, .008f, .022f, .019f, ink);
+            shell(side*.026f, .108f, .099f, .005f, .003f, .003f, light);
         }
-    };
-    shell(0, -.19f, -.024f, .096f, .435f, .081f, ink);
-    shell(0, -.14f, -.014f, .099f, .212f, .083f, iron);
-    shell(0, .076f, -.017f, .097f, .068f, .082f, enamel);
-    shell(0, .15f, -.012f, .092f, .053f, .071f, iron);
+        shell(0, -.128f, .071f, .023f, .23f, .016f, ink);
+        shell(0, -.112f, .086f, .017f, .181f, .004f, steel);
+        for (int i = 0; i < 3; ++i) {
+            float y = -.085f + i*.047f;
+            shell(0, y, .091f, .015f, .034f, .003f, ink);
+            if (r.augments[i])
+                shell(0, y+.004f, .095f, .011f, .025f, .002f, gems[i]);
+        }
+        shell(0, .282f, .04f, .019f, .142f, .013f, ink);
+        shell(0, .398f, .063f, .007f, .016f, .012f, flare);
+    }
     for (int side : {-1, 1}) {
-        float x = side * .054f;
+        float x = side * (weapon ? .044f : .054f);
         bool firing = side == (r.shots % 2 ? -1 : 1);
         float slide = (firing ? cycle : 0) + nova;
         float end = .471f - .052f * slide;
-        auto tube = [&](float y, float len, float radius, Color color) {
-            g.rod(at(x,y,0), at(x,y+len,0), radius, radius, color, 10);
-        };
-        tube(.18f, end-.18f, .043f, ink);
-        tube(.21f, .15f, .045f, slide > .3f ? light : flare);
-        for (int i = 0; i < 5; ++i)
-            tube(.206f + .031f*i, .024f, .049f, i == 0 ? ink : iron);
-        tube(end-.07f, .084f, .052f, ink);
-        tube(end-.061f, .043f, .054f, steel);
-        tube(end-.015f, .007f, .053f, edge);
-        shell(x, -.113f, .046f, .041f, .174f, .029f, enamel);
-        shell(x, .062f, .048f, .043f, .016f, .031f, ink);
-        shell(x, .082f, .046f, .037f, .054f, .026f, edge);
-        for (int i = 0; i < 5; ++i) {
-            float y = -.082f + .027f * i;
-            shell(x, y, .075f, .027f, .016f, .002f, ink);
-            shell(x, y+.002f, .077f, .022f, .008f, .001f, slide > .18f ? light : 0xce4215);
-        }
-        // Recessed side plates, locking pins and a short exposed piston.
-        shell(side*.098f, -.104f, 0, .009f, .156f, .04f, ink);
-        shell(side*.108f, -.098f, 0, .003f, .143f, .032f, steel);
-        for (float y : {-.078f, .026f}) {
-            g.rod(at(side*.11f,y,0), at(side*.114f,y,0), .012f, .011f, ink, 6);
-            g.rod(at(side*.114f,y,0), at(side*.115f,y,0), .005f, .005f, bone, 6);
-        }
-        g.rod(at(side*.094f,.052f,-.024f), at(side*.094f,.21f,-.024f), .014f, .014f, steel);
-        shell(side*.094f, .126f - slide*.025f, -.024f, .018f, .07f, .019f, ink);
-        // Split iron sights frame the hot front bead.
-        shell(side*.026f, .109f, .087f, .008f, .022f, .019f, ink);
-        shell(side*.026f, .108f, .099f, .005f, .003f, .003f, light);
         if ((firing && shot < .055f) || nova > .84f) {
             Point muzzle = at(x, end+.016f, 0);
             float size = nova > .84f ? .12f : .092f * (1 - shot / .055f);
@@ -549,18 +567,9 @@ void cannon(Brush g, const Run &r) {
             }
         }
     }
-    shell(0, -.128f, .071f, .023f, .23f, .016f, ink);
-    shell(0, -.112f, .086f, .017f, .181f, .004f, steel);
-    for (int i = 0; i < 3; ++i) {
-        float y = -.085f + i*.047f;
-        shell(0, y, .091f, .015f, .034f, .003f, ink);
-        if (r.augments[i])
-            shell(0, y+.004f, .095f, .011f, .025f, .002f, gems[i]);
-    }
-    shell(0, .282f, .04f, .019f, .142f, .013f, ink);
-    shell(0, .398f, .063f, .007f, .016f, .012f, flare);
     if (inspect > 0 && !r.options.reducedMotion) {
-        Point socket = at(0, -.07f + r.lastAugment*.047f, .1f);
+        Point socket = weapon ? at((r.lastAugment - 1) * .021f, -.11f, .075f)
+                              : at(0, -.07f + r.lastAugment * .047f, .1f);
         for (int i = 0; i < 8; ++i) {
             Vec h = heading(tau*i/8 + age);
             Point p = socket + (right*h.x + axis*h.y) * (.042f*inspect);
@@ -573,14 +582,21 @@ void cannon(Brush g, const Run &r) {
     g.forward = r.facing();
     // Uniform eye-space scaling preserves the silhouette inside the player's clearance.
     g.scale = .32f;
+    auto world = [&](Point p) {
+        return g.world({p.x, p.y * cs - p.z * sn, p.z * cs + p.y * sn});
+    };
+    if (weapon) {
+        Point origin = world(root);
+        *weapon = {origin, (world(root + axis) - origin).unit(), (world(root + top) - origin).unit(),
+                   g.scale, nova + (r.shots % 2 ? cycle : 0), nova + (r.shots % 2 ? 0 : cycle)};
+    }
     for (auto i = first; i < g.m.size(); ++i) {
         g.m[i].finish = Finish::Glove;
-        Point p = g.m[i].p;
-        g.m[i].p = g.world({p.x, p.y * cs - p.z * sn, p.z * cs + p.y * sn});
+        g.m[i].p = world(g.m[i].p);
     }
 }
 } // namespace
-void actors(Mesh &mesh, const Run &run, bool sculpted) {
+void actors(Mesh &mesh, const Run &run, bool sculpted, CannonPose *weapon) {
     mesh.clear();
     Brush g{mesh};
     for (auto &e : run.enemies)
@@ -608,6 +624,6 @@ void actors(Mesh &mesh, const Run &run, bool sculpted) {
                   0, light, 3);
         }
     }
-    cannon(g, run);
+    cannon(g, run, weapon);
 }
 } // namespace ashgate

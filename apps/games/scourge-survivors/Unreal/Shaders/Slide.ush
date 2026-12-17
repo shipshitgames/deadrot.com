@@ -1,0 +1,4 @@
+// UV0.y tags the fixed receiver and the two independently reciprocating slides.
+int section = int(FinishUV.y * 4);
+float kick = section == 1 ? Slides.x : section == 2 ? Slides.y : 0;
+return float3(0,5.2 * kick,0);

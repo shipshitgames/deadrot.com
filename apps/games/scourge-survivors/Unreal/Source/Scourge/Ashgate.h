@@ -28,7 +28,12 @@ inline const maps::Rect *footRamp(const Enemy &e) {
     return nullptr;
 }
 void foundry(Mesh &mesh);
-void actors(Mesh &mesh, const Run &run, bool sculpted = false);
+struct CannonPose {
+    Point origin, axis, top;
+    float scale, left, right;
+};
+// Unreal consumes the pose directly. The standalone Metal preview draws a proxy.
+void actors(Mesh &mesh, const Run &run, bool sculpted = false, CannonPose *weapon = nullptr);
 inline float eye(const Run &r) {
     return r.feet + 1.53f + (r.options.reducedMotion ? 0.f : .022f * std::sin(r.stride));
 }

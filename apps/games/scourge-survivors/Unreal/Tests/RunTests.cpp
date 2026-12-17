@@ -156,7 +156,7 @@ void checkCannon() {
     assert(r.options.fighter == 0);
     assert(!r.options.automatic && r.options.sensitivity == 3 && r.options.brightness == 2 &&
            r.options.reducedMotion);
-    // Desktop indicators stay left of the weapon, including on narrow viewports.
+    // Desktop indicators stack at the right edge, including on narrow viewports.
     FieldUI desktop;
     desktop.desktop = true;
     Run firing;
@@ -167,11 +167,28 @@ void checkCannon() {
         int rings = 0;
         for (const auto &item : desktop.items)
             if (item.kind == Element::Arc) {
-                assert(item.x + item.w < width / 2);
+                assert(item.x + item.w == width - desktop.inset - 12);
+                assert(item.y == (rings == 0 ? 300 : 224));
                 ++rings;
             }
         assert(rings == 2);
     }
+    // The imported mesh and muzzle effects share one pitch-aware pose.
+    Mesh effects;
+    CannonPose pose;
+    firing.pitch = .7f;
+    firing.lastCast = firing.time - firing.interval * .14f;
+    firing.shots = 1;
+    actors(effects, firing, true, &pose);
+    assert(pose.left > .99f && pose.right == 0 && pose.axis.z > .5f);
+    assert(std::abs(pose.axis.dot(pose.top)) < .0001f);
+    firing.shots = 2;
+    actors(effects, firing, true, &pose);
+    assert(pose.right > .99f && pose.left == 0);
+    firing.lastCast = -10;
+    firing.pulse = .45f;
+    actors(effects, firing, true, &pose);
+    assert(pose.left == 1 && pose.right == 1);
     auto settings = r.options;
     r.start();
     assert(r.options == settings && r.target() >= 0);

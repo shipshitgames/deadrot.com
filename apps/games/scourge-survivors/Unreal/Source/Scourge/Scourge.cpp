@@ -113,6 +113,15 @@ void AScourgeHUD::BeginPlay() {
     AddSky(Stage);
     Submit(*MakeMesh(), Stage, Positions, Colors);
     Characters = MakeMesh();
+    auto *Gun = LoadObject<UStaticMesh>(
+        nullptr, TEXT("/Game/Pyre/pyre-cannon/StaticMeshes/pyre-cannon.pyre-cannon"));
+    if (!Gun)
+        UE_LOG(LogTemp, Fatal, TEXT("Rebuild the Pyre cannon with Tools/unreal.sh editor"));
+    Cannon = NewObject<UStaticMeshComponent>(this);
+    Cannon->SetStaticMesh(Gun);
+    Cannon->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    Cannon->SetCastShadow(false);
+    Cannon->RegisterComponent();
     auto *Model = LoadObject<UStaticMesh>(
         nullptr, TEXT("/Game/Host/scourge-host/StaticMeshes/scourge-host.scourge-host"));
     auto *Hide = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/M_Host.M_Host"));
@@ -319,7 +328,13 @@ void AScourgeHUD::UpdateView() {
     }
     {
         CSV_SCOPED_TIMING_STAT(Scourge, Actors);
-        ashgate::actors(Geometry, Run, true);
+        ashgate::CannonPose Pose;
+        ashgate::actors(Geometry, Run, true, &Pose);
+        // Blender +Y becomes -Y in Unreal's glTF importer.
+        auto Basis = FRotationMatrix::MakeFromYZ(-InWorld(Pose.axis), InWorld(Pose.top));
+        Cannon->SetWorldTransform(FTransform(Basis.ToQuat(), InWorld(Pose.origin), FVector(Pose.scale)));
+        Cannon->SetCustomPrimitiveDataVector3f(0, FVector3f(Run.augments[0], Run.augments[1], Run.augments[2]));
+        Cannon->SetCustomPrimitiveDataVector3f(4, FVector3f(Pose.left, Pose.right, Pose.left + Pose.right));
     }
     // The scripted upgrade peaks at 10,116 vertices. Keep seven buckets
     // (10,752) through the quiet frames so each cast reuses the same section.
