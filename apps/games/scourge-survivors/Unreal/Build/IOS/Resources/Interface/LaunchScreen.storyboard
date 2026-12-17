@@ -8,7 +8,7 @@
     <scenes>
         <scene sceneID="Scn-00-001">
             <objects>
-                <viewController id="Scr-ee-nVC" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="LaunchScreen" id="Scr-ee-nVC" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="Roo-tV-iew">
                         <rect key="frame" x="0.0" y="0.0" width="852" height="393"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
