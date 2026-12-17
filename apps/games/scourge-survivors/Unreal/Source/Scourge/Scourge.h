@@ -33,6 +33,8 @@ class AScourgeHUD : public AHUD {
     UPROPERTY()
     TObjectPtr<UProceduralMeshComponent> Characters;
     UPROPERTY()
+    TObjectPtr<UStaticMeshComponent> Cannon;
+    UPROPERTY()
     TArray<TObjectPtr<UStaticMeshComponent>> Hosts;
     UPROPERTY()
     TMap<FString, TObjectPtr<UTexture2D>> TitleArt;

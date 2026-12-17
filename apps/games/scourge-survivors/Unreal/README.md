@@ -23,7 +23,7 @@ Choose on the title screen by tapping a card or pressing 1–4. The choice is sa
 
 Open Settings on the title screen, or pause, then click or tap a row to cycle fire mode, look speed, brightness and motion. While the rows are visible, keys 1–4 cycle them in order. During the upgrade draft, 1–3 choose an augment. Unreal saves the choices on the device. Reduced motion uses a still title frame, removes walking bob and upgrade sparks, softens the damage tint and reduces cannon movement.
 
-The Pyre cannon alternates barrels on each shot. Nova vents both barrels. The top rail shows orange for Ember Core, blue for Overdrive and gold for Field Patch. A new run clears the marks and keeps your settings.
+The desktop HUD stacks Dash above Nova at the right edge. The Pyre cannon alternates barrels on each shot. Nova vents both barrels. The top rail shows orange for Ember Core, blue for Overdrive and gold for Field Patch. A new run clears the marks and keeps your settings.
 
 ## Play on Mac
 
@@ -42,9 +42,15 @@ With the editor build below installed, double-click **Play Scourge.command** in 
 | Pause and release the cursor | Escape |
 | Quit | Command-Q |
 
+### Editing the cannon
+
+The editable Blender master is `packages/assets/masters/models/pyre-cannon/pyre-cannon.blend`. The breech is the origin and +Y points down the barrels. The two slide collections move separately. Keep the muzzle centres at X ±44 mm, Y 472 mm and Z 0 to align the flashes.
+
+For the runtime GLB, apply bevels and transforms, then join the parts at the world origin. UV0 selects the finish and recoil group. In export order, the 15 finishes are ink, carbon, blued metal, bare edge, ceramic, ivory, oxblood, vermilion, magma, white heat, brass, leather, core, drive and patch. Each face fits inside one cell of a 16 by 4 grid. The column selects the finish. Rows from the top select the receiver, left slide and right slide. Export Y-up with vertex colours and no material. The editor assigns `M_Pyre` and the game drives the slide offsets and upgrade lenses through custom primitive data.
+
 ## Unreal Engine 5.9
 
-Install FFmpeg, the iOS target module, Xcode and Metal tools. Fetch the Scourge Host master under `packages/assets/models/scourge-host` with Git LFS. Run the following from the directory containing Scourge.uproject. Set UE if you installed the engine outside the Epic launcher default.
+Install FFmpeg, the iOS target module, Xcode and Metal tools. Fetch both the Scourge Host and Pyre cannon masters under `packages/assets/models` with Git LFS. Run the following from the directory containing Scourge.uproject. Set UE if you installed the engine outside the Epic launcher default.
 
 ```sh
 export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
@@ -57,7 +63,7 @@ Tools/unreal.sh cook
 Tools/unreal.sh stage
 ```
 
-The editor step builds ScourgeEditor, imports the existing Host mesh and texture, generates lower-detail meshes, imports the logo and fighter portraits from `packages/assets/masters/ui/scourge-survivors-v01` and builds the two materials from `Shaders/`. Repeat it after code or shader changes. It skips the material pass, and the editor launch that pass needs, until an import input changes. The editor step stages the silent Ashgate loop in `Content/Movies` and imports its first frame as a fallback. The OS launch screen stays static. Delete `Content/Host` after replacing the Host model. The foundry and cannon use procedural geometry, projected reflections and painted lighting. All three enemy types share the same sculpt with different proportions and shader-driven poses. They still need a skeletal rig and authored animation.
+The editor step builds ScourgeEditor, imports the existing Host mesh and texture, generates lower-detail meshes, imports the logo and fighter portraits from `packages/assets/masters/ui/scourge-survivors-v01` and builds the materials from `Shaders/`. Repeat it after code or shader changes. It skips the material pass, and the editor launch that pass needs, until an import input changes. The editor step stages the silent Ashgate loop in `Content/Movies` and imports its first frame as a fallback. The OS launch screen stays static. Delete `Content/Host` after replacing the Host model. The foundry uses procedural geometry. Unreal imports the Blender cannon as a single mesh. Only the standalone Metal preview uses a procedural weapon proxy. All three enemy types share the same sculpt with different proportions and shader-driven poses. They still need a skeletal rig and authored animation.
 
 `Scourge.uproject` turns off the engine's default plugins and lists the few the game uses, because loading them took most of the launch. Add a plugin there before relying on it. The first Host import enables Interchange from the command line.
 

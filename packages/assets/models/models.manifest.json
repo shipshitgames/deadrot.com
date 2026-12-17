@@ -42,6 +42,32 @@
           "tool": "@shipshitgames/assetgen animate-root-glb"
         }
       ]
+    },
+    {
+      "id": "pyre-cannon",
+      "name": "Pyre Cannon",
+      "faction": "pyre",
+      "format": "glb",
+      "pbr": false,
+      "faceCount": 31508,
+      "source": {
+        "provider": "Blender",
+        "model": "5.3.1",
+        "generatedAt": "2026-12-17"
+      },
+      "license": "Deadrot proprietary. Internal game use.",
+      "provenance": "Original hard-surface model from masters/models/pyre-cannon/pyre-cannon.blend. Joined for Unreal with UV0 finish and slide identifiers. The game supplies the material.",
+      "defaultVariant": "static",
+      "variants": [
+        {
+          "key": "static",
+          "pose": "static",
+          "optimization": "master",
+          "path": "models/pyre-cannon/pyre-cannon.glb",
+          "bytes": 2648504,
+          "sha256": "d3710a88bb987d97072367c819b9151adb093b308bb3e09e9a33f4751dfa2850"
+        }
+      ]
     }
   ]
 }
