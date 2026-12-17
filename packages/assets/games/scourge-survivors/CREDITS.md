@@ -460,3 +460,9 @@
   full-quality alpha.
 - Notes: every cell is a new uncrossed one-weapon-per-hand pose. The cannon is
   excluded because it is not dual-compatible.
+
+### Ashgate title loop
+
+- Final asset: `ui/menu/ashgate.mp4` (silent six-second loop).
+- Generated on 2026-12-17 from `ui/menu/comic-pyre-assault.webp` in Genfeed, Scourge Survivors, Hailuo 2.3 Fast, asset `cmxrquit200ez0eo1eworjp1p`.
+- Original: `sources/generated/2026-12-17/games/scourge-survivors/identity/ashgate-source.mp4` under the asset package.

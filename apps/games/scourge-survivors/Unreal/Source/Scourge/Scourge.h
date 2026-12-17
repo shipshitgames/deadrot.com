@@ -7,7 +7,9 @@
 #include "Scourge.generated.h"
 
 class ACameraActor;
+class UAudioComponent;
 class UProceduralMeshComponent;
+class USoundWave;
 
 UCLASS()
 class AScourgeMode : public AGameModeBase {
@@ -34,6 +36,17 @@ class AScourgeHUD : public AHUD {
     TArray<TObjectPtr<UStaticMeshComponent>> Hosts;
     UPROPERTY()
     TMap<FString, TObjectPtr<UTexture2D>> TitleArt;
+    UPROPERTY()
+    TMap<FString, TObjectPtr<USoundWave>> Sounds;
+    UPROPERTY()
+    TObjectPtr<UAudioComponent> MusicPlayer;
+    UPROPERTY()
+    TObjectPtr<class UMediaPlayer> TitlePlayer;
+    UPROPERTY()
+    TObjectPtr<class UMediaTexture> TitleTexture;
+    void DrawTitleBackground();
+    int32 ActiveTrack = -1;
+    void UpdateAudio();
     ashgate::Run Run;
     ashgate::Preferences SavedOptions;
     bool AutomatedRun = false;
@@ -51,6 +64,7 @@ class AScourgeHUD : public AHUD {
     void TestDesktopInput();
     void CaptureGlove();
     void CaptureMap();
+    void CaptureReel();
 #endif
 #if !UE_BUILD_SHIPPING
     // -ScourgeBench plays one scripted run and records it with the CSV profiler.

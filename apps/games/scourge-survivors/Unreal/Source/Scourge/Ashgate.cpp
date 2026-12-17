@@ -462,160 +462,111 @@ float ease(float t) {
     return t * t * (3 - 2 * t);
 }
 
-// Build in eye space with the wrist as the pivot. Each joint follows its
-// parent, so a casting motion never pulls a fingertip off the glove.
-void gauntlet(Brush g, const Run &r) {
+// The breech stays planted at the shoulder. The two slides cycle independently.
+void cannon(Brush g, const Run &r) {
     const auto first = g.m.size();
-    constexpr Color hide = 0x291e1e, plate = 0x41404a, brass = 0xb46a32;
-    constexpr Color gems[] = {0xff651b, 0x68bbff, 0xffbd66};
-    const Color power = gems[r.lastAugment];
-    float age = r.time - r.attuned;
-    float lift = ease(age / .36f) * (1 - ease((age - .79f) / .44f));
-    float clench = ease(age / .27f) * (1 - ease((age - .36f) / .19f));
-    float reveal = ease((age - .38f) / .19f) * (1 - ease((age - .67f) / .48f));
-    float nova = r.pulse / .45f;
-    float beat = (r.time - r.lastCast) / std::min(.29f, r.interval);
-    float cast = ease(beat / .19f) * (1 - ease((beat - .19f) / .81f));
-    float motion = r.options.reducedMotion ? .22f : 1.f;
-    float sway = std::sin(r.stride) * .009f;
-    float breath = std::sin(r.time * 2.6f) * .006f;
-    float kick = (cast * .046f + nova * .114f) * motion;
-    Point wrist = {.346f + motion * (sway - .125f * lift), .485f + kick + .053f * lift * motion,
-                   -.301f + motion * (breath + .008f * std::cos(r.stride * 2) + .133f * lift) + kick * .35f};
-    Point arm{.467f, .24f, -.53f};
-    Point fore = wrist - arm;
-    Point up = Point{-.09f - .24f * lift * motion, .81f + kick * 5, .87f + .33f * lift * motion}.unit();
-    Point right = Point{1, .05f, -.38f}.unit();
-    Point back = right.cross(up).unit();
-    right = up.cross(back);
-    float roll = motion * (.65f * lift - .29f * reveal - .17f * cast + .04f * std::sin(r.time * 2));
-    right = right * std::cos(roll) + back * std::sin(roll);
-    back = right.cross(up);
-    auto local = [&](float x, float y, float z) { return wrist + right * x + up * y + back * z; };
-    // Elliptical sections connect the sleeve, wrist and tapered leather palm.
-    auto band = [&](Point a, Point b, float ax, float az, float bx, float bz, Color c) {
-        auto radial = [&](Vec h, float x, float z) { return right * (x * h.x) + back * (z * h.y); };
-        Vec prev = heading(0);
-        for (int i = 1; i <= 12; i++) {
-            Vec next = heading(tau * i / 12);
-            g.face(a + radial(prev, ax, az), a + radial(next, ax, az), b + radial(next, bx, bz),
-                   b + radial(prev, bx, bz), c, .79f + .19f * next.y);
-            prev = next;
-        }
-    };
-    band(arm, wrist, .117f, .105f, .061f, .05f, hide);
-    for (int i = 0; i < 4; i++) {
-        float t = .31f + i * .17f;
-        float w = .126f - t * .056f;
-        Point p = arm + fore * t;
-        band(p, p + fore * .14f, w, w * .88f, w - .011f, w * .88f - .008f, plate);
-        band(p, p + fore * .018f, w + .002f, w * .88f + .002f, w, w * .88f, brass);
-    }
-    band(wrist - fore * .118f, wrist, .084f, .068f, .069f, .057f, brass);
-    band(wrist - fore * .102f, wrist - fore * .038f, .084f, .068f, .076f, .062f, ink);
-    band(wrist - fore * .081f, wrist - fore * .064f, .082f, .067f, .08f, .066f, power);
-    Point knuckles = local(0, .122f, 0);
-    band(wrist, local(0, .068f, 0), .064f, .049f, .089f, .042f, hide);
-    band(local(0, .068f, 0), knuckles, .089f, .042f, .086f, .032f, hide);
-    // Overlapping finger shells, with separate leather hinge and fingertip.
-    auto finger = [&](Point a, Point b, float w, bool distal) {
-        Point d = b - a;
-        g.rod(a - d * .14f, b + d * .055f, w, w * .84f, hide, 7);
-        g.rod(a + d * .1f, b - d * .2f, w * 1.07f, w * .96f, plate, 8);
-        g.rod(a + d * .10f, a + d * .17f, w * 1.1f, w * 1.08f, brass, 8);
-        if (distal)
-            g.rod(b - d * .28f, b + d * .18f, w * .99f, w * .47f, steel, 8);
-    };
-    float open = std::max({reveal, nova, .65f * cast});
-    for (int i = 0; i < 4; i++) {
-        float u = i - 1.5f;
-        float length = i == 3 ? .76f : i == 1 ? 1.06f : .95f;
-        Point joint = local(.041f * u, .125f - .009f * u * u, .005f);
-        Point base = local(.028f * u, .033f, .021f);
-        g.rod(base, joint, .026f, .023f, plate, 8);
-        g.rod(base + back * .024f, joint + back * .021f, .002f, .001f, brass, 4);
-        float curl = .43f + .089f * i + .05f * std::sin(r.time * 3 + i) + .74f * clench - .48f * open;
-        const float lengths[] = {.068f, .046f, .035f};
-        for (int j = 0; j < 3; j++) {
-            float angle = curl * (.69f + j * .97f);
-            Point tangent =
-                up * std::cos(angle) - back * std::sin(angle) + right * (u * (.154f + open * .139f));
-            Point tip = joint + tangent.unit() * (lengths[j] * length);
-            finger(joint, tip, (.021f - j * .0025f) * (i == 3 ? .87f : 1.f), j == 2);
-            joint = tip;
-        }
-    }
-    Point thumb = local(-.074f, .045f, -.012f);
-    Point mid = local(-.128f + .051f * clench, .061f, -.038f - .037f * clench);
-    Point nail =
-        mid + up * .047f - back * (.044f + clench * .019f) + right * (.008f + .04f * clench - .03f * open);
-    g.rod(wrist, thumb, .046f, .034f, hide, 9);
-    finger(thumb, mid, .029f, false);
-    finger(mid, nail, .024f, true);
+    constexpr Color enamel = 0x922416, edge = 0xe3491c, iron = 0x292831;
+    constexpr Color gems[] = {flare, 0x68bbff, 0xffbd66};
+    const float age = r.time - r.attuned;
+    const float inspect = ease(age / .32f) * (1 - ease((age - .62f) / .4f));
+    const float shot = r.time - r.lastCast;
+    const float beat = shot / r.interval;
+    const float cycle = ease(beat / .14f) * (1 - ease((beat - .14f) / .76f));
+    const float nova = r.pulse / .45f;
+    const float motion = r.options.reducedMotion ? .18f : 1.f;
+    const float kick = motion * (cycle + nova * 1.4f);
+    Point root{.164f + motion * (.008f * std::sin(r.stride) - inspect * .045f),
+               .44f - .034f * kick, -.224f + motion * (.005f * std::cos(2 * r.stride) + inspect * .04f)};
+    Point axis = Point{-.205f, 1, .085f + .065f * kick}.unit();
+    Point right = axis.cross({0, 0, 1}).unit();
+    Point top = right.cross(axis);
+    float roll = -.09f - inspect * .47f * motion;
+    right = right * std::cos(roll) + top * std::sin(roll);
+    top = right.cross(axis);
+    auto at = [&](float x, float y, float z) { return root + right * x + axis * y + top * z; };
 
-    // Every choice in the draft sockets a coloured stud. The inlaid crest
-    // opens in three stages and stays on the hand for the rest of the run.
-    Point socket = local(0, .067f, .049f);
-    float grow = ease((age - .28f) / .34f);
-    g.rod(socket - back * .017f, socket, .055f, .046f, brass, 8);
-    g.rod(socket, socket + back * .004f, .041f, .039f, ink, 8);
-    for (int i = 0; i < 3; i++) {
-        int count = r.augments[i];
-        if (!count)
-            continue;
-        float t = i == r.lastAugment ? grow : 1;
-        float x = (i - 1) * .041f;
-        Point root = local(x, .008f, .061f);
-        g.rod(root, root + back * (.004f + .009f * t), .013f, .009f, gems[i], 6);
-        for (int j = 0; j < std::min(3, count); j++) {
-            Point p = local(x, .101f + j * .01f, .041f);
-            g.rod(p - right * .013f, p + right * .013f, .003f, .003f, gems[i], 4);
+    // Cut corners leave a narrow lit bevel between the top and the inked sides.
+    auto shell = [&](float x, float y, float z, float w, float length, float h, Color paint) {
+        float c = std::min(w, h) * .32f;
+        const Vec rim[] = {{-w, h-c}, {c-w, h}, {w-c, h}, {w, h-c},
+                           {w, c-h}, {w-c, -h}, {c-w, -h}, {-w, c-h}};
+        const float shade[] = {1.38f, 1, .84f, .43f, .27f, .2f, .31f, .58f};
+        for (int i = 0; i < 8; ++i) {
+            Vec a = rim[i], b = rim[(i+1)%8];
+            Point u = at(x+a.x, y, z+a.y), v = at(x+b.x, y, z+b.y);
+            Point d = axis * length;
+            g.face(u, v, v+d, u+d, paint, shade[i]);
+            g.tri(at(x,y,z), v, u, rgb(paint) * .48f);
+            g.tri(at(x,y+length,z), u+d, v+d, rgb(paint) * .7f);
         }
-    }
-    int tiers = std::min(3, r.augments[0] + r.augments[1] + r.augments[2]);
-    for (int i = 0; i < tiers; ++i) {
-        float t = i == tiers - 1 ? grow : 1;
-        for (float s : {-1.f, 1.f}) {
-            Point a = socket + back * .006f + right * (s * (.005f + i * .011f));
-            Point b =
-                a + (up * (.031f + .009f * i) + right * (s * .018f) + back * (.012f + reveal * .012f)) * t;
-            g.rod(a - up * .018f, b, .008f, .001f, i == 0 ? power : brass, 5);
+    };
+    shell(0, -.19f, -.024f, .096f, .435f, .081f, ink);
+    shell(0, -.14f, -.014f, .099f, .212f, .083f, iron);
+    shell(0, .076f, -.017f, .097f, .068f, .082f, enamel);
+    shell(0, .15f, -.012f, .092f, .053f, .071f, iron);
+    for (int side : {-1, 1}) {
+        float x = side * .054f;
+        bool firing = side == (r.shots % 2 ? -1 : 1);
+        float slide = (firing ? cycle : 0) + nova;
+        float end = .471f - .052f * slide;
+        auto tube = [&](float y, float len, float radius, Color color) {
+            g.rod(at(x,y,0), at(x,y+len,0), radius, radius, color, 10);
+        };
+        tube(.18f, end-.18f, .043f, ink);
+        tube(.21f, .15f, .045f, slide > .3f ? light : flare);
+        for (int i = 0; i < 5; ++i)
+            tube(.206f + .031f*i, .024f, .049f, i == 0 ? ink : iron);
+        tube(end-.07f, .084f, .052f, ink);
+        tube(end-.061f, .043f, .054f, steel);
+        tube(end-.015f, .007f, .053f, edge);
+        shell(x, -.113f, .046f, .041f, .174f, .029f, enamel);
+        shell(x, .062f, .048f, .043f, .016f, .031f, ink);
+        shell(x, .082f, .046f, .037f, .054f, .026f, edge);
+        for (int i = 0; i < 5; ++i) {
+            float y = -.082f + .027f * i;
+            shell(x, y, .075f, .027f, .016f, .002f, ink);
+            shell(x, y+.002f, .077f, .022f, .008f, .001f, slide > .18f ? light : 0xce4215);
         }
-    }
-    float radius = .011f + .0035f * tiers + .006f * cast + .011f * reveal;
-    Point core = socket + back * .011f;
-    g.rod(core - back * .009f, core + back * .009f, radius, radius * .53f, power, 6);
-    // Release a short spiral from the cuff. It dies away without a screen flash.
-    if (reveal > 0 && !r.options.reducedMotion) {
-        for (int j = 0; j < 3; j++) {
-            Point previous{};
-            for (int i = 0; i <= 16; i++) {
-                float t = i / 16.f;
-                Vec d = heading(age * 8 + j * tau / 3 + t * 2.85f);
-                Point p = socket + (right * d.x + up * d.y) * (.052f + reveal * (.027f + t * .069f)) +
-                          back * (.03f + t * .047f);
-                if (i)
-                    g.rod(previous, p, .0022f * t, .0025f * t, power, 3);
-                if (i % 4 == 0) {
-                    Point spark = p + (p - socket) * (.37f * reveal);
-                    g.rod(spark, spark + (right * d.y - up * d.x) * (.016f * reveal), .003f * reveal, 0,
-                          power, 4);
-                }
-                previous = p;
+        // Recessed side plates, locking pins and a short exposed piston.
+        shell(side*.098f, -.104f, 0, .009f, .156f, .04f, ink);
+        shell(side*.108f, -.098f, 0, .003f, .143f, .032f, steel);
+        for (float y : {-.078f, .026f}) {
+            g.rod(at(side*.11f,y,0), at(side*.114f,y,0), .012f, .011f, ink, 6);
+            g.rod(at(side*.114f,y,0), at(side*.115f,y,0), .005f, .005f, bone, 6);
+        }
+        g.rod(at(side*.094f,.052f,-.024f), at(side*.094f,.21f,-.024f), .014f, .014f, steel);
+        shell(side*.094f, .126f - slide*.025f, -.024f, .018f, .07f, .019f, ink);
+        // Split iron sights frame the hot front bead.
+        shell(side*.026f, .109f, .087f, .008f, .022f, .019f, ink);
+        shell(side*.026f, .108f, .099f, .005f, .003f, .003f, light);
+        if ((firing && shot < .055f) || nova > .84f) {
+            Point muzzle = at(x, end+.016f, 0);
+            float size = nova > .84f ? .12f : .092f * (1 - shot / .055f);
+            for (int i = 0; i < 7; ++i) {
+                Vec h = heading(tau*i/7 + r.shots);
+                Point tip = muzzle + (right*h.x + top*h.y) * size + axis * (size * (1 + i%3));
+                g.rod(muzzle, tip, size*.39f, 0, i%2 ? light : flare, 4);
             }
         }
     }
-    if (cast > .03f || nova > 0) {
-        Point from = local(-.064f, .152f, -.103f);
-        float size = .016f * std::max(cast, nova);
-        for (int i = 0; i < 5; i++) {
-            Vec h = heading(tau * i / 5 + beat * 2);
-            Point arc = from + Point{-.062f, .22f, .018f} + Point{h.x, 0, h.y} * (size * 2.9f);
-            g.rod(from, arc, size * .62f, size * .28f, power, 4);
-            g.rod(arc, from + Point{-.16f, .57f, .061f}, size * .28f, 0, power, 4);
+    shell(0, -.128f, .071f, .023f, .23f, .016f, ink);
+    shell(0, -.112f, .086f, .017f, .181f, .004f, steel);
+    for (int i = 0; i < 3; ++i) {
+        float y = -.085f + i*.047f;
+        shell(0, y, .091f, .015f, .034f, .003f, ink);
+        if (r.augments[i])
+            shell(0, y+.004f, .095f, .011f, .025f, .002f, gems[i]);
+    }
+    shell(0, .282f, .04f, .019f, .142f, .013f, ink);
+    shell(0, .398f, .063f, .007f, .016f, .012f, flare);
+    if (inspect > 0 && !r.options.reducedMotion) {
+        Point socket = at(0, -.07f + r.lastAugment*.047f, .1f);
+        for (int i = 0; i < 8; ++i) {
+            Vec h = heading(tau*i/8 + age);
+            Point p = socket + (right*h.x + axis*h.y) * (.042f*inspect);
+            g.rod(p, p+top*(.038f*inspect), .003f, 0, gems[r.lastAugment], 4);
         }
     }
-
     // Follow camera pitch around the eye, including during an upgrade.
     float cs = std::cos(r.pitch), sn = std::sin(r.pitch);
     g.origin = {r.player.x, r.player.y, eye(r)};
@@ -657,6 +608,6 @@ void actors(Mesh &mesh, const Run &run, bool sculpted) {
                   0, light, 3);
         }
     }
-    gauntlet(g, run);
+    cannon(g, run);
 }
 } // namespace ashgate

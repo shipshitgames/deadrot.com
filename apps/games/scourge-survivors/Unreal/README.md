@@ -2,7 +2,7 @@
 
 Ashgate is a short, offline first-person arena prototype. Pick one of four Pyre fighters, survive two timed waves, then defeat the Breach Boss. The first boss arrives after 30 seconds of active play. A full multi-room run, production models, audio, account sync, purchases and Warline integration are outside this prototype.
 
-Drag with the left thumb to move and the right thumb to aim horizontally and vertically. Auto casting is on by default for touch. In manual mode, hold CAST to attack. Tap the sun to cast Nova. At each level, choose damage, attack speed or a heal that also restores Nova. The upper right button pauses the run. Returning from the background requires a tap to resume. The best elimination count is local.
+Drag with the left thumb to move and the right thumb to aim horizontally and vertically. Auto-fire is on by default for touch. In manual mode, hold Fire to attack. Tap the sun to cast Nova. At each level, choose damage, attack speed or a heal that also restores Nova. The upper right button pauses the run. Returning from the background requires a tap to resume. The best elimination count is local.
 
 The long west ramp and short east ramp lead to the gallery. Follow the paired chevrons up, or run between the marked ends of the front rail to drop back into the furnace loop. The opening under the gallery stays clear. Nova spreads horizontally from your current height, including across the open drop.
 
@@ -19,11 +19,11 @@ Choose on the title screen by tapping a card or pressing 1–4. The choice is sa
 | Vector | 85 | 5.28 | Every sixth shot deals double damage |
 | Patch | 110 | 4.4 | Regenerates 0.5 health per second |
 
-### Pyre glove and comfort settings
+### Pyre cannon and comfort settings
 
-Open Settings on the title screen, or pause, then click or tap a row to cycle casting mode, look speed, brightness and motion. While the rows are visible, keys 1–4 cycle them in order. During the upgrade draft, 1–3 choose an augment. Unreal saves the choices on the device. Reduced motion removes walking bob and upgrade spirals, softens the damage tint and reduces glove movement.
+Open Settings on the title screen, or pause, then click or tap a row to cycle fire mode, look speed, brightness and motion. While the rows are visible, keys 1–4 cycle them in order. During the upgrade draft, 1–3 choose an augment. Unreal saves the choices on the device. Reduced motion uses a still title frame, removes walking bob and upgrade sparks, softens the damage tint and reduces cannon movement.
 
-The glove curls and reopens when you choose an augment. Ember Core adds an orange mark, Overdrive a blue one and Field Patch a gold one. The crest on the back of the hand grows with the first three upgrades. A new run clears the marks and keeps your settings.
+The Pyre cannon alternates barrels on each shot. Nova vents both barrels. The top rail shows orange for Ember Core, blue for Overdrive and gold for Field Patch. A new run clears the marks and keeps your settings.
 
 ## Play on Mac
 
@@ -34,7 +34,8 @@ With the editor build below installed, double-click **Play Scourge.command** in 
 | Start, resume or retry | Return or click the button |
 | Move and strafe | W A S D |
 | Look around | Move the mouse on both axes |
-| Cast | Left click or hold. Select Auto in Settings for automatic casting. |
+| Fire | Left click or hold. Select Auto in Settings for automatic fire. |
+| Dash | Shift |
 | Cast Nova | Space or right click |
 | Choose a fighter on the title | 1, 2, 3, 4 or click a card |
 | Choose an upgrade | 1, 2, 3 or click a card |
@@ -43,7 +44,7 @@ With the editor build below installed, double-click **Play Scourge.command** in 
 
 ## Unreal Engine 5.9
 
-Install the iOS target module, Xcode and Metal tools. Fetch the Scourge Host master under `packages/assets/models/scourge-host` with Git LFS. Run the following from the directory containing Scourge.uproject. Set UE if you installed the engine outside the Epic launcher default.
+Install FFmpeg, the iOS target module, Xcode and Metal tools. Fetch the Scourge Host master under `packages/assets/models/scourge-host` with Git LFS. Run the following from the directory containing Scourge.uproject. Set UE if you installed the engine outside the Epic launcher default.
 
 ```sh
 export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
@@ -56,11 +57,11 @@ Tools/unreal.sh cook
 Tools/unreal.sh stage
 ```
 
-The editor step builds ScourgeEditor, imports the existing Host mesh and texture, generates lower-detail meshes, imports the logo and fighter portraits from `packages/assets/masters/ui/scourge-survivors-v01` and builds the two materials from `Shaders/`. Repeat it after code or shader changes. It skips the material pass, and the editor launch that pass needs, until a shader or `Tools/material.py` changes. Delete `Content/Host` after replacing the Host model. The foundry and gauntlet use procedural geometry, projected reflections and painted lighting. All three enemy types share the same sculpt with different proportions and shader-driven poses. They still need a skeletal rig and authored animation.
+The editor step builds ScourgeEditor, imports the existing Host mesh and texture, generates lower-detail meshes, imports the logo and fighter portraits from `packages/assets/masters/ui/scourge-survivors-v01` and builds the two materials from `Shaders/`. Repeat it after code or shader changes. It skips the material pass, and the editor launch that pass needs, until an import input changes. The editor step stages the silent Ashgate loop in `Content/Movies` and imports its first frame as a fallback. The OS launch screen stays static. Delete `Content/Host` after replacing the Host model. The foundry and cannon use procedural geometry, projected reflections and painted lighting. All three enemy types share the same sculpt with different proportions and shader-driven poses. They still need a skeletal rig and authored animation.
 
 `Scourge.uproject` turns off the engine's default plugins and lists the few the game uses, because loading them took most of the launch. Add a plugin there before relying on it. The first Host import enables Interchange from the command line.
 
-The smoke step runs a standalone editor game with the touch HUD, enters the arena, turns and checks a frame under Saved/Screenshots. The desktop step injects keyboard and mouse events through the player controller and verifies movement, both look axes, manual casting, Nova, pause, cursor state and upgrade selection. To inspect the animations, launch the standalone editor game with `-PyreCapture`. It grants XP twice to trigger the draft and writes 151 sequential frames to Saved/Screenshots, starting with the title. This scripted recording is independent of the player's saved settings and best score.
+The smoke step runs a standalone editor game with the touch HUD, enters the arena, turns and checks a frame under Saved/Screenshots. The desktop step injects keyboard and mouse events through the player controller and verifies movement, both look axes, manual fire, Nova, pause, cursor state and upgrade selection. To inspect the animations, launch the standalone editor game with `-PyreCapture`. It grants XP twice to trigger the draft and writes 151 sequential frames to Saved/Screenshots, starting with the title. This scripted recording is independent of the player's saved settings and best score.
 
 The iOS step builds an **unsigned** ARM64 development target and verifies its bundle identifier. The cook step compiles iOS shaders and prepares assets for the Entry map. The stage step assembles development content under Saved/StagedBuilds. Run these steps sequentially so SDK validation can acquire the Unreal build lock. The simulator preview has its own identifier and save data. The app icon and launch screen live in `Build/IOS/Resources`.
 
@@ -78,7 +79,7 @@ The archive step builds, cooks and packages a signed Shipping archive under Save
 
 ## Capture the two levels
 
-After the editor build, run these separately from the project directory. Each run holds the gallery at a fixed 60 Hz with manual casting, freezes the simulation at selected ticks and repositions the observer for each shot. Three shots also advance through the drop, a Nova and a manual cast. The Mac run uses full motion. The phone framing uses reduced motion and includes both touch buttons. Neither writes the player's settings or best score.
+After the editor build, run these separately from the project directory. Each run holds the gallery at a fixed 60 Hz with manual fire, freezes the simulation at selected ticks and repositions the observer for each shot. Three shots also advance through the drop, a Nova and a manual cast. The Mac run uses full motion. The phone framing uses reduced motion and includes both touch buttons. Neither writes the player's settings or best score.
 
 ```sh
 editor="/Users/Shared/Epic Games/UE_5.9/Engine/Binaries/Mac/UnrealEditor.app/Contents/MacOS/UnrealEditor"

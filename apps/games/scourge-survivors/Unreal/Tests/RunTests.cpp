@@ -146,7 +146,7 @@ void checkGeometry() {
         assert(!ui.items.empty());
     }
 }
-void checkGlove() {
+void checkCannon() {
     Run r;
     FieldUI ui;
     ui.press(r, 1, {165, 350});
@@ -156,6 +156,22 @@ void checkGlove() {
     assert(r.options.fighter == 0);
     assert(!r.options.automatic && r.options.sensitivity == 3 && r.options.brightness == 2 &&
            r.options.reducedMotion);
+    // Desktop indicators stay left of the weapon, including on narrow viewports.
+    FieldUI desktop;
+    desktop.desktop = true;
+    Run firing;
+    firing.start();
+    for (float width : {693.f, 844.f}) {
+        desktop.width = width;
+        desktop.layout(firing, 0);
+        int rings = 0;
+        for (const auto &item : desktop.items)
+            if (item.kind == Element::Arc) {
+                assert(item.x + item.w < width / 2);
+                ++rings;
+            }
+        assert(rings == 2);
+    }
     auto settings = r.options;
     r.start();
     assert(r.options == settings && r.target() >= 0);
@@ -274,7 +290,7 @@ void checkGallery() {
 }
 int main() {
     checkGallery();
-    checkGlove();
+    checkCannon();
     checkTouch();
     checkFighters();
     checkGeometry();

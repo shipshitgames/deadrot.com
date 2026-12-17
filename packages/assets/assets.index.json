@@ -4,7 +4,7 @@
   "generator": "scripts/generate-asset-index.mjs",
   "note": "Generated — do not edit by hand. Run `bun run --cwd packages/assets assets:index`.",
   "cdnBase": "https://assets.deadrot.com",
-  "assetCount": 303,
+  "assetCount": 304,
   "assets": [
     {
       "id": "brand/mark",
@@ -2605,6 +2605,16 @@
       "sha256": "a7955a3d8c635744cbbefc5bdff134a9ea74ed37a19fb9bc8fef184b1dd5edd2",
       "width": 128,
       "height": 128
+    },
+    {
+      "id": "games/scourge-survivors/ui/menu/ashgate",
+      "kind": "video",
+      "game": "scourge-survivors",
+      "path": "games/scourge-survivors/ui/menu/ashgate.mp4",
+      "cdnPath": "games/scourge-survivors/ui/menu/ashgate.mp4",
+      "mediaType": "video/mp4",
+      "bytes": 2129252,
+      "sha256": "7de79713a85808ab9959a3518e638cb4ee50050014b215cf246121081ee7fdd9"
     },
     {
       "id": "games/scourge-survivors/ui/menu/comic-pyre-assault",

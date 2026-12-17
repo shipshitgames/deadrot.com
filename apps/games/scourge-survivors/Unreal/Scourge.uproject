@@ -4,6 +4,7 @@
     "Modules": [{"Name": "Scourge", "Type": "Runtime", "LoadingPhase": "Default"}],
     "DisableEnginePluginsByDefault": true,
     "Plugins": [
+        {"Name": "AvfMedia", "Enabled": true, "PlatformAllowList": ["Mac", "IOS"]},
         {"Name": "ACLPlugin", "Enabled": true},
         {"Name": "Cascade", "Enabled": true},
         {"Name": "EnhancedInput", "Enabled": true},

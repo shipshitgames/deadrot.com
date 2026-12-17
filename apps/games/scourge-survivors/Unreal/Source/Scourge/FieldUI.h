@@ -4,13 +4,14 @@
 #include <vector>
 namespace ashgate {
 // An image names its texture in text. Generated UI art lives in packages/assets.
-enum class Element { Block, Label, Circle, Line, Image };
+enum class Element { Block, Label, Circle, Arc, Line, Image };
 struct Item {
     Element kind;
     float x, y, w, h;
     unsigned color;
     float alpha;
     std::string text;
+    float fill = 1;
 };
 struct FieldUI {
     std::vector<Item> items;
@@ -33,13 +34,14 @@ struct FieldUI {
     struct Card {
         float x, w;
     };
-    static constexpr float cardTop = 62;
+    static constexpr float cardTop = 178;
     Card card(int index) const;
     void fighters(const Run &r);
     void image(float x, float y, float w, float h, std::string name);
     void rect(float x, float y, float w, float h, unsigned color, float a = 1);
     void label(float x, float y, float size, std::string s, unsigned c = 0xffeed9, float align = 0);
     void circle(Vec p, float radius, unsigned c, float stroke, float a = 1);
+    void arc(Vec p, float radius, unsigned c, float stroke, float fill, float a = 1);
     void line(Vec a, Vec b, unsigned c, float opacity = 1);
 };
 } // namespace ashgate

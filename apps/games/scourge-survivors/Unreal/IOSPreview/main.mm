@@ -50,6 +50,15 @@ static UIColor *tint(unsigned c, float alpha) {
                 CGContextFillEllipseInRect(ctx, rc);
             break;
         }
+        case Element::Arc: {
+            CGContextSetLineWidth(ctx, i.h);
+            CGContextSetLineCap(ctx, kCGLineCapRound);
+            CGFloat start = -M_PI_2;
+            CGFloat end = start + i.fill * 2.0 * M_PI;
+            CGContextAddArc(ctx, i.x, i.y, i.w, start, end, 0);
+            CGContextStrokePath(ctx);
+            break;
+        }
         case Element::Line:
             CGContextSetLineWidth(ctx, 2);
             CGContextMoveToPoint(ctx, i.x, i.y);

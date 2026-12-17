@@ -5,18 +5,23 @@
 #include "InputKeyEventArgs.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
+#include "Components/AudioComponent.h"
 #include "Components/InputComponent.h"
 #include "Engine/Canvas.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/Engine.h"
 #include "Engine/World.h"
 #include "GameFramework/PlayerController.h"
+#include "Kismet/GameplayStatics.h"
 #include "Materials/MaterialInterface.h"
+#include "MediaPlayer.h"
+#include "MediaTexture.h"
 #include "Misc/ConfigCacheIni.h"
 #include "Misc/App.h"
 #include "Misc/CoreDelegates.h"
 #include "ProceduralMeshComponent.h"
 #include "ProfilingDebugging/CsvProfiler.h"
+#include "Sound/SoundWave.h"
 
 IMPLEMENT_PRIMARY_GAME_MODULE(FDefaultGameModuleImpl, Scourge, "Scourge");
 CSV_DEFINE_CATEGORY(Scourge, true);
@@ -137,8 +142,10 @@ void AScourgeHUD::BeginPlay() {
     AutomatedRun = FParse::Param(FCommandLine::Get(), TEXT("AshgateSmoke")) ||
                    FParse::Param(FCommandLine::Get(), TEXT("DesktopSmoke")) ||
                    FParse::Param(FCommandLine::Get(), TEXT("PyreCapture")) ||
-                   FParse::Param(FCommandLine::Get(), TEXT("AshgateCapture"));
-    if (FParse::Param(FCommandLine::Get(), TEXT("AshgateCapture")))
+                   FParse::Param(FCommandLine::Get(), TEXT("AshgateCapture")) ||
+                   FParse::Param(FCommandLine::Get(), TEXT("DoomReel"));
+    if (FParse::Param(FCommandLine::Get(), TEXT("AshgateCapture")) ||
+        FParse::Param(FCommandLine::Get(), TEXT("DoomReel")))
         UI.desktop = !FParse::Param(FCommandLine::Get(), TEXT("TouchHUD"));
 #endif
     Run.options.automatic = !UI.desktop;
@@ -159,12 +166,21 @@ void AScourgeHUD::BeginPlay() {
         Run.options.sensitivity = FMath::Clamp(Run.options.sensitivity, 0, 4);
     }
     SavedOptions = Run.options;
-    for (const TCHAR *Name : {TEXT("RANGER"), TEXT("BULWARK"), TEXT("VECTOR"), TEXT("PATCH"), TEXT("LOGO")}) {
+    for (const TCHAR *Name : {TEXT("ASHGATE"), TEXT("RANGER"), TEXT("BULWARK"), TEXT("VECTOR"), TEXT("PATCH"), TEXT("LOGO")}) {
         auto *Art = LoadObject<UTexture2D>(nullptr, *FString::Printf(TEXT("/Game/UI/%s.%s"), Name, Name));
         if (!Art)
             UE_LOG(LogTemp, Fatal, TEXT("Import the title art with Tools/unreal.sh editor"));
         TitleArt.Add(Name, Art);
     }
+    for (const TCHAR *Name : {TEXT("MUSIC_COMBAT"), TEXT("MUSIC_BOSS"), TEXT("SFX_SHOT"), TEXT("SFX_NOVA"),
+                              TEXT("SFX_HIT"), TEXT("SFX_DASH"), TEXT("SFX_KILL")}) {
+        if (auto *Wave =
+                LoadObject<USoundWave>(nullptr, *FString::Printf(TEXT("/Game/Audio/%s.%s"), Name, Name)))
+            Sounds.Add(Name, Wave);
+        else
+            UE_LOG(LogTemp, Warning, TEXT("Missing audio asset /Game/Audio/%s"), Name);
+    }
+    UpdateAudio();
     UpdateView();
     EnableInput(PlayerOwner);
     InputComponent->BindTouch(IE_Pressed, this, &AScourgeHUD::Press);
@@ -176,6 +192,8 @@ void AScourgeHUD::BeginPlay() {
 void AScourgeHUD::EndPlay(const EEndPlayReason::Type Reason) {
     FCoreDelegates::ApplicationWillDeactivateDelegate.RemoveAll(this);
     FCoreDelegates::ApplicationWillEnterBackgroundDelegate.RemoveAll(this);
+    if (TitlePlayer)
+        TitlePlayer->Close();
     if (IsValid(Camera))
         Camera->Destroy();
     SaveBest();
@@ -223,10 +241,50 @@ void AScourgeHUD::Drag(ETouchIndex::Type Finger, FVector Location) {
 void AScourgeHUD::Release(ETouchIndex::Type Finger, FVector Location) {
     UI.release(Run, Finger);
 }
+void AScourgeHUD::UpdateAudio() {
+    auto PlaySfx = [this](const TCHAR *Key, float Volume, float PitchMin, float PitchMax) {
+        if (auto *Found = Sounds.Find(Key); Found && *Found)
+            UGameplayStatics::PlaySound2D(this, Found->Get(), Volume, FMath::FRandRange(PitchMin, PitchMax));
+    };
+    if (Run.sfxShot)
+        PlaySfx(TEXT("SFX_SHOT"), .58f, .92f, 1.08f);
+    if (Run.sfxHit)
+        PlaySfx(TEXT("SFX_HIT"), .38f, 1.05f, 1.25f);
+    if (Run.sfxKill)
+        PlaySfx(TEXT("SFX_KILL"), .65f, .90f, 1.12f);
+    if (Run.sfxNova)
+        PlaySfx(TEXT("SFX_NOVA"), .85f, .95f, 1.05f);
+    if (Run.sfxDash)
+        PlaySfx(TEXT("SFX_DASH"), .52f, 1.25f, 1.45f);
+    if (Run.sfxHurt)
+        PlaySfx(TEXT("SFX_NOVA"), .45f, .55f, .68f);
+    if (Run.sfxUpgrade)
+        PlaySfx(TEXT("SFX_KILL"), .55f, 1.35f, 1.45f);
+    Run.clearAudio();
+
+    const int32 DesiredTrack = (Run.phase == ashgate::Phase::Running && Run.wave == 3) ? 1 : 0;
+    const float TargetVol = (Run.phase == ashgate::Phase::Running) ? (DesiredTrack ? .65f : .52f) : .20f;
+    if (DesiredTrack != ActiveTrack || !IsValid(MusicPlayer)) {
+        const TCHAR *TrackKey = DesiredTrack ? TEXT("MUSIC_BOSS") : TEXT("MUSIC_COMBAT");
+        if (auto *Found = Sounds.Find(TrackKey); Found && *Found) {
+            if (IsValid(MusicPlayer))
+                MusicPlayer->Stop();
+            MusicPlayer = UGameplayStatics::SpawnSound2D(this, Found->Get(), TargetVol, 1.f, 0.f, nullptr,
+                                                         false, false);
+            ActiveTrack = DesiredTrack;
+        }
+    } else if (IsValid(MusicPlayer)) {
+        MusicPlayer->SetVolumeMultiplier(TargetVol);
+    }
+}
 void AScourgeHUD::UpdateView() {
+    float ShakeAmt = Run.options.reducedMotion ? 0.f : Run.shake;
+    float ShakeX = ShakeAmt * FMath::Sin(Run.time * 57.f) * .045f;
+    float ShakeZ = ShakeAmt * FMath::Cos(Run.time * 73.f) * .035f;
+    float PitchKick = Run.options.reducedMotion ? 0.f : Run.recoil;
     Camera->SetActorLocationAndRotation(
-        InWorld({Run.player.x, Run.player.y, ashgate::eye(Run)}),
-        FRotator(-3.16 + FMath::RadiansToDegrees(Run.pitch), FMath::RadiansToDegrees(Run.yaw), 0));
+        InWorld({Run.player.x + ShakeX, Run.player.y, ashgate::eye(Run) + ShakeZ}),
+        FRotator(-3.16 + FMath::RadiansToDegrees(Run.pitch + PitchKick), FMath::RadiansToDegrees(Run.yaw), 0));
     for (int32 I = 0; I < Hosts.Num(); ++I) {
         const auto &E = Run.enemies[I];
         auto *Part = Hosts[I].Get();
@@ -296,6 +354,8 @@ void AScourgeHUD::DesktopInput() {
         Run.firing = PlayerOwner->IsInputKeyDown(EKeys::LeftMouseButton) || Pressed(EKeys::LeftMouseButton);
         if (Pressed(EKeys::SpaceBar) || Pressed(EKeys::RightMouseButton))
             Run.nova();
+        if (Pressed(EKeys::LeftShift))
+            Run.dash();
     } else if (Pressed(EKeys::LeftMouseButton)) {
         // A remote pointing device can deliver a click even when Slate reports no mouse attached.
         auto *Client = GetWorld()->GetGameViewport();
@@ -428,6 +488,64 @@ void AScourgeHUD::CaptureGlove() {
     UpdateView();
     FScreenshotRequest::RequestScreenshot(FString::Printf(TEXT("Pyre%03d.png"), InputFrame++), false, false);
 }
+// Automated 12-second 30fps DOOM gameplay reel (title -> high-speed combat, dash, scatter-cannon, Nova).
+void AScourgeHUD::CaptureReel() {
+    if (FScreenshotRequest::IsScreenshotRequested())
+        return;
+    constexpr int32 TotalFrames = 360;
+    if (InputFrame >= TotalFrames) {
+        UE_LOG(LogTemp, Display, TEXT("DoomReel complete: %d frames, kills=%d"), InputFrame, Run.kills);
+        FPlatformMisc::RequestExitWithStatus(false, 0);
+        return;
+    }
+    if (InputFrame == 0) {
+        Run.options.automatic = true;
+        Run.options.reducedMotion = false;
+        Run.phase = ashgate::Phase::Ready;
+    } else if (InputFrame == 36) {
+        Run.start();
+    } else if (InputFrame > 36) {
+        if (Run.phase == ashgate::Phase::Draft)
+            Run.choose(InputFrame % 2);
+        if (Run.phase == ashgate::Phase::Running) {
+            // Track nearest visible threat smoothly while orbiting the open central arena
+            float Nearest = 100.f;
+            ashgate::Vec AimDir = Run.facing();
+            for (const auto &E : Run.enemies) {
+                if (!E.alive())
+                    continue;
+                auto D = E.position - Run.player;
+                if (D.length() < Nearest) {
+                    Nearest = D.length();
+                    AimDir = D.unit();
+                }
+            }
+            float TargetYaw = std::atan2(AimDir.x, AimDir.y);
+            float Diff = TargetYaw - Run.yaw;
+            while (Diff > UE_PI)
+                Diff -= UE_TWO_PI;
+            while (Diff < -UE_PI)
+                Diff += UE_TWO_PI;
+            Run.yaw += FMath::Clamp(Diff, -.24f, .24f);
+            Run.pitch = FMath::Lerp(Run.pitch, -.04f, .15f);
+            // Orbit around center {0, -3.5} so the bot stays in open sightlines and never hugs a wall
+            ashgate::Vec Anchor{0.f, -3.5f};
+            ashgate::Vec ToCenter = Anchor - Run.player;
+            float OrbitSign = (InputFrame / 75) % 2 ? 1.f : -1.f;
+            ashgate::Vec WishWorld =
+                (ToCenter.length() > 3.2f ? ToCenter.unit() * .9f : ashgate::Vec{}) +
+                AimDir.right() * (OrbitSign * .85f) + AimDir * (Nearest > 6.f ? .45f : -.25f);
+            Run.move = {WishWorld.dot(Run.facing().right()), WishWorld.dot(Run.facing())};
+            if (InputFrame == 85 || InputFrame == 170 || InputFrame == 255)
+                Run.dash();
+            if (Nearest < 5.0f || InputFrame == 130 || InputFrame == 240)
+                Run.nova();
+            Run.advance(2 * ashgate::Run::step);
+        }
+    }
+    UpdateView();
+    FScreenshotRequest::RequestScreenshot(FString::Printf(TEXT("DoomReel%03d.png"), InputFrame++), true, false);
+}
 // Send events through the player controller so the test exercises Unreal input
 // processing, cursor ownership and the same simulation as a normal game.
 void AScourgeHUD::TestDesktopInput() {
@@ -543,6 +661,12 @@ void AScourgeHUD::Tick(float DeltaSeconds) {
             CaptureGlove();
         return;
     }
+    if (Characters && AutomatedRun && FParse::Param(FCommandLine::Get(), TEXT("DoomReel")) &&
+        !GetWorld()->IsPlayInEditor()) {
+        if (GetWorld()->GetTimeSeconds() > 1.5f)
+            CaptureReel();
+        return;
+    }
 #endif
 #if !UE_BUILD_SHIPPING
     if (Bench && Characters)
@@ -581,6 +705,7 @@ void AScourgeHUD::Tick(float DeltaSeconds) {
     }
 #endif
     SaveOptions();
+    UpdateAudio();
     if (!Characters || Run.phase != ashgate::Phase::Running)
         return;
 #if WITH_EDITOR
@@ -608,18 +733,49 @@ void AScourgeHUD::Tick(float DeltaSeconds) {
     }
     if (Run.phase != ashgate::Phase::Running)
         SaveBest();
+    UpdateAudio();
     UpdateView();
 }
+void AScourgeHUD::DrawTitleBackground() {
+    const bool Ready = Run.phase == ashgate::Phase::Ready;
+    if (!Ready || Run.options.reducedMotion) {
+        if (TitlePlayer) {
+            TitlePlayer->Close();
+            TitleTexture = nullptr;
+            TitlePlayer = nullptr;
+        }
+        if (!Ready)
+            return;
+    } else if (!TitlePlayer) {
+        TitlePlayer = NewObject<UMediaPlayer>(this);
+        TitlePlayer->PlayOnOpen = true;
+        TitlePlayer->SetLooping(true);
+        TitleTexture = NewObject<UMediaTexture>(this);
+        TitleTexture->SetMediaPlayer(TitlePlayer);
+        TitleTexture->UpdateResource();
+        TitlePlayer->OpenFile(FPaths::ConvertRelativePathToFull(FPaths::ProjectContentDir() / TEXT("Movies/ashgate.mp4")));
+    }
+    UTexture *Frame = TitleArt[TEXT("ASHGATE")];
+    if (TitlePlayer && TitlePlayer->IsPlaying() && TitleTexture->GetWidth() > 2)
+        Frame = TitleTexture;
+    const float W = Canvas->SizeX, H = Canvas->SizeY;
+    const float Fit = FMath::Max(W / 1364.f, H / 768.f);
+    const float U = W / (1364 * Fit), V = H / (768 * Fit);
+    DrawTexture(Frame, 0, 0, W, H, (1-U)*.5f, (1-V)*.28f, U, V, FLinearColor::White, BLEND_Opaque);
+}
+
 void AScourgeHUD::DrawHUD() {
     Super::DrawHUD();
     CSV_SCOPED_TIMING_STAT(Scourge, DrawHUD);
     if (!Canvas || !Camera || !Canvas->SizeY)
         return;
+    DrawTitleBackground();
     Scale = Canvas->SizeY / 390.f;
     UI.width = Canvas->SizeX / Scale;
     UI.inset = UI.width > 770 ? 60 : 24;
-    Camera->GetCameraComponent()->SetFieldOfView(
-        2 * FMath::RadiansToDegrees(FMath::Atan(UI.width / (390 * 1.72f))));
+    float BaseFov = 2 * FMath::RadiansToDegrees(FMath::Atan(UI.width / (390 * 1.72f)));
+    float DashBoost = (!Run.options.reducedMotion && Run.dashTimer > 0) ? (Run.dashTimer / .15f) * 11.f : 0.f;
+    Camera->GetCameraComponent()->SetFieldOfView(BaseFov + DashBoost);
     UI.layout(Run, Best);
     UFont *Font = GEngine->GetLargeFont();
     for (const auto &I : UI.items) {
@@ -653,6 +809,19 @@ void AScourgeHUD::DrawHUD() {
                     DrawLine(Last.X, Last.Y, Next.X, Next.Y, Color, H);
                     Last = Next;
                 }
+            }
+            break;
+        }
+        case ashgate::Element::Arc: {
+            const int32 Steps = FMath::Max(2, FMath::CeilToInt(48.f * I.fill));
+            const float StartAngle = -UE_HALF_PI;
+            const float Sweep = UE_TWO_PI * I.fill;
+            FVector2D Last(X + W * FMath::Cos(StartAngle), Y + W * FMath::Sin(StartAngle));
+            for (int32 N = 1; N <= Steps; ++N) {
+                float Angle = StartAngle + Sweep * (float(N) / Steps);
+                FVector2D Next(X + W * FMath::Cos(Angle), Y + W * FMath::Sin(Angle));
+                DrawLine(Last.X, Last.Y, Next.X, Next.Y, Color, H);
+                Last = Next;
             }
             break;
         }

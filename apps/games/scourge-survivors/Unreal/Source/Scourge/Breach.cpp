@@ -63,10 +63,11 @@ void Run::choose(int index) {
     ++augments[index];
     lastAugment = index;
     attuned = time;
+    sfxUpgrade = true;
     if (index == 0)
         power += 2;
     if (index == 1)
-        interval *= .70f;
+        interval *= .72f;
     if (index == 2) {
         hp = std::min(fighter().health, hp + 40);
         recharge = 0;
@@ -102,10 +103,23 @@ int Run::target() const {
 }
 void Run::strike(Enemy &e, int amount) {
     e.health -= amount;
-    e.hit = .12f;
-    if (e.alive())
+    e.hit = .14f;
+    sfxHit = true;
+    if (e.alive()) {
+        hitMarker = std::max(hitMarker, .14f);
+        hitKill = false;
         return;
+    }
     ++kills;
+    ++streak;
+    streakTimer = 3.5f;
+    hitMarker = .24f;
+    hitKill = true;
+    shake = std::max(shake, .22f);
+    sfxKill = true;
+    // Push-forward sustain: close-range kills siphon +2 HP (not on gallery rush hounds).
+    if (!e.rush && hp < fighter().health && (e.position - player).length() < 4.5f)
+        hp = std::min(fighter().health, hp + 2);
     if (e.type == Host::Crown) {
         phase = Phase::Cleared;
         move = {};
@@ -117,8 +131,11 @@ void Run::strike(Enemy &e, int amount) {
 void Run::nova() {
     if (phase != Phase::Running || recharge > 0)
         return;
-    recharge = 6;
+    recharge = novaCooldown;
     pulse = .45f;
+    shake = std::max(shake, .45f);
+    recoil = std::max(recoil, .04f);
+    sfxNova = true;
     for (auto &e : enemies)
         if (e.alive()) {
             Vec d = e.position - player;
@@ -126,6 +143,16 @@ void Run::nova() {
             if (d.dot(d) + dz * dz < 5.5f * 5.5f && exposed(*this, e))
                 strike(e, 8);
         }
+}
+void Run::dash() {
+    if (phase != Phase::Running || dashCooldown > 0)
+        return;
+    Vec wish = (facing() * move.y + facing().right() * move.x);
+    dashDir = wish.length() > .05f ? wish.unit() : facing();
+    dashTimer = .15f;
+    dashCooldown = dashMaxCooldown;
+    shake = std::max(shake, .18f);
+    sfxDash = true;
 }
 void Run::advance(float seconds) {
     if (phase != Phase::Running)
@@ -144,9 +171,14 @@ void Run::advance(float seconds) {
     }
 }
 void Run::travel() {
+    if (dashTimer > 0) {
+        maps::walk(player, feet, dashDir * (step * fighter().speed * 2.5f), false, &fallSpeed);
+        stride += step * 18;
+        return;
+    }
     Vec wish = (facing() * move.y + facing().right() * move.x) * (1.f / std::max(1.f, move.length()));
     maps::walk(player, feet, wish * (step * fighter().speed), false, &fallSpeed);
-    stride += wish.length() * step * 10;
+    stride += wish.length() * step * 13;
 }
 void Run::waves() {
     if (wave == 1 && time >= 15)
@@ -159,7 +191,7 @@ void Run::waves() {
     if (time >= nextSpawn) {
         constexpr maps::GateId order[] = {maps::West, maps::North, maps::East, maps::South};
         spawn(order[spawned % 4], spawned % 3 == 1 ? Host::Hound : Host::Ripper);
-        nextSpawn = time + (wave == 1 ? 1.95f : wave == 2 ? 1.22f : 2.4f);
+        nextSpawn = time + (wave == 1 ? 1.55f : wave == 2 ? 1.0f : 1.9f);
     }
     rush();
 }
@@ -202,7 +234,7 @@ void Run::pursue(Enemy &e) {
     e.hit = std::max(0.f, e.hit - step);
     e.attack = std::max(0.f, e.attack - step);
     bool boss = e.type == Host::Crown;
-    float speed = boss ? 1.4f : e.rush ? 3.4f : e.type == Host::Hound ? 2.45f : 1.04f;
+    float speed = boss ? 2.4f : e.rush ? 5.2f : e.type == Host::Hound ? 3.9f : 1.85f;
     Vec separation{};
     for (auto &other : enemies)
         if (other.alive() && &other != &e && std::abs(e.feet - other.feet) < 1) {
@@ -225,10 +257,12 @@ void Run::pursue(Enemy &e) {
         }
         Vec d = e.waypoint - e.position;
         velocity = velocity + d.unit() * std::min(speed, d.length() / step);
-    } else if (e.attack <= 0 && damageFlash <= 0) {
+    } else if (e.attack <= 0 && damageFlash <= 0 && dashTimer <= 0) {
         hp = std::max(0, hp - int(std::lround((boss ? 21 : 9) * (1 - fighter().armor))));
         e.attack = 1.15f;
         damageFlash = .38f;
+        shake = std::max(shake, .5f);
+        sfxHurt = true;
         if (!hp) {
             phase = Phase::Lost;
             move = {};
@@ -250,8 +284,15 @@ void Run::pursue(Enemy &e) {
 }
 void Run::tick() {
     time += step;
-    for (float *timer : {&damageFlash, &flash, &pulse, &recharge, &cooldown})
+    for (float *timer :
+         {&damageFlash, &flash, &pulse, &recharge, &cooldown, &dashTimer, &dashCooldown, &hitMarker, &shake})
         *timer = std::max(0.f, *timer - step);
+    recoil *= .78f;
+    if (streakTimer > 0) {
+        streakTimer = std::max(0.f, streakTimer - step);
+        if (streakTimer <= 0)
+            streak = 0;
+    }
     if (hp < fighter().health && (mending += fighter().mend * step) >= 1) {
         mending -= 1;
         ++hp;
@@ -270,7 +311,10 @@ void Run::tick() {
         }
         lastCast = time;
         ++shots;
-        flash = lock >= 0 ? .09f : 0.f;
+        flash = lock >= 0 ? .10f : 0.f;
+        recoil = std::min(.055f, recoil + .022f);
+        shake = std::max(shake, .10f);
+        sfxShot = true;
         cooldown = interval;
         if (phase == Phase::Cleared)
             return;
