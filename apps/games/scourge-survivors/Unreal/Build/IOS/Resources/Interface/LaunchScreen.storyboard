@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="32700.99.1234" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" launchScreen="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Scr-ee-nVC">
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22685"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <scene sceneID="Scn-00-001">
+            <objects>
+                <viewController id="Scr-ee-nVC" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="Roo-tV-iew">
+                        <rect key="frame" x="0.0" y="0.0" width="852" height="393"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" image="LaunchScreenIOS.png" translatesAutoresizingMaskIntoConstraints="NO" id="Spl-as-hIm">
+                                <rect key="frame" x="0.0" y="0.0" width="852" height="393"/>
+                            </imageView>
+                        </subviews>
+                        <color key="backgroundColor" red="0.05" green="0.0" blue="0.01" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="Spl-as-hIm" firstAttribute="top" secondItem="Roo-tV-iew" secondAttribute="top" id="Con-00-top"/>
+                            <constraint firstItem="Spl-as-hIm" firstAttribute="bottom" secondItem="Roo-tV-iew" secondAttribute="bottom" id="Con-00-bot"/>
+                            <constraint firstItem="Spl-as-hIm" firstAttribute="leading" secondItem="Roo-tV-iew" secondAttribute="leading" id="Con-00-led"/>
+                            <constraint firstItem="Spl-as-hIm" firstAttribute="trailing" secondItem="Roo-tV-iew" secondAttribute="trailing" id="Con-00-trl"/>
+                        </constraints>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Fir-st-Rsp" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="LaunchScreenIOS.png" width="1672" height="941"/>
+    </resources>
+</document>

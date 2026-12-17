@@ -56,6 +56,10 @@ static UIColor *tint(unsigned c, float alpha) {
             CGContextAddLineToPoint(ctx, i.w, i.h);
             CGContextStrokePath(ctx);
             break;
+        case Element::Image:
+            [[UIImage imageNamed:[NSString stringWithUTF8String:i.text.c_str()].lowercaseString]
+                drawInRect:CGRectMake(i.x, i.y, i.w, i.h)];
+            break;
         }
     }
 }

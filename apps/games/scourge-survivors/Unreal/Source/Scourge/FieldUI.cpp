@@ -3,6 +3,9 @@ namespace ashgate {
 namespace {
 constexpr unsigned orange = 0xff7028, white = 0xffefda, black = 0x100e13, red = 0xe83e28;
 constexpr int middle = 1;
+bool choosing(const Run &r) {
+    return r.phase == Phase::Ready || r.phase == Phase::Lost || r.phase == Phase::Cleared;
+}
 std::string number(int n) {
     return std::to_string(n);
 }
@@ -19,6 +22,32 @@ void FieldUI::circle(Vec p, float radius, unsigned c, float stroke, float a) {
 void FieldUI::line(Vec a, Vec b, unsigned c, float opacity) {
     items.push_back({Element::Line, a.x, a.y, b.x, b.y, c, opacity, {}});
 }
+void FieldUI::image(float x, float y, float w, float h, std::string name) {
+    items.push_back({Element::Image, x, y, w, h, 0xffffff, 1, std::move(name)});
+}
+FieldUI::Card FieldUI::card(int index) const {
+    float left = inset + 12 + 261, pitch = (width - inset - 12 - left + 8) / 4;
+    return {left + index * pitch, pitch - 8};
+}
+void FieldUI::fighters(const Run &r) {
+    float left = card(0).x;
+    label(left, 43, 13, "CHOOSE YOUR PYRE", orange);
+    for (int i = 0; i < 4; ++i) {
+        auto [x, w] = card(i);
+        bool chosen = i == r.options.fighter;
+        float h = w * 1.5f;
+        if (chosen)
+            rect(x - 2, cardTop - 2, w + 4, h + 30, orange);
+        image(x, cardTop, w, h, roster[i].name);
+        if (!chosen)
+            rect(x, cardTop, w, h, black, .5f);
+        rect(x, cardTop + h, w, 26, chosen ? orange : 0x28252a);
+        label(x + w * .5f, cardTop + h + 13, 13, roster[i].name, chosen ? black : white, middle);
+    }
+    float y = cardTop + card(0).w * 1.5f + 26;
+    label(left, y + 22, 17, r.fighter().role);
+    label(left, y + 43, 12, r.fighter().trait, orange);
+}
 void FieldUI::layout(const Run &r, int best) {
     items.clear();
     float l = inset + 12, b = width - l, mid = width * .5f;
@@ -31,8 +60,8 @@ void FieldUI::layout(const Run &r, int best) {
         // Keep the arena visible. Health and progress are anchored to the margins.
         for (int i = 0; i < 5; i++) {
             rect(l + 21 * i - 1, 25, 21, 7, black, .65f);
-            rect(l + 21 * i, 26, 19 * std::clamp((r.hp - i * 20) / 20.f, 0.f, 1.f), 5,
-                 r.hp < 30 ? red : 0xff5018 + i * 0x000e00);
+            rect(l + 21 * i, 26, 19 * std::clamp(5.f * r.hp / r.fighter().health - i, 0.f, 1.f), 5,
+                 r.hp * 10 < r.fighter().health * 3 ? red : 0xff5018 + i * 0x000e00);
         }
         label(l + 111, 29, 15, number(r.hp), white);
         rect(l, 35, 103, 1, black, .55f);
@@ -147,12 +176,14 @@ void FieldUI::layout(const Run &r, int best) {
         return;
     }
     rect(0, 0, width, 390, black, .39f);
-    rect(0, 0, l + 307, 390, black, .85f);
+    bool cards = choosing(r) && !(settings && r.phase == Phase::Ready);
+    rect(0, 0, l + (cards ? 249 : 307), 390, black, .85f);
+    if (cards)
+        rect(l + 249, 0, width - l - 249, 390, black, .6f);
     rect(l, 63, 29, 3, orange);
     label(l + 40, 65, 11, "DEADROT    /    ASHGATE", orange);
     if (r.phase == Phase::Ready) {
-        label(l, 122, 48, "SCOURGE");
-        label(l, 169, 48, "SURVIVORS", orange);
+        image(l, 80, 197.5f, 118.5f, "LOGO");
         label(l, 217, 14, "Hold the gate. Sever the Choir.");
         label(l, 239, 12,
               desktop ? "WASD   Move     /     Click   Cast     /     Space   Nova"
@@ -165,7 +196,9 @@ void FieldUI::layout(const Run &r, int best) {
         label(l, 173, 16, number(r.kills) + " KILLS     /     LV " + number(r.level), orange);
         label(l, 208, 13, "BEST    " + number(best) + " KILLS");
     }
-    if (r.phase == Phase::Ready || r.phase == Phase::Paused) {
+    if (cards)
+        fighters(r);
+    else if (r.phase == Phase::Ready || r.phase == Phase::Paused) {
         const float x = b - 222;
         rect(x - 12, 65, 246, 256, black, .87f);
         label(x, 88, 13, "SETTINGS", orange);
@@ -183,13 +216,26 @@ void FieldUI::layout(const Run &r, int best) {
         }
     }
     if (desktop)
-        label(l, 343, 11, "ENTER   Play     /     ESC   Pause     /     1   2   3   Upgrade");
+        label(cards ? card(0).x : b - 222, 343, 11,
+              cards ? "ENTER   Play     /     1   2   3   4   Fighter" : "ENTER   Play     /     ESC   Pause");
+    if (r.phase == Phase::Ready) {
+        rect(l, 332, 237, 36, 0x28252a, .94f);
+        label(l + 118, 350, 12, settings ? "FIGHTERS" : "SETTINGS", white, middle);
+    }
     rect(l, 274, 237, 50, orange);
     label(l + 118, 299, 17,
           r.phase == Phase::Ready    ? "ENTER ASHGATE"
           : r.phase == Phase::Paused ? "RESUME"
                                      : "RUN AGAIN",
           black, middle);
+}
+void FieldUI::start(Run &r) {
+    cancel(r);
+    settings = false;
+    if (r.phase == Phase::Paused)
+        r.phase = Phase::Running;
+    else
+        r.start();
 }
 void FieldUI::cycleSetting(Run &r, int row) {
     auto &o = r.options;
@@ -204,7 +250,19 @@ void FieldUI::cycleSetting(Run &r, int row) {
 }
 void FieldUI::press(Run &r, int id, Vec p) {
     float l = inset + 12, b = width - l;
-    if ((r.phase == Phase::Ready || r.phase == Phase::Paused) && p.x >= b - 222 && p.x <= b && p.y >= 111 &&
+    if (r.phase == Phase::Ready && p.x >= l && p.x <= l + 237 && p.y >= 328 && p.y < 372) {
+        settings = !settings;
+        return;
+    }
+    if (choosing(r) && !(settings && r.phase == Phase::Ready)) {
+        for (int i = 0; i < 4; ++i) {
+            auto [x, w] = card(i);
+            if (p.x >= x && p.x <= x + w && p.y >= cardTop && p.y <= cardTop + w * 1.5f + 26) {
+                r.options.fighter = i;
+                return;
+            }
+        }
+    } else if ((r.phase == Phase::Ready || r.phase == Phase::Paused) && p.x >= b - 222 && p.x <= b && p.y >= 111 &&
         p.y < 311) {
         int row = int((p.y - 111) / 50);
         cycleSetting(r, row);
@@ -221,11 +279,7 @@ void FieldUI::press(Run &r, int id, Vec p) {
     } else if (r.phase != Phase::Running) {
         if (p.x < l || p.x > l + 237 || p.y < 274 || p.y > 324)
             return;
-        cancel(r);
-        if (r.phase == Phase::Paused)
-            r.phase = Phase::Running;
-        else
-            r.start();
+        start(r);
     } else if (p.x > b - 46 && p.y < 68) {
         cancel(r);
         r.pause();

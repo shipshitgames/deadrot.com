@@ -1,4 +1,4 @@
-"""Rebuild Ashgate's generated Unreal materials and import the owned Host master."""
+"""Rebuild Ashgate's generated Unreal materials and import the owned Host and title art."""
 from pathlib import Path
 import unreal as ue
 
@@ -121,4 +121,26 @@ if assets.does_asset_exist(imported):
                    host_root + "Textures/texture_pbr_20250901_metallic-texture_pbr_20250901_roughness"):
         if not assets.delete_asset(unused):
             raise RuntimeError("Cannot delete " + unused)
+art = project.parents[3] / "packages/assets/masters/ui/scourge-survivors-v01"
+names = ("logo", "ranger", "bulwark", "vector", "patch")
+tasks = []
+for name in names:
+    task = ue.AssetImportTask()
+    task.filename = str(art / (name + ".png"))
+    task.destination_path = "/Game/UI"
+    task.destination_name = name.upper()
+    task.factory = ue.TextureFactory()
+    task.automated = True
+    task.replace_existing = True
+    tasks.append(task)
+tools.import_asset_tasks(tasks)
+for name in names:
+    picture = assets.load_asset("/Game/UI/" + name.upper())
+    if not picture:
+        raise RuntimeError("Missing title art " + name)
+    picture.set_editor_property("lod_group", ue.TextureGroup.TEXTUREGROUP_UI)
+    picture.set_editor_property("mip_gen_settings", ue.TextureMipGenSettings.TMGS_NO_MIPMAPS)
+    picture.set_editor_property("never_stream", True)
+    if not assets.save_loaded_asset(picture, False):
+        raise RuntimeError("Cannot save " + name)
 ue.log("Ashgate materials ready")

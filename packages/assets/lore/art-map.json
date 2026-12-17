@@ -1466,16 +1466,18 @@
         ]
       },
       "masters": {
-        "count": 1,
+        "count": 2,
         "paths": [
-          "packages/assets/masters/art/characters/v01/bulwark-master-v01.png"
+          "packages/assets/masters/art/characters/v01/bulwark-master-v01.png",
+          "packages/assets/masters/ui/scourge-survivors-v01/bulwark.png"
         ]
       },
       "sources": {
-        "count": 2,
+        "count": 3,
         "paths": [
           "packages/assets/sources/generated/2026-06-16/lore/characters/master-candidates/bulwark-master-v01.png",
-          "packages/assets/sources/generated/2026-07-21/scourge-survivors/players/pyre/bulwark-turnaround-source.png"
+          "packages/assets/sources/generated/2026-07-21/scourge-survivors/players/pyre/bulwark-turnaround-source.png",
+          "packages/assets/sources/generated/2026-12-16/games/scourge-survivors/identity/bulwark-source.png"
         ]
       },
       "manual": {
@@ -1704,16 +1706,18 @@
         ]
       },
       "masters": {
-        "count": 1,
+        "count": 2,
         "paths": [
-          "packages/assets/masters/art/characters/v01/patch-master-v01.png"
+          "packages/assets/masters/art/characters/v01/patch-master-v01.png",
+          "packages/assets/masters/ui/scourge-survivors-v01/patch.png"
         ]
       },
       "sources": {
-        "count": 2,
+        "count": 3,
         "paths": [
           "packages/assets/sources/generated/2026-06-16/lore/characters/master-candidates/patch-master-v01.png",
-          "packages/assets/sources/generated/2026-07-21/scourge-survivors/players/pyre/patch-turnaround-source.png"
+          "packages/assets/sources/generated/2026-07-21/scourge-survivors/players/pyre/patch-turnaround-source.png",
+          "packages/assets/sources/generated/2026-12-16/games/scourge-survivors/identity/patch-source.png"
         ]
       },
       "manual": {
@@ -2113,16 +2117,18 @@
         ]
       },
       "masters": {
-        "count": 1,
+        "count": 2,
         "paths": [
-          "packages/assets/masters/art/characters/v01/ranger-master-v01.png"
+          "packages/assets/masters/art/characters/v01/ranger-master-v01.png",
+          "packages/assets/masters/ui/scourge-survivors-v01/ranger.png"
         ]
       },
       "sources": {
-        "count": 2,
+        "count": 3,
         "paths": [
           "packages/assets/sources/generated/2026-06-16/lore/characters/master-candidates/ranger-master-v01.png",
-          "packages/assets/sources/generated/2026-07-21/scourge-survivors/players/pyre/ranger-turnaround-source.png"
+          "packages/assets/sources/generated/2026-07-21/scourge-survivors/players/pyre/ranger-turnaround-source.png",
+          "packages/assets/sources/generated/2026-12-16/games/scourge-survivors/identity/ranger-source.png"
         ]
       },
       "manual": {
@@ -2227,16 +2233,18 @@
         ]
       },
       "masters": {
-        "count": 1,
+        "count": 2,
         "paths": [
-          "packages/assets/masters/art/characters/v01/vector-master-v01.png"
+          "packages/assets/masters/art/characters/v01/vector-master-v01.png",
+          "packages/assets/masters/ui/scourge-survivors-v01/vector.png"
         ]
       },
       "sources": {
-        "count": 2,
+        "count": 3,
         "paths": [
           "packages/assets/sources/generated/2026-06-16/lore/characters/master-candidates/vector-master-v01.png",
-          "packages/assets/sources/generated/2026-07-21/scourge-survivors/players/pyre/vector-turnaround-source.png"
+          "packages/assets/sources/generated/2026-07-21/scourge-survivors/players/pyre/vector-turnaround-source.png",
+          "packages/assets/sources/generated/2026-12-16/games/scourge-survivors/identity/vector-source.png"
         ]
       },
       "manual": {
