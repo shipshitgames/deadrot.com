@@ -1,5 +1,7 @@
 {
     "FileVersion": 3,
+    "Category": "Dead Rot",
+    "Description": "Tower defense. Hold the gate through five waves.",
     "EngineAssociation": "5.9",
     "Modules": [
         {

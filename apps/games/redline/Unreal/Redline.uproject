@@ -1,5 +1,7 @@
 {
     "FileVersion": 3,
+    "Category": "Dead Rot",
+    "Description": "Endless courier run. Clear each gate as the road accelerates.",
     "EngineAssociation": "5.9",
     "Modules": [
         {

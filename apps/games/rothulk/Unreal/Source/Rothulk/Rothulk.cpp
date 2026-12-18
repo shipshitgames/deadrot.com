@@ -10,6 +10,6 @@ void ARothulkHUD::DrawHUD() {
     Super::DrawHUD();
     if (Canvas && PlayerOwner) {
         PlayerOwner->bShowMouseCursor = true;
-        Session.draw(*this, *PlayerOwner, Canvas->SizeX, Canvas->SizeY, GetWorld()->GetDeltaSeconds());
+        Session.draw(*this, *Canvas, *PlayerOwner, Canvas->SizeX, Canvas->SizeY, GetWorld()->GetDeltaSeconds());
     }
 }

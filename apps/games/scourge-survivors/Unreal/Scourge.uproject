@@ -1,5 +1,7 @@
 {
     "FileVersion": 3,
+    "Category": "Dead Rot",
+    "Description": "First-person survival. Defend Ashgate and defeat the Breach Boss.",
     "EngineAssociation": "5.9",
     "Modules": [{"Name": "Scourge", "Type": "Runtime", "LoadingPhase": "Default"}],
     "DisableEnginePluginsByDefault": true,

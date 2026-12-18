@@ -1,5 +1,7 @@
 {
     "FileVersion": 3,
+    "Category": "Dead Rot",
+    "Description": "Arena duel. Defeat your rival in thirty seconds.",
     "EngineAssociation": "5.9",
     "Modules": [
         {

@@ -1,5 +1,7 @@
 {
     "FileVersion": 3,
+    "Category": "Dead Rot",
+    "Description": "Lane siege. Break through and bring down the keep.",
     "EngineAssociation": "5.9",
     "Modules": [
         {
