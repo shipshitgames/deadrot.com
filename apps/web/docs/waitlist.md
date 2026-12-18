@@ -89,8 +89,7 @@ is a product decision, not a timestamp the service can infer safely.
 
 ## Tests
 
-- Web route/unit tests cover validation, unavailable persistence, hostile Stripe
-  `Origin`, canonical redirect policy, and owner checkout no-op behavior.
+- Web route/unit tests cover validation, unavailable persistence.
 - API route tests cover durable success, authentication, duplicate signup, and
   unavailable persistence.
 - API outbox tests cover sink 4xx/5xx/network failure, privacy-safe errors, retry,

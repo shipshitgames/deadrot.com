@@ -14,7 +14,7 @@
 - Plan: Codex built-in image generation.
 - Kind: clean comic/cel-ink logo lockup, portraits, app icon and key art.
 - Preserved sources: `sources/generated/2026-12-16/games/scourge-survivors/identity/*-source.png`.
-- Final assets: `masters/ui/scourge-survivors-v01/{logo,ranger,bulwark,vector,patch,icon,splash}.png`, with the iOS copies in `apps/games/scourge-survivors/Unreal/Build/IOS/Resources`.
+- Final assets: `masters/ui/scourge-survivors-v01/{logo,ranger,bulwark,vector,patch,icon,splash}.png`; the iOS copies ship from the Unreal game's own repository.
 - Prompt sources: `sources/generated/2026-12-16/games/scourge-survivors/identity/README.md`.
 
 ## 2026-07-21 - Pyre player production turnarounds

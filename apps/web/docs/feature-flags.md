@@ -3,27 +3,13 @@
 A thin, **vendor-agnostic** feature-flag layer (`lib/flags.ts`) backed by PostHog.
 It exists so we can **dark-ship** — merge unfinished or large work to `master`
 turned **off**, QA it in prod, then ramp `0% → 100%` with no redeploy — and so we
-can gate a game's **visibility / release** independently of the paywall.
+can control a game's **visibility / release**.
 
 PostHog is already a project dependency with `NEXT_PUBLIC_POSTHOG_*` env wired;
 this is a wiring layer, not a new vendor.
 
-## Hard boundary: flags vs paywall
-
-A feature flag is a **UX toggle**. The paywall is a **server-side security
-boundary** against the billing source of truth (Stripe). They are kept in
-separate systems and must never be merged:
-
-| Question                                    | System                                     |
-| ------------------------------------------- | ------------------------------------------ |
-| Is the game shipped / visible / ramping?    | **PostHog flag** (`lib/flags.ts`)          |
-| Is the game free or paid?                   | `lib/access.ts` static list                |
-| Did **this user** pay for the paid game?    | **Clerk + Stripe** (`deadrotCollection`)   |
-
-A flag **never grants access** — it only hides or reveals. A game shows iff
-`isGameVisible(slug)` **AND** the paywall passes (the game is free **OR** the
-Clerk entitlement is present). Killing a game's flag hides it from everyone,
-owners included; it does **not** unlock a paid game for anyone.
+A feature flag is a **UX toggle**, not a security boundary. Every browser game is
+a free preview, so visibility is the only control on it.
 
 ## How it works
 
@@ -85,7 +71,7 @@ PostHog API directly — so the vendor can be swapped without touching feature c
 FLAG_OVERRIDES='{"game-rothulk-visible":false}'
 ```
 
-**To fully kill a game at the gate you must use the env override.** Setting
+**To fully kill a game you must use the env override.** Setting
 `FLAG_OVERRIDES` drops the card from the gallery **and** makes the proxy turn
 away direct `/{slug}/` visits, because the edge gate (`isGameVisibleSync`) reads
 only the env override + registry default — never PostHog (no network on the hot
@@ -95,8 +81,6 @@ Flipping the PostHog flag to 0% only drops the card from the **gallery** (the
 async render path). It does **not** block direct `/{slug}/` navigation — the
 proxy never sees the PostHog value. Use a PostHog ramp for visibility/rollout;
 use `FLAG_OVERRIDES` when you need a game to be unreachable by direct URL.
-(Access to paid games is always enforced independently by the Clerk/Stripe
-paywall regardless of the visibility flag.)
 
 ## Cleanup habit — delete the flag after full rollout
 

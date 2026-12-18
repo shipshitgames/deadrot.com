@@ -1,13 +1,19 @@
 # Deadrot Monorepo - Repo Memory
 
-last_verified: 2026-06-17
+last_verified: 2026-12-18
 
 ## Mobile direction (2026-12-18)
 
 Games ship as mobile downloads. Use Unreal for 3D games and native SwiftUI for
-Last Signal and reading experiences. Existing browser games are being retired.
-The web hub handles discovery and downloads. Verify the iPhone app itself.
-Last Signal lives in `apps/last-signal` outside the legacy browser matrix.
+Last Signal and reading experiences. Verify the iPhone app itself.
+
+- Each Unreal game lives in its own repository. Do not add Unreal projects,
+  iPhone build scripts or their cooked output here.
+- The browser games in `apps/games/*` are frozen previews and reference for the
+  mobile games. They stay online and free, with no account needed. Fix only what
+  breaks the site or CI; add no features.
+- Nothing is sold on the web hub. It handles discovery and downloads.
+- Last Signal lives in `apps/last-signal` outside the legacy browser matrix.
 
 ## What this is
 The shipped Deadrot monorepo (Turborepo + Bun), GitHub
@@ -19,7 +25,7 @@ asset that ships with them:
 - `apps/web` - Deadrot web hub at `deadrot.com`.
 - `apps/lore` - lore/canon app. Its Obsidian vault root is
   `apps/lore/content` because that folder contains `.obsidian/`.
-- `apps/games/*` - shipped Deadrot games.
+- `apps/games/*` - frozen browser previews of the Deadrot games.
 - `packages/assets` - shared asset catalog, game runtime packs, audio,
   soundtrack, preserved source history, generated originals, and Deadrot IP
   runtime data. Internal `@deadrot/*` aliases should resolve into this package

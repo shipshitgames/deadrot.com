@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { StatusBadge } from "@/components/game/game-card";
-import { PlayGateButton } from "@/components/game/game-lock";
 import { EntityCard } from "@/components/roster/entity-card";
 import { Backdrop } from "@/components/site/atmosphere";
 import { Eyebrow } from "@/components/site/eyebrow";
@@ -62,7 +61,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       {/* ── HERO ─────────────────────────────────────────────────────────── */}
       <section className="relative flex min-h-[560px] items-center overflow-hidden px-6 pt-32 pb-16">
         <Backdrop />
-        {/* Pixel game cover, shared with the /#games cards. */}
+        {/* Pixel game cover, shared with the game cards. */}
         <Image
           src={gameImage}
           alt=""
@@ -79,10 +78,10 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
 
         <div className="relative z-10 mx-auto max-w-7xl">
           <Link
-            href="/#games"
+            href="/"
             className="text-xs font-bold uppercase tracking-[0.2em] text-ash transition-colors hover:text-bone"
           >
-            ← All games
+            ← Home
           </Link>
 
           <div className="mt-6 max-w-3xl">
@@ -108,7 +107,11 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
               {game.demo ? (
-                <PlayGateButton slug={game.slug} demo={game.demo} />
+                <Button asChild size="xl" className="font-display uppercase tracking-widest shadow-ember">
+                  <a href={game.demo} target="_blank" rel="noreferrer">
+                    Play web preview
+                  </a>
+                </Button>
               ) : (
                 <Badge variant="outline" className="border-gunmetal bg-iron font-display tracking-widest text-ash">
                   Concept
@@ -127,6 +130,11 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                 </Button>
               ) : null}
             </div>
+            {game.demo ? (
+              <p className="mt-4 max-w-2xl text-sm text-ash">
+                Free browser preview, kept online as is. New work goes into the mobile game.
+              </p>
+            ) : null}
           </div>
         </div>
       </section>

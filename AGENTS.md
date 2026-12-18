@@ -11,10 +11,11 @@ Scope: this entire `deadrotcom` repository.
 
 ## Project Role
 
-- This is the shipped Deadrot monorepo: web hub, lore app, games, runtime
-  packages, and shipped assets.
+- This is the shipped Deadrot monorepo: web hub, lore app, browser previews,
+  runtime packages, and shipped assets.
 - `apps/lore/content` is the Obsidian vault root for Deadrot canon.
-- `apps/games/*` contains shipped Deadrot games.
+- `apps/games/*` contains frozen browser previews: free, no sign-in, no new
+  features. They are reference for the mobile games.
 - `packages/assets` is the canonical shared asset package for Deadrot games.
 - `packages/catalog`, `packages/game-kit`, `packages/ui`, and
   `packages/warline` are runtime packages consumed by shipped games.
@@ -37,7 +38,8 @@ Scope: this entire `deadrotcom` repository.
 - Use Bun for package management.
 - Prefer workspace packages over local duplication.
 - Ship standalone mobile games. Use Unreal for 3D action and SwiftUI for
-  native narrative and reading experiences. Browser clients are legacy.
+  native narrative and reading experiences. Each Unreal game has its own
+  repository; keep Unreal projects out of this one. Browser clients are legacy.
   Do not start new browser games or present web tests as iPhone verification.
 - Check the iPhone gameplay renderer separately from menu and launch art.
 - Ship runtime raster (sprites, UI, textures) as WebP; PNG/JPEG are source/master

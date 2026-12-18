@@ -66,12 +66,12 @@ export default function DocsPage() {
                 Everything We Ship
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ash">
-                The public map for Deadrot: browser games, Scourge canon, Warline, shared packages, asset custody, and
-                the runtime workflow behind the work.
+                The public map for Deadrot: browser previews, Scourge canon, Warline, shared packages, asset custody,
+                and the runtime workflow behind the work.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Button asChild size="xl" className="font-display uppercase tracking-widest shadow-ember">
-                  <Link href="/#games">
+                  <Link href="#games">
                     <Gamepad2 aria-hidden />
                     Games
                   </Link>

@@ -1,13 +1,13 @@
 # Repo Boundary
 
-last_verified: 2026-06-25
+last_verified: 2026-12-18
 
 `deadrotcom` is the shipped Deadrot monorepo.
 
 ## Owns
 
 - Player-facing Deadrot apps.
-- Shipped games in `apps/games/*`.
+- Frozen browser previews in `apps/games/*`.
 - Lore/canon app in `apps/lore`; the Obsidian vault root is
   `apps/lore/content`.
 - Deadrot-specific runtime packages in `packages/*` that shipped games import.
@@ -16,11 +16,13 @@ last_verified: 2026-06-25
   generated source history.
 - Approved art/sprite/model/audio/UI masters and reference locks under
   `packages/assets/masters`.
-- Deadrot player identity, game gating, and game purchases: deadrot.com is the
-  playable franchise hub and keeps its own Clerk + Stripe.
+- Deadrot player identity: deadrot.com keeps its own Clerk accounts, used only to
+  identify a player for Warline reports.
 
 ## Does Not Own
 
+- The Unreal mobile games. Each one has its own repository, with its project,
+  build and TestFlight scripts. Shared masters still come from `packages/assets`.
 - Asset generation product surfaces.
 - Generator CLI, desktop, or app tooling.
 - Provider/keychain integrations for asset generation.
@@ -52,17 +54,10 @@ packages. Keep it canonical in `../shipshitgames/packages/engine`, do not rename
 it to `@deadrot/engine`, and do not create a separate engine repo/board until
 the release cadence or external consumers justify that overhead.
 
-Status (2026-07-10, revises 2026-06-19): pricing model LOCKED — see
-`../shipshitgames/STUDIO-ARCHITECTURE.md` "Pricing Model" and
-shipshit.games#330. Deadrot keeps its own Clerk + Stripe + game gates and
-sells games as cheap one-time purchases (Deadrot Collection, $4.99 live).
-The studio Studio Pass subscription now INCLUDES deadrot.com all-games
-access (the games are the POC): the cross-property bridge in
-`apps/web/lib/shipshit-entitlement*.ts` is **kept and first-class** — a
-one-way, verified-email, revocable grant derived from live Stripe state.
-Enable via `SHIPSHIT_STRIPE_PRODUCT_IDS` + live keys; kill switch
-`SHIPSHIT_ENTITLEMENT_DISABLED=1`. Still no Clerk consolidation or user
-migration.
+Status (2026-12-18, replaces the 2026-07-10 pricing status): web sales stopped.
+The Deadrot Collection checkout, the play gate and the Studio Pass bridge are
+removed. Every browser game is a free, frozen preview that opens without an
+account.
 
 Status (2026-06-09): the temporary Deadrot fork at `packages/engine` has been
 RETIRED. Its camera + input extraction (#87/#88) was upstreamed into the

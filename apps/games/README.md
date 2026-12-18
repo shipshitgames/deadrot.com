@@ -1,4 +1,9 @@
-# Deadrot game configuration
+# Deadrot browser previews
+
+These games are frozen. They stay online as free previews and as reference for
+the mobile games. Fix only what breaks the site or CI; add no features.
+
+## Configuration
 
 Every Vite game extends `tsconfig.base.json` in this directory, which extends
 the repository TypeScript base. Game-local configs keep only their source alias
