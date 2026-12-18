@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 // E2E coverage for the /community ("Community Builds & Feedback") page.
 //
-// These pages render WITHOUT secrets — Clerk/Stripe are keyless no-ops — so the
+// These pages render WITHOUT secrets — Clerk is a keyless no-op — so the
 // public page is fully renderable in `next dev`. The feedback buttons are
 // target=_blank deep links to github.com; we NEVER navigate to them. Instead we
 // assert on the href attribute only, decoding the `labels` query param to verify

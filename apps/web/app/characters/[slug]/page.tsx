@@ -81,7 +81,7 @@ export default async function CharacterPage({ params }: { params: Promise<{ slug
               </Link>
             ) : (
               <Link
-                href="/#games"
+                href="/"
                 className="text-xs font-bold uppercase tracking-[0.25em] text-ash transition-colors hover:text-[var(--page-accent)]"
               >
                 ← Back

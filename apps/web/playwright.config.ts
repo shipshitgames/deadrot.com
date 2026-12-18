@@ -7,9 +7,7 @@ import { defineConfig, devices } from "@playwright/test";
 // the marketing/access surface (waitlist + game-card access states, #355). Desktop +
 // mobile projects satisfy AC5 ("mobile + desktop smoke tests cover the waitlist path").
 //
-// No Clerk/Stripe env is set, so the gate degrades fully open (lib/access.ts
-// authEnabled === false) and every card renders its static access badge — the smoke
-// path never depends on auth being configured. Waitlist success still requires a
+// No Clerk env is set (lib/access.ts authEnabled === false), so the smoke path never depends on auth being configured. Waitlist success still requires a
 // durable write: E2E explicitly uses an fsynced JSONL file under the OS temp dir.
 
 const CI = Boolean(process.env.CI);

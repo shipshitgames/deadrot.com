@@ -108,16 +108,6 @@ describe("POST /api/warline/report", () => {
     expect(forwarded).toHaveLength(0);
   });
 
-  test("rejects a caller without access to the requested game", async () => {
-    const { handler, forwarded } = setup({ authorization: { status: "denied" } });
-    const lockedResult = { ...RESULT, game: "rothulk" };
-
-    const response = await handler(request({ result: lockedResult }));
-
-    expect(response.status).toBe(403);
-    expect(forwarded).toHaveLength(0);
-  });
-
   test("forwards with server identity headers and strips browser identity/target spoofing", async () => {
     const { handler, forwarded } = setup();
     const response = await handler(

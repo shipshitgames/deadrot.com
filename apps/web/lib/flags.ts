@@ -5,18 +5,8 @@
 // feature code. PostHog is already a project dependency with VITE_POSTHOG_* /
 // NEXT_PUBLIC_POSTHOG_* env wired — this is a wiring layer, not a new vendor.
 //
-// ── Hard boundary: flags vs paywall ────────────────────────────────────────
-// This layer is a UX toggle, NOT a security boundary. It is kept strictly
-// separate from the paywall (lib/access.ts + the proxy.ts entitlement gate):
-//
-//   | Question                                    | System                       |
-//   |---------------------------------------------|------------------------------|
-//   | Is the game shipped / visible / ramping?    | THIS layer (PostHog flag)    |
-//   | Is the game free or paid?                   | lib/access.ts static list    |
-//   | Did THIS user pay for the paid game?        | Clerk + Stripe entitlement   |
-//
-// A flag NEVER grants access — it only hides or reveals. A game shows iff
-// `isGameVisible(slug)` AND the paywall (free OR Clerk entitlement) passes.
+// This layer is a UX toggle, NOT a security boundary: it hides or reveals a game,
+// and proxy.ts turns visitors away from a game whose env kill-switch is off.
 //
 // ── Resolution precedence (highest → lowest) ────────────────────────────────
 //   1. Explicit override  — FLAG_OVERRIDES env (JSON map). Kill-switch + tests.
@@ -225,8 +215,7 @@ export function selectVisibleGames<T extends { slug: string }>(games: T[], remot
 /**
  * Filter a game list to the visible ones with a SINGLE remote evaluation
  * (never one fetch per game). The gallery uses this to drop killed / un-ramped
- * games. Visibility composes with — never replaces — the paywall: a visible
- * game still passes through the proxy entitlement gate before it is playable.
+ * games.
  */
 export async function filterVisibleGames<T extends { slug: string }>(games: T[], user?: FlagUser): Promise<T[]> {
   return selectVisibleGames(games, await fetchRemoteFlags(user));

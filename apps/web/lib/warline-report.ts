@@ -25,11 +25,10 @@ export interface WarlineBrokerConfig {
 export type WarlineAuthorization =
   | { status: "allowed"; userId: string }
   | { status: "signed-out" }
-  | { status: "denied" }
   | { status: "unavailable" };
 
 export interface WarlineReportDependencies {
-  authorizeGame: (game: PlayableGameSlug) => Promise<WarlineAuthorization>;
+  authorizeGame: () => Promise<WarlineAuthorization>;
   config: () => WarlineBrokerConfig | null;
   fetch: typeof fetch;
   isReportingGame: (value: unknown) => value is PlayableGameSlug;
@@ -133,14 +132,11 @@ export function createWarlineReportHandler(deps: WarlineReportDependencies) {
     const parsed = await parseReportRequest(req, deps.isReportingGame);
     if (!parsed.ok) return json({ ok: false, error: parsed.error }, parsed.status);
 
-    const authorization = await deps.authorizeGame(parsed.result.game).catch(() => ({
+    const authorization = await deps.authorizeGame().catch(() => ({
       status: "unavailable" as const,
     }));
     if (authorization.status === "signed-out") {
       return json({ ok: false, error: "Sign in to report this operation" }, 401);
-    }
-    if (authorization.status === "denied") {
-      return json({ ok: false, error: "This account cannot report that game" }, 403);
     }
     if (authorization.status === "unavailable") {
       return json({ ok: false, error: "Warline identity is unavailable" }, 503);

@@ -51,8 +51,10 @@ const nextConfig = {
     ]);
   },
   async redirects() {
-    if (!useLocalGames) return [];
-    return Object.keys(GAME_DEPLOYS).flatMap((slug) => {
+    // The store is gone; old purchase links land on the home page.
+    const retired = [{ source: "/unlock/:path*", destination: "/", permanent: true }];
+    if (!useLocalGames) return retired;
+    const localGames = Object.keys(GAME_DEPLOYS).flatMap((slug) => {
       const url = `http://localhost:${GAME_DEV_PORTS[slug]}`;
       return [
         { source: `/${slug}`, destination: `${url}/`, permanent: false },
@@ -60,6 +62,7 @@ const nextConfig = {
         { source: `/${slug}/:path*`, destination: `${url}/:path*`, permanent: false },
       ];
     });
+    return [...retired, ...localGames];
   },
 };
 

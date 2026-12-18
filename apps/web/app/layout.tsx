@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: SITE_NAME,
-    description: "One blood-soaked universe. Many browser games. The Scourge eats worlds — you make it pay.",
+    description: "One blood-soaked universe. Eight games. The Scourge eats worlds — you make it pay.",
     url: "/",
     siteName: SITE_NAME,
     type: "website",
