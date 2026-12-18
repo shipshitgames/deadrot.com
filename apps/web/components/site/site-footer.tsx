@@ -4,14 +4,15 @@ import Link from "next/link";
 import { DeadrotBrand } from "@/components/site/deadrot-brand";
 
 const LINKS: { label: string; href: string; ext?: boolean }[] = [
-  { label: "Docs", href: "/docs" },
-  { label: "Community", href: "/community" },
+  { label: "Releases", href: "/#releases" },
   { label: "Build Notes", href: "/builds" },
+  { label: "Community", href: "/community" },
   { label: "Codex", href: "/codex" },
   { label: "Universe / Lore", href: "/universe" },
-  { label: "Ship Shit Games", href: "https://shipshitgames.com", ext: true },
-  { label: "GitHub", href: "https://github.com/shipshitgames", ext: true },
+  { label: "Docs", href: "/docs" },
+  { label: "Ship Shit Games", href: "https://shipshit.games", ext: true },
   { label: "Lore Vault", href: "https://lore.deadrot.com", ext: true },
+  { label: "GitHub", href: "https://github.com/shipshitgames", ext: true },
   { label: "Skills", href: "https://github.com/shipshitgames/skills", ext: true },
   { label: "shipshitshow", href: "https://youtube.com/@shipshitshow", ext: true },
 ];
@@ -22,9 +23,11 @@ export function SiteFooter() {
       <div className="mx-auto max-w-7xl px-6 py-12">
         <DeadrotBrand markClassName="h-10 w-10" textClassName="text-2xl" />
         <p className="mt-2 max-w-md text-sm leading-relaxed text-ash">
-          One blood-soaked universe — DOOM × Blizzard — forged live on the shipshitshow. A{" "}
+          One blood-soaked universe — DOOM × Blizzard — built in public on shipshitshow. A{" "}
           <a
-            href="https://shipshitgames.com"
+            href="https://shipshit.games"
+            target="_blank"
+            rel="noreferrer"
             className="text-bone underline decoration-gunmetal underline-offset-2 hover:decoration-blood"
           >
             Ship Shit Games
@@ -52,7 +55,7 @@ export function SiteFooter() {
           )}
         </div>
         <p className="mt-8 text-[0.65rem] uppercase tracking-widest text-gunmetal">
-          © DEADROT · A Ship Shit Games universe · Open-core · MIT where noted
+          © DEADROT · A Ship Shit Games universe · Built in public
         </p>
       </div>
     </footer>
