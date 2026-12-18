@@ -1,37 +1,24 @@
 import { expect, test } from "@playwright/test";
 
-// Smoke coverage for the Deadrot access surface (#355). Runs under both the
-// web:desktop and web:mobile projects (playwright.config.ts), so the waitlist
-// path is exercised on both viewports per AC5. No auth env is wired: the gate
-// reads fully open. Playwright config explicitly wires fsynced local persistence.
+// Smoke coverage for the Deadrot homepage and waitlist signup. Runs under both
+// the web:desktop and web:mobile projects (playwright.config.ts).
 
-test.describe("home access surface", () => {
-  test("the game-card access legend distinguishes all four states", async ({ page }) => {
+test.describe("home download-only landing surface", () => {
+  test("home frames Deadrot as download-only mobile releases without browser paywalls", async ({ page }) => {
     await page.goto("/");
 
-    const legend = page.locator('ul[aria-label="What the game card states mean"]');
-    await expect(legend).toBeVisible();
+    const releases = page.locator("#releases");
+    await expect(releases).toBeVisible();
+    await expect(releases).toContainText(/download-only mobile games/i);
+    await expect(releases).toContainText(/2027/i);
 
-    // Every player-facing state is named and explained (available / preview /
-    // waitlist / locked), so the card badges are legible at a glance.
-    for (const label of ["Play now", "Preview", "Waitlist", "Locked"]) {
-      await expect(legend.getByText(label, { exact: true })).toBeVisible();
-    }
-    // The keyless game cards never resolve to `locked`, so assert the legend renders
-    // the real locked badge — including its distinguishing lock icon (AC2).
-    const lockedItem = legend.locator("li", { hasText: "Locked" });
-    await expect(lockedItem.locator("svg")).toBeVisible();
-    // Honest framing — a preview/community build, never a finished-game promise.
-    await expect(legend).toContainText(/preview build/i);
-  });
+    await expect(page.locator("#universe")).toBeVisible();
+    await expect(page.locator("#factions")).toBeVisible();
+    await expect(page.locator("#waitlist")).toBeVisible();
 
-  test("early-buyer / community-build copy is present without promising a finished game", async ({ page }) => {
-    await page.goto("/");
-
-    const waitlistSection = page.locator("#waitlist");
-    await expect(waitlistSection).toContainText(/built in the open/i);
-    await expect(waitlistSection).toContainText(/community/i);
-    await expect(waitlistSection.getByRole("link", { name: /unlock the collection/i })).toBeVisible();
+    await expect(page.locator('a[href^="/warline"]')).toHaveCount(0);
+    await expect(page.locator('a[href^="/unlock"]')).toHaveCount(0);
+    await expect(page.locator('footer a[href="https://shipshit.games"]').first()).toBeVisible();
   });
 });
 
