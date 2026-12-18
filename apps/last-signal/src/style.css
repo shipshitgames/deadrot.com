@@ -1,0 +1,159 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #08090b;
+  color: #ece9df;
+  font:
+    16px / 1.43 system-ui,
+    sans-serif;
+  color-scheme: dark;
+}
+main {
+  max-width: 560px;
+  height: 100dvh;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  background: #101215;
+  box-shadow: 0 0 100px #241a1640;
+}
+header,
+section,
+form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+header,
+section,
+footer {
+  padding: 14px 18px;
+}
+header {
+  padding-top: max(12px, env(safe-area-inset-top));
+}
+h1 {
+  font: 900 26px / 1 system-ui;
+  letter-spacing: -1px;
+  margin: 3px 0;
+}
+small,
+.end {
+  font: 600 11px monospace;
+  letter-spacing: 1.4px;
+  color: #ff9866;
+}
+section {
+  border-bottom: 1px solid #2a2b2d;
+  padding-block: 10px;
+}
+svg {
+  display: block;
+}
+article {
+  flex: 1;
+  overflow: auto;
+  padding: 16px;
+}
+article p {
+  border-radius: 4px 17px 17px;
+  background: #23262a;
+  max-width: 86%;
+  width: fit-content;
+  padding: 9px 14px;
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+.out {
+  margin: 18px 0 12px auto;
+  background: #553123;
+  border-radius: 17px 4px 17px 17px;
+}
+.end {
+  margin: 18px auto;
+  background: none;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+  background: #191c20;
+  border: 1px solid #373b40;
+  border-radius: 12px;
+  padding: 10px;
+  cursor: pointer;
+}
+button {
+  font-size: 14px;
+}
+button:hover {
+  border-color: #ff9866;
+}
+input {
+  flex: 1;
+  min-width: 0;
+  cursor: text;
+}
+form button {
+  background: #ff9866;
+  color: #141212;
+  font: bold 21px system-ui;
+  width: 46px;
+  padding: 7px;
+}
+footer {
+  border-top: 1px solid #2a2b2d;
+  padding-bottom: max(14px, env(safe-area-inset-bottom));
+}
+#options {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  max-height: 22dvh;
+  overflow: auto;
+  margin-bottom: 10px;
+}
+#options button {
+  color: #ffd2b8;
+  border-color: #674332;
+}
+dialog {
+  min-width: min(90%, 350px);
+  background: #181b1e;
+  border: 1px solid #45474a;
+  border-radius: 16px;
+}
+dialog::backdrop {
+  background: #000b;
+}
+#close {
+  float: right;
+}
+[hidden] {
+  display: none;
+}
+@media (max-height: 590px) {
+  #feed {
+    display: none;
+  }
+  header,
+  section,
+  footer {
+    padding-block: 6px;
+  }
+  h1 {
+    font-size: 19px;
+  }
+}
+dialog {
+  max-width: min(94vw, 480px);
+}
+#log {
+  white-space: nowrap;
+}
+header small {
+  letter-spacing: 1px;
+}

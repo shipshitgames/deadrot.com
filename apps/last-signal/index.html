@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Last Signal • First Contact</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <small>01 · FIRST CONTACT</small>
+          <h1>LAST SIGNAL</h1>
+        </div>
+        <button id="log">Evidence · 0</button>
+      </header>
+      <div id="feed"></div>
+      <section>
+        <strong id="name">Unknown</strong><small id="status">CONNECTING</small>
+      </section>
+      <article aria-live="polite" aria-label="Conversation"></article>
+      <footer>
+        <div id="options"></div>
+        <form>
+          <input
+            maxlength="500"
+            required
+            autocomplete="off"
+            aria-label="Message"
+            placeholder="Send a transmission…"
+          /><button aria-label="Send">↑</button>
+        </form>
+        <aside role="alert"></aside>
+      </footer>
+      <dialog>
+        <button id="close">Close</button>
+        <h2>Field notes</h2>
+        <button hidden id="frame">Generate gate reconstruction</button>
+        <div id="still"></div>
+        <div id="notes"></div>
+        <button id="restart">Restart chapter</button>
+      </dialog>
+    </main>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
