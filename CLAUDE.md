@@ -10,6 +10,8 @@ Update this file only when Claude-specific bootstrapping changes.
 
 ## Claude model routing
 
+- Unreal Engine and Blender work: Opus 5.5 orchestrates, GPT-6.3 Astra makes
+  every change. See `.agents/memory/model-routing.md`.
 - Standard implementation: Claude Sonnet 5.5.
 - Big implementation (large or cross-cutting changes) and planning: Claude Opus 5.5 or newer.
 - Audits, major or minor: the latest Claude Fable (5.2 today). Fable never implements or edits code.
