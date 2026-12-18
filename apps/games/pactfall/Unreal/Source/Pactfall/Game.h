@@ -2,6 +2,8 @@
 #include "Field.h"
 namespace field {
 struct Pactfall : Round {
+    static constexpr auto category = "LANE SIEGE", action = "LEAD ASSAULT",
+                          goal = "Break through and bring down the keep.";
     static constexpr auto name = "PACTFALL",
                           hint = "Hold to advance or retreat. Tap BURST to clear nearby Wardens.";
     static constexpr auto accent = fire;

@@ -1,5 +1,7 @@
 {
     "FileVersion": 3,
+    "Category": "Dead Rot",
+    "Description": "Orbital interception. Dodge the beam and destroy the carrier.",
     "EngineAssociation": "5.9",
     "Modules": [
         {

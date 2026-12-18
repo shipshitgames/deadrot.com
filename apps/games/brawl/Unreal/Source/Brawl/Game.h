@@ -2,6 +2,8 @@
 #include "Field.h"
 namespace field {
 struct Brawl : Round {
+    static constexpr auto category = "ARENA DUEL", action = "FIGHT",
+                          goal = "Defeat your rival in thirty seconds.";
     static constexpr auto name = "BRAWL",
                           hint = "Strike between attacks. Hold guard when the rival flashes gold.";
     static constexpr auto accent = red;

@@ -39,3 +39,14 @@ bash packages/iphone/testflight.sh upload brawl
 ```
 
 Archive builds Shipping into each project's Saved/Archives directory. Move an existing archive before rebuilding. Export produces a local IPA. Upload exports again, resolves the exact bundle ID using authenticated asc, uploads and waits for processing without assigning tester groups. Create the app record first and use a new build number for each upload. The script preserves the archive's version and build number.
+
+## Game identity and menu checks
+
+Open the game folder as its own T3 project. Set its favicon to `Unreal/Build/IOS/Resources/Assets.xcassets/AppIcon.appiconset/Icon1024.png`. The PNG beside each Unreal project is the project browser thumbnail. The seven field games also stage their iOS launch graphic as a packaged resource for the in-game menu. Brawl uses the Trucebreaker arena because the original web menu shares Pactfall artwork.
+
+For each field game, check the following in landscape.
+
+1. Launch with a fresh save. Check the game name, goal, action button and input hint. Tapping the background should leave the menu open.
+2. Start a round and tap the pause bars. Verify the round stops and Resume preserves the current state.
+3. Return to the main menu and start again. Verify a fresh round begins.
+4. Finish a round. Check the score, retry and return actions, then relaunch and verify the best score persists.

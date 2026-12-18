@@ -2,6 +2,8 @@
 #include "Field.h"
 namespace field {
 struct Deadlane : Round {
+    static constexpr auto category = "TOWER DEFENSE", action = "BUILD DEFENSES",
+                          goal = "Hold the gate through five waves.";
     static constexpr auto name = "DEADLANE",
                           hint = "Tap a pad to build or upgrade. Defend the gate for five waves.";
     static constexpr auto accent = mint;

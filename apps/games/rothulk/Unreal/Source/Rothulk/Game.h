@@ -2,6 +2,8 @@
 #include "Field.h"
 namespace field {
 struct Rothulk : Round {
+    static constexpr auto category = "BIO-SHIP INFILTRATION", action = "BOARD SHIP",
+                          goal = "Cross nine decks and reach the core.";
     static constexpr auto name = "ROTHULK",
                           hint = "Hold left or right to move. Tap above the deck to leap forward.";
     static constexpr auto accent = red;

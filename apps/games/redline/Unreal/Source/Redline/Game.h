@@ -2,6 +2,8 @@
 #include "Field.h"
 namespace field {
 struct Redline : Round {
+    static constexpr auto category = "ENDLESS COURIER RUN", action = "START RUN",
+                          goal = "Clear each gate as the road accelerates.";
     static constexpr auto name = "REDLINE",
                           hint = "Tap left to jump. Hold right to roll under hanging gates.";
     static constexpr auto accent = fire;

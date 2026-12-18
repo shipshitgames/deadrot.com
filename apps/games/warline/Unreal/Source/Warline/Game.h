@@ -2,6 +2,8 @@
 #include "Field.h"
 namespace field {
 struct Warline : Round {
+    static constexpr auto category = "DISTRICT CAMPAIGN", action = "BEGIN CAMPAIGN",
+                          goal = "Secure six districts in fifteen turns.";
     static constexpr auto name = "WARLINE",
                           hint = "Select a district. Build mills or raise troops. Secure all six.";
     static constexpr auto accent = mint;

@@ -1,5 +1,7 @@
 {
     "FileVersion": 3,
+    "Category": "Dead Rot",
+    "Description": "District campaign. Secure six districts in fifteen turns.",
     "EngineAssociation": "5.9",
     "Modules": [
         {

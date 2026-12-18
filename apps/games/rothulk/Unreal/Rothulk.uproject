@@ -1,5 +1,7 @@
 {
     "FileVersion": 3,
+    "Category": "Dead Rot",
+    "Description": "Bio-ship infiltration. Cross nine decks and reach the core.",
     "EngineAssociation": "5.9",
     "Modules": [
         {

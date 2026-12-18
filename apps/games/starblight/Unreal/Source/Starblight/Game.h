@@ -2,6 +2,8 @@
 #include "Field.h"
 namespace field {
 struct Starblight : Round {
+    static constexpr auto category = "ORBITAL INTERCEPTION", action = "LAUNCH",
+                          goal = "Dodge the beam and destroy the carrier.";
     static constexpr auto name = "STARBLIGHT",
                           hint = "Drag to fly. Auto-fire clears the swarm. Destroy the carrier.";
     static constexpr auto accent = gold;
