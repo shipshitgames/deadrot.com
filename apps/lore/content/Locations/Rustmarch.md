@@ -15,7 +15,7 @@ Rustmarch is iron all the way down. Foundry stacks, ore lines, slag fields, a ho
 
 This is the north front: the long, exposed ground between [[The-Spire|the Spire]] at one end and the breaches at the other, and nobody holds it for long. The Wardens push a line of anchors and gun platforms forward, the breaches vomit until the line buckles, the line falls back, the Pyre burns what's left, and in three shifts it all happens again the other direction. There is no wall on the march. There's nowhere to put one that the rust won't eat.
 
-A Wallwright who'd done four rotations on the march put it plainest, scraping a fresh weld that was already going orange: *you don't hold Rustmarch. You rent it, and the rent is everybody you brought.*
+A Warden builder who'd done four rotations on the march put it plainest, scraping a fresh weld that was already going orange: *you don't hold Rustmarch. You rent it, and the rent is everybody you brought.*
 
 ## Role in the war
 A **Lane** front in the [[Cosmology|Cosmology]] sense — contested ground between a holdout and the breaches — but an open, attritional one rather than a fortified chokepoint. Unlike [[Deadlane|Deadlane]]'s held wall, the march has no line that stays put: it is fought across, traded shift by shift, and feeds the [[The-Spire|Spire]] the same way the eastern lanes feed [[Ashgate]]. Its value is the iron and the foundry stacks; whoever works them last, works them only until the next push.

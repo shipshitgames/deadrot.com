@@ -20,7 +20,7 @@ A **holdout** — the Pyre's forward muster on the Ashgate line, the hinge betwe
 
 ## Appears In
 - [[Scourge-Survivors]] — the muster and launch point; a run begins at the Gate and goes down [[Ash-Reach|Pyre Road]] toward [[Perdition]].
-- [[Pactfall]] — Purgers waiting on a manifest spend the wait in [[Ashgate|Ashgate's]] arena district; the Gate is where the survivors return to.
+- [[Pactfall]] — Purgers waiting on a manifest spend the wait at [[The-Sunder]], where the sanctioned matches are fought; the Gate is where the survivors return to.
 
 ## See Also
 - [[The-Pyre]] — who muster here · [[Ashgate]] — the wall at their backs · [[Ash-Reach]] — the burns the road runs down · [[Perdition]] — where the descent ends · [[Cosmology]] — burning the source

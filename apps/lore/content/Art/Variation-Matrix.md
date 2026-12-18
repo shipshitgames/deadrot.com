@@ -107,9 +107,9 @@ Start with enemy behavior readability, then vary host family.
 
 Do after Pyre so the human factions separate cleanly.
 
-- [[Field-Engineer]] V01: tool-controller read.
+- Field Engineer V01: tool-controller read.
 - [[Lane-Gunner]] V01: attrition firepower read.
-- [[Wallwright]] V01: shield/barricade read.
+- Wallwright V01: shield/barricade read.
 
 ### Pactfall Batch
 

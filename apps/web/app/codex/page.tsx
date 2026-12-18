@@ -29,8 +29,7 @@ export default function CodexPage() {
             Deadrot Codex
           </h1>
           <p className="mt-6 max-w-3xl text-lg leading-relaxed text-ash">
-            A native, data-backed index of the Deadrot universe generated from the lore vault derivative, the game
-            roster, and the shared asset package.
+            Everyone still holding a lane, everything trying to take it, and the ground they are fighting over.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <span className="rounded-md border border-gunmetal bg-coal px-4 py-2 font-display text-sm uppercase tracking-widest text-bone">

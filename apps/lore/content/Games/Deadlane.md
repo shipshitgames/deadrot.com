@@ -24,7 +24,7 @@ Deadlane can still use the shared [[Survivors-Loop]]: wave pressure, earned scra
 tower/commander drafts, build synergies, and persistent meta-upgrades between defenses.
 
 ## First Sprite Roster
-- Warden defenders: [[Field-Engineer]], [[Lane-Gunner]], [[Wallwright]].
+- Warden defenders: [[Lane-Gunner]], [[Warden-Bastion]].
 - Shared Scourge pressure: [[Swarm-Ripper]], [[Swarm-Spitter]], [[Breach-Boss]].
 
 ## TODO

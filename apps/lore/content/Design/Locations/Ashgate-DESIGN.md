@@ -48,7 +48,6 @@ Status: missing.
 ## Game Adaptations
 
 - Scourge Survivors: FPS breach room/arena descent.
-- Pactfall/Bloodlane: arena district pressure point.
 - Warline: strategic node on the lane map.
 
 ## Validation Checklist

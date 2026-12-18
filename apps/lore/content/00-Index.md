@@ -65,16 +65,13 @@ Start here, follow the links, open the graph view.
 - [[The-Pyre]] — offense; burn the source → Scourge Survivors
 - [[The-Wardens]] — defense; hold the line → Deadlane
 - [[The-Listeners]] — heresy; understand the Choir _(concept)_
-- [[Null]] — the first Listener; Warden Fork operator who heard the Choir too clearly and started the heresy _(character)_
-- [[Tell]] — founding Listener; named the Interval; made the eleven-day record the [[The-Quiet-Rooms|Quiet Rooms]] still run on
+- [[Null]] — Warden Fork operator who listened too long; nobody can confirm they are alive _(character)_
 - [[The-Quiet-Rooms]] — Listener black-room practice; keep severed Choir nodes alive to study
-- [[Vess]] — Listeners' founding voice; named the Interval; author of the sealed Choir ledger; hunted by both factions _(canon)_
-- [[Tine]] — Listener founding practitioner; former Warden signals officer; named the practice _the Audit_
-- [[Kel-Maren]] — Listener founder; named the Wake, held the first Quiet Room, field alias only _(concept)_
+- [[Vess]] — Listener who believes the signal is language and can be answered; hunted by both factions _(canon)_
+- [[Tine]] — former Warden signals officer; invented the [[The-Quiet-Rooms|Quiet Rooms]]; record it, never answer
 - [[The-Dead-Air-Liturgy]] — Pact dead-air drill; clear carriers after the cut
-- [[The-Brace-Ledger]] — Warden wall sheet; hold target, reserve threshold, and Pact gate promise
+- [[The-Brace-Ledger]] — the book a wall commander keeps; who was left outside, why, and who signed
 - [[The-Pact]] — field compact; Pyre/Warden rivalry stops the instant a breach opens
-- [[The-Last-Manifest]] — Pyre run sheet; target, fuel ledger, and Pact handoff
 
 ## Canon Anchors
 
@@ -92,18 +89,20 @@ Start here, follow the links, open the graph view.
 - [[Rothulk]] — _burn it from the inside_ (infiltration platformer) — playable prototype
 - [[Warline]] — _manage the front_ (strategy-lite campaign layer) — playable prototype
 
+- [[Last-Signal]] — _open the gate or seal it_ (text-message story on iPhone, the night of [[Zero-Day]]) — playtest build
+
 ## First Roster
 
 - Pyre / Scourge Survivors: [[Ranger]], [[Bulwark]], [[Vector]], [[Patch]]
-- Wardens / Deadlane: [[Field-Engineer]], [[Lane-Gunner]], [[Wallwright]]
+- Wardens / Deadlane: [[Lane-Gunner]], [[Warden-Bastion]]
 - Pactfall: [[Pyre-Duelist]], [[Pyre-Cauterizer]], [[Warden-Bastion]], [[Warden-Artillerist]], [[Trucebreaker]]
 - Brawl: [[Pyre-Duelist]], [[Warden-Bastion]], [[Render]], [[Trucebreaker]]
 - Starblight: [[Pyre-Interceptor-Pilot]], [[Warden-Defense-Pilot]], [[Scourge-Fighter]], [[Spore-Casket]], [[Orbital-Breach-Carrier]]
 - Redline: [[Pyre-Courier]], [[Warden-Courier]]
 - Rothulk: [[Pyre-Saboteur]]
-- Core Scourge: [[Swarm-Ripper]], [[Swarm-Spitter]], [[Wound-Hound]], [[Spore-Lung]], [[Render]], [[Rot-Engine]], [[Graft-Breacher]], [[Cairn]], [[Sower]], [[Gristle-Vat]], [[Chorister]], [[Cantor]], [[Descant]], [[Bourdon]], [[Aeolian]], [[Carillon]], [[Quaver]], [[Breach-Boss]]
+- Core Scourge: [[Swarm-Ripper]], [[Swarm-Spitter]], [[Wound-Hound]], [[Spore-Lung]], [[Render]], [[Rot-Engine]], [[Graft-Breacher]], [[Cairn]], [[Sower]], [[Gristle-Vat]], [[Chorister]], [[Cantor]], [[Carillon]], [[Quaver]], [[Breach-Boss]]
 - Scourge support: [[Braid-Worm]]
-- Listeners: [[Null]], [[Vess]], [[Tine]], [[Tell]], [[Toll]], [[Kel-Maren]]
+- Listeners: [[Null]], [[Vess]], [[Tine]]
 
 ## Tech
 

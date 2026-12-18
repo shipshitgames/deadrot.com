@@ -45,7 +45,7 @@ export class HudSystem {
     this.buff = this.req(root, "#buff");
     this.buffTime = this.req(root, "#buff .buff-time");
 
-    // Static canon label — the arena district these duels are sanctioned in.
+    // Static canon label — the arena these duels are sanctioned in.
     const arenaName = root.querySelector("#arena-name");
     if (arenaName) arenaName.textContent = CONSTANTS.arena.name;
   }

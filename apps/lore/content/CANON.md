@@ -35,7 +35,8 @@ You buy your world time; you do not "win."
 The Scourge came from **space**. Humanity's **first contact was a space battle, and we lost**
 — not ready, too many. It made landfall, and the world fell. → the origin sequence **[[Zero-Day]]**,
 now folded into **[[Starblight]]** as its first-contact last-stand mode.
-**Every other title is the Resistance era**, months-to-years *after* the fall, as humanity
+**[[Last-Signal]]** happens on the same night, on the ground.
+**Every other title is the Resistance era**, around **Year 12** after the fall, as humanity
 claws back a war it has already mostly lost.
 
 ### 4. Breaches — tears *into* the world
@@ -50,13 +51,19 @@ The Scourge is a **hive mind**: it knows everything its parts know, all at once.
 call **the Choir**. While connected to the Choir, the Scourge is near-omniscient and
 coordinated.
 
+**Voices.** The Choir replays the voices of the dead and the taken. **It replays voices; nobody
+has proved a person is left.** No page settles this either way. The [[Tuning-Fork]] only
+listens; it never sends.
+
 ### 6. Weakness — isolation
 The Choir has a **limited radius**. To stay connected the Scourge must **mass densely** (this
 is *why* it swarms), and it extends its reach with **repeaters/relays** — physical nodes that
 can be **attacked and destroyed**. Kill the repeaters or push a node **beyond the radius**,
 and that part of the Scourge is **severed from the Choir**: it goes **feral** — still lethal,
 but **blind, dumb, instinct-only**, no shared sight. **Isolation is the human win condition.**
-A second prong is **starvation**: deny it hosts and it withers. Humanity's true edge is what
+**Cutting the relay is how a fight is won.** *Repeater* and *relay* always mean a Scourge node;
+a human device that cuts one is a **breaker**. [[Perdition]] is the loudest source near the
+lanes, not the only one. A second prong is **starvation**: deny it hosts and it withers. Humanity's true edge is what
 an optimizer can't model — decentralized, improvising, willing to burn its own to break the
 signal. Free will beats omniscience because it's unpredictable.
 
@@ -85,8 +92,9 @@ together the instant a breach opens). Their methods map onto the weakness:
 ## Open
 *(invent freely here — these are not yet locked)*
 - Whether the [[The-Listeners]] ever graduate from a story thread to a full playable faction.
-- Names of holdout cities, the home/origin of the Scourge, named Choir-repeater classes.
-- Specific dates on the [[Timeline]].
+- Names of holdout cities, the home/origin of the Scourge. Named repeater classes are
+  [[Chorister]], [[Cantor]] (young form: [[Quaver]]) and [[Carillon]]; add no more without need.
+- Dates on the [[Timeline]] other than Zero Day and Year 12.
 - Whether the Listeners turn out to be *right*.
 
 ## Touchstones (writers' room, not in-fiction)

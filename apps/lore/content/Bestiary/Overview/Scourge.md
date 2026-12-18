@@ -74,8 +74,7 @@ groups and link back here.
   [[Wound-Hound]] (tracker/skirmisher).
 - **Elites — mutated pressure spikes:** [[Render]], [[Rot-Engine]], [[Graft-Breacher]],
   [[Sower]], [[Spore-Lung]], [[Cairn]].
-- **The Choir — relay & signal hosts:** [[Chorister]], [[Cantor]], [[Carillon]], [[Quaver]],
-  [[Aeolian]], [[Bourdon]], [[Descant]].
+- **The Choir — relay & signal hosts:** [[Chorister]], [[Cantor]], [[Carillon]], [[Quaver]].
 - **Carriers, biomass & payload:** [[Braid-Worm]], [[Gristle-Vat]], [[Spore-Casket]].
 - **Breach-bosses & objective monsters:** [[Breach-Boss]], [[Trucebreaker]],
   [[Orbital-Breach-Carrier]].

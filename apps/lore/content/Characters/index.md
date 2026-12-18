@@ -22,9 +22,7 @@ Purgers, arena burners, and breach-side infiltrators.
 
 Builders, gunners, wall specialists, and arena defenders.
 
-- [[Field-Engineer]]
 - [[Lane-Gunner]]
-- [[Wallwright]]
 - [[Warden-Bastion]]
 - [[Warden-Artillerist]]
 
@@ -49,6 +47,3 @@ Heretics and Fork practitioners. Hunted by both factions; protected by neither.
 - [[Null]]
 - [[Vess]]
 - [[Tine]]
-- [[Tell]]
-- [[Toll]]
-- [[Kel-Maren]]

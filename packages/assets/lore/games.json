@@ -56,7 +56,7 @@
       "operation": "Lane Hold",
       "line": "Wardens man a named chokepoint and refuse to let it fall — every lane held is a region the Choir can't push the horde through."
     },
-    "characterSlugs": ["field-engineer", "lane-gunner", "wallwright"],
+    "characterSlugs": ["warden-bastion", "lane-gunner"],
     "enemySlugs": ["swarm-ripper", "swarm-spitter", "breach-boss"]
   },
   {
@@ -97,7 +97,7 @@
     "factionSlug": "",
     "factionName": "The Pact vs The Scourge",
     "accent": "blood",
-    "overview": "Brawl turns the Warline front into character-scale violence: Pyre, Wardens, and Scourge champions dragged into one-on-one battlefield fights where a single duel can rally a contested lane.\n\nThe first playable version is a production-learning slice for fighting-game sprites and AI-assisted game building. It proves character select, rival assignment, readable hit timing, block pressure, KO, and rematch before the real fighting sprite sheets land.",
+    "overview": "Brawl turns the Warline front into character-scale violence: Pyre, Wardens, and Scourge champions dragged into one-on-one battlefield fights where a single duel can rally a contested lane.\n\nNothing here is sanctioned. When a lane breaks, the fight scatters into pockets, and somebody has to win each one by hand.",
     "features": [
       {
         "title": "Rival chosen by the front",

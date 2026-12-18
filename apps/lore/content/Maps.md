@@ -15,7 +15,8 @@ One war, one map, many games shooting at it from different angles. A place is th
 
 | Location | id | front | faction | breach/lane | warline region | Game(s) + in-game map name |
 |---|---|---|---|---|---|---|
-| [[Ashgate]] | `ashgate` | holdout | Wardens | — (3 lanes converge) | `ashgate` | [[Scourge-Survivors]] 'Ashgate' stage 1 · [[Deadlane]] 'Ashgate — Eastern Lane' · [[Pactfall]] 'Ashgate Arena District' |
+| [[Ashgate]] | `ashgate` | holdout | Wardens | — (3 lanes converge) | `ashgate` | [[Scourge-Survivors]] 'Ashgate' stage 1 · [[Deadlane]] 'Ashgate — Eastern Lane' |
+| [[The-Sunder]] | `the-sunder` | holdout | Neutral (Pact) | — | — | [[Pactfall]] 'The Sunder' |
 | [[The-Spire]] | `spire` | holdout | Wardens | [[The-Spire-Causeway|Spire Causeway]] | `spire` | — |
 | [[The-Pyre-Gate]] | `pyregate` | holdout | Pyre | Pyre Road | `pyregate` | — |
 | [[Ash-Reach]] | `ashreach` | holdout | Pyre | Ash Front | `ashreach` | — |

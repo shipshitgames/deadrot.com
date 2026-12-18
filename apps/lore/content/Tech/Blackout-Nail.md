@@ -65,7 +65,7 @@ Choir forever, but to make one node stop screaming long enough to be taken alive
   gets the push or escape chance the encounter was built around.
 - Requires **target ID and access**. The player still has to locate the carrier with a Fork,
   expose the right organ or line, and land the Nail under pressure.
-- Strongest against relay infrastructure: [[Chorister]] roots, [[Bourdon]] throat-wall veins,
+- Strongest against relay infrastructure: [[Chorister]] roots, buried relay veins,
   [[Carillon]] cables, and lane repeater pylons. Weak against ordinary swarm bodies.
 - Telegraphs severance diegetically: the toxic-green pulse snaps backward into the Nail, the
   grounding braid glows blood-hot, then the sound cuts out and the horde's formation slackens.
@@ -97,7 +97,7 @@ rust and gunmetal, heavy shadows, single object on near-black background, no neo
   [[Carillon]] pylon to black out a wave long enough to rebuild, rotate guns, or extract a
   crew from a collapsing lane.
 - [[Scourge-Survivors]] — a Pyre Purger carries two or three hand Nails into [[Perdition]];
-  one true hit on a [[Bourdon]] or breach-room repeater can make the room go feral just long
+  one true hit on a [[Chorister]] or breach-room repeater can make the room go feral just long
   enough to push deeper.
 - [[Redline]] — couriers clip Nails into ringing grid grafts at speed, severing the
   [[Carillon]] line so the next junction stops predicting the run.

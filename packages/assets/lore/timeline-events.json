@@ -54,9 +54,9 @@
     "era": "The Pact",
     "order": 6,
     "title": "The Pact Is Sworn",
-    "blurb": "After the rivalry nearly costs a holdout its walls, both sides swear the Pact: whatever the feud, humans stand together the instant a breach opens. The feud is exiled to sanctioned arenas like Ashgate's arena district — never the field.",
+    "blurb": "After the rivalry nearly costs a holdout its walls, both sides swear the Pact: whatever the feud, humans stand together the instant a breach opens. The feud is exiled to the sanctioned arena at The Sunder — never the field.",
     "tags": ["politics", "oath"],
-    "locationSlugs": ["ashgate"],
+    "locationSlugs": ["the-sunder"],
     "factionSlugs": ["the-wardens", "the-pyre"]
   },
   {

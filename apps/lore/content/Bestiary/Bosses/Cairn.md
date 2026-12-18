@@ -11,10 +11,10 @@ status: canon
 
 The [[Scourge]] does not bury its dead — it spends them again. A Cairn is what a front looks like
 after months of consumption, stacked upright and made to walk: a [[Scourge-Host-Families|Bone Titan Host]]
-built not from one conquered megafauna but from *all of them*, stripped skeletons and battlefield
-bone lashed into a single towering frame by parasite sinew. It is the locust math of [[CANON]] §2
-made into a body — every host this swarm ate on this ground, given one last use. Where a [[Render]]
-is what the Scourge makes of a soldier, a Cairn is what it makes of a graveyard.
+built from the bones of one conquered species, the [[The-Kerath|Kerath]], skeleton after stripped
+skeleton lashed into a single towering frame by parasite sinew. It is the locust math of [[CANON]] §2
+made into a body — a whole people already eaten, given one last use. Where a [[Render]]
+is what the Scourge makes of a soldier, a Cairn is what it makes of somebody else's graveyard.
 
 A [[The-Wardens|Warden]] gunner sees it before anything else in the wave: a slow grey monument
 rising out of the [[Cosmology|breach]] smoke, taller than the wall, its ribs caged around something

@@ -88,7 +88,7 @@
     "tier": "swarm",
     "tagline": "A grunt the Choir grew wings and a resonator onto, and spends like ammunition.",
     "accent": "toxic",
-    "overview": "The airborne, mobile relay class: a gaunt Rot-Infested Flesh host given grown flight membranes and a hollowed ribcage re-strung into a sounding-box. It isn't an elite — it hovers out of melee reach, spits toxic-green signal-bolts, and keeps a local pocket of swarm coordinated where no rooted node stands. Kill it and that pocket drops feral; the Scourge simply lofts another.",
+    "overview": "The young, airborne stage of a Cantor: a gaunt Rot-Infested Flesh host given grown flight membranes and a hollowed ribcage re-strung into a sounding-box. It isn't an elite — it hovers out of melee reach, spits toxic-green signal-bolts, and keeps a local pocket of swarm coordinated where no rooted node stands. Kill it and that pocket drops feral; the Scourge simply lofts another.",
     "gameplayRead": [
       "Soft-priority target — drop it and the nearby swarm goes briefly feral: tracking loosens, flanking sags.",
       "Lofted once a front matures; you won't see it in the opening push.",
@@ -152,9 +152,9 @@
     "slug": "rot-engine",
     "name": "Rot-Engine",
     "tier": "elite",
-    "tagline": "It plants its feet and melts your defenses from across the field.",
+    "tagline": "It locks its tracks and melts your defenses from across the field.",
     "accent": "toxic",
-    "overview": "The chassis of a conquered heavy machine, split at the welds and rebuilt by parasite tissue into a ranged corrosion siege unit. It walks to the edge of your range, plants, and holds — you won't stagger it, you won't knock it back. Then the bile lance opens up: a sustained jet of toxic-green corrosion from a sac fused into the engine cavity, eating through tower armor and fortification walls from a distance. It doesn't chase. It doesn't care about you. It just grinds your structures to slag until you're forced to leave cover and come to it. Often fielded with a Graft-Breacher — the Breacher opens the gap, the Rot-Engine keeps it open.",
+    "overview": "The chassis of a conquered heavy machine, split at the welds and rebuilt by parasite tissue into a ranged corrosion siege unit. It rolls to the edge of your range on ruined tracks, locks down, and holds — you won't stagger it, you won't knock it back. Then the bile lance opens up: a sustained jet of toxic-green corrosion from a sac fused into the engine cavity, eating through tower armor and fortification walls from a distance. It doesn't chase. It doesn't care about you. It just grinds your structures to slag until you're forced to leave cover and come to it. Often fielded with a Graft-Breacher — the Breacher opens the gap, the Rot-Engine keeps it open.",
     "gameplayRead": [
       "Plants at the edge of your tower line and holds; near-impossible to stagger or knock back.",
       "The bile lance corrodes armor and walls from standoff range — artillery, not a charger.",

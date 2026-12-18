@@ -2,15 +2,15 @@
   "version": 1,
   "generatedBy": "packages/assets/scripts/generate-lore-art-map.mjs",
   "summary": {
-    "entries": 29,
+    "entries": 27,
     "locked": 2,
     "runtimeLinked": 6,
-    "inProgress": 20,
+    "inProgress": 18,
     "drafted": 0,
     "missing": 1,
-    "catalogLinked": 25,
+    "catalogLinked": 23,
     "runtimeManifestLinked": 10,
-    "packageLinked": 26,
+    "packageLinked": 24,
     "hasMasters": 15,
     "hasSources": 15
   },
@@ -1491,66 +1491,6 @@
     },
     {
       "type": "character",
-      "slug": "field-engineer",
-      "name": "Field Engineer",
-      "notePath": "Characters/Wardens/Field-Engineer.md",
-      "appearsIn": [
-        "deadlane"
-      ],
-      "spriteBase": "portrait-field-engineer",
-      "catalogEntities": [
-        "warden-field-engineer"
-      ],
-      "catalog": {
-        "expected": 1,
-        "existing": 1,
-        "missing": 0,
-        "variants": [
-          {
-            "entityId": "warden-field-engineer",
-            "game": "deadlane",
-            "path": "entities/warden-field-engineer/deadlane.webp",
-            "exists": true
-          }
-        ]
-      },
-      "runtime": {
-        "existing": 0,
-        "generated": 0,
-        "records": []
-      },
-      "packageAssets": {
-        "count": 2,
-        "paths": [
-          "packages/assets/entities/warden-field-engineer/deadlane.webp",
-          "packages/assets/entities/warden-field-engineer/pactfall.webp"
-        ]
-      },
-      "previews": {
-        "count": 1,
-        "paths": [
-          "packages/assets/lore/asset-status/previews/characters/field-engineer.webp"
-        ]
-      },
-      "masters": {
-        "count": 0,
-        "paths": []
-      },
-      "sources": {
-        "count": 0,
-        "paths": []
-      },
-      "manual": {
-        "note": "Field-Engineer",
-        "good": "Review",
-        "locked": "No",
-        "source": "`packages/assets/entities/warden-field-engineer/deadlane.webp`",
-        "nextAction": "Replace catalog plate with final Deadlane camera render."
-      },
-      "status": "in-progress"
-    },
-    {
-      "type": "character",
       "slug": "lane-gunner",
       "name": "Lane Gunner",
       "notePath": "Characters/Wardens/Lane-Gunner.md",
@@ -2258,66 +2198,6 @@
     },
     {
       "type": "character",
-      "slug": "wallwright",
-      "name": "Wallwright",
-      "notePath": "Characters/Wardens/Wallwright.md",
-      "appearsIn": [
-        "deadlane"
-      ],
-      "spriteBase": "portrait-wallwright",
-      "catalogEntities": [
-        "warden-wallwright"
-      ],
-      "catalog": {
-        "expected": 1,
-        "existing": 1,
-        "missing": 0,
-        "variants": [
-          {
-            "entityId": "warden-wallwright",
-            "game": "deadlane",
-            "path": "entities/warden-wallwright/deadlane.webp",
-            "exists": true
-          }
-        ]
-      },
-      "runtime": {
-        "existing": 0,
-        "generated": 0,
-        "records": []
-      },
-      "packageAssets": {
-        "count": 2,
-        "paths": [
-          "packages/assets/entities/warden-wallwright/deadlane.webp",
-          "packages/assets/entities/warden-wallwright/pactfall.webp"
-        ]
-      },
-      "previews": {
-        "count": 1,
-        "paths": [
-          "packages/assets/lore/asset-status/previews/characters/wallwright.webp"
-        ]
-      },
-      "masters": {
-        "count": 0,
-        "paths": []
-      },
-      "sources": {
-        "count": 0,
-        "paths": []
-      },
-      "manual": {
-        "note": "Wallwright",
-        "good": "Review",
-        "locked": "No",
-        "source": "`packages/assets/entities/warden-wallwright/deadlane.webp`",
-        "nextAction": "Replace catalog plate with final Deadlane camera render."
-      },
-      "status": "in-progress"
-    },
-    {
-      "type": "character",
       "slug": "warden-artillerist",
       "name": "Warden Artillerist",
       "notePath": "Characters/Wardens/Warden-Artillerist.md",
@@ -2381,6 +2261,7 @@
       "name": "Warden Bastion",
       "notePath": "Characters/Wardens/Warden-Bastion.md",
       "appearsIn": [
+        "deadlane",
         "pactfall"
       ],
       "spriteBase": "portrait-warden-bastion",
@@ -2388,10 +2269,16 @@
         "warden-bastion"
       ],
       "catalog": {
-        "expected": 1,
+        "expected": 2,
         "existing": 1,
-        "missing": 0,
+        "missing": 1,
         "variants": [
+          {
+            "entityId": "warden-bastion",
+            "game": "deadlane",
+            "path": null,
+            "exists": false
+          },
           {
             "entityId": "warden-bastion",
             "game": "pactfall",

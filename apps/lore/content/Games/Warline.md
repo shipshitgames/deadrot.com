@@ -10,7 +10,7 @@ status: playable prototype
 
 Warline is not another isolated arcade pillar. It is the strategic layer that makes the other
 games matter to the same war: [[Scourge-Survivors]] purges breaches, [[Deadlane]] holds lanes,
-[[Pactfall]] contests territory, [[Brawl]] settles grudges in sanctioned arenas, [[Starblight]]
+[[Pactfall]] contests territory, [[Brawl]] decides what happens in the pockets where a lane has broken, [[Starblight]]
 intercepts orbit, [[Redline]] runs logistics, and [[Rothulk]] sabotages breach-hearts from
 inside the nest.
 

@@ -10,15 +10,15 @@ Generated coverage board for lore entries and their package-owned generated art.
 
 ## Summary
 
-- Entries: 29
+- Entries: 27
 - Locked: 2
 - Runtime linked: 6
-- In progress: 20
+- In progress: 18
 - Drafted only: 0
 - Missing: 1
-- Catalog-linked: 25
+- Catalog-linked: 23
 - Runtime manifest-linked: 10
-- Package asset-linked: 26
+- Package asset-linked: 24
 - Has masters: 15
 - Has generated sources: 15
 
@@ -40,7 +40,6 @@ Generated coverage board for lore entries and their package-owned generated art.
 | [[Trucebreaker|Trucebreaker]] | bestiary | in-progress | pactfall | 1/1 | 0 | 1 | 3 | 3 | No | Replace with final Pactfall boss render. |
 | [[Wound-Hound|Wound-Hound]] | bestiary | in-progress | scourge-survivors, deadlane, redline | none | 3 | 0 | 0 | 0 | - | - |
 | [[Bulwark|Bulwark]] | character | runtime-linked | scourge-survivors | 1/1 | 3 | 2 | 2 | 3 | No | Preserve the production turnaround; author animation separately. |
-| [[Field-Engineer|Field Engineer]] | character | in-progress | deadlane | 1/1 | 0 | 2 | 0 | 0 | No | Replace catalog plate with final Deadlane camera render. |
 | [[Lane-Gunner|Lane Gunner]] | character | in-progress | deadlane | 1/1 | 0 | 2 | 1 | 1 | No | Replace catalog plate with final Deadlane camera render. |
 | [[Patch|Patch]] | character | runtime-linked | scourge-survivors | 1/1 | 3 | 2 | 2 | 3 | No | Preserve the production turnaround; author animation separately. |
 | [[Pyre-Cauterizer|Pyre Cauterizer]] | character | in-progress | pactfall | 1/1 | 0 | 1 | 0 | 0 | No | Replace catalog plate with final Pactfall arena render. |
@@ -50,9 +49,8 @@ Generated coverage board for lore entries and their package-owned generated art.
 | [[Pyre-Saboteur|Pyre Saboteur]] | character | in-progress | rothulk | 1/1 | 0 | 1 | 0 | 0 | No | Add shared catalog/runtime render. |
 | [[Ranger|Ranger]] | character | runtime-linked | scourge-survivors | 1/1 | 3 | 2 | 2 | 3 | No | Preserve the production turnaround; author animation separately. |
 | [[Vector|Vector]] | character | runtime-linked | scourge-survivors | 1/1 | 3 | 2 | 2 | 3 | No | Preserve the production turnaround; author animation separately. |
-| [[Wallwright|Wallwright]] | character | in-progress | deadlane | 1/1 | 0 | 2 | 0 | 0 | No | Replace catalog plate with final Deadlane camera render. |
 | [[Warden-Artillerist|Warden Artillerist]] | character | in-progress | pactfall | 1/1 | 0 | 1 | 0 | 0 | No | Replace catalog plate with final Pactfall arena render. |
-| [[Warden-Bastion|Warden Bastion]] | character | in-progress | pactfall | 1/1 | 0 | 1 | 1 | 1 | No | Replace catalog plate with final Pactfall arena render. |
+| [[Warden-Bastion|Warden Bastion]] | character | in-progress | deadlane, pactfall | 1/2 | 0 | 1 | 1 | 1 | No | Replace catalog plate with final Pactfall arena render. |
 | [[Warden-Courier|Warden Courier]] | character | in-progress | redline | 1/1 | 0 | 1 | 0 | 0 | No | Add shared catalog/runtime render. |
 | [[Warden-Defense-Pilot|Warden Defense Pilot]] | character | in-progress | starblight | 1/1 | 0 | 1 | 0 | 0 | No | Decide whether this is pilot portrait, cockpit sprite, or both. |
 
@@ -258,20 +256,6 @@ Generated coverage board for lore entries and their package-owned generated art.
 - Master paths: `packages/assets/masters/art/characters/v01/bulwark-master-v01.png`<br>`packages/assets/masters/ui/scourge-survivors-v01/bulwark.png`
 - Generated source paths: `packages/assets/sources/generated/2026-06-16/lore/characters/master-candidates/bulwark-master-v01.png`<br>`packages/assets/sources/generated/2026-07-21/scourge-survivors/players/pyre/bulwark-turnaround-source.png`<br>`packages/assets/sources/generated/2026-12-16/games/scourge-survivors/identity/bulwark-source.png`
 
-### Field Engineer
-
-- Type: character
-- Status: in-progress
-- Note: `Characters/Wardens/Field-Engineer.md`
-- Sprite base: `portrait-field-engineer`
-- Catalog entities: `warden-field-engineer`
-- Catalog variants: 1/1
-- Runtime records: 0
-- Package asset paths: `packages/assets/entities/warden-field-engineer/deadlane.webp`<br>`packages/assets/entities/warden-field-engineer/pactfall.webp`
-- Preview paths: `packages/assets/lore/asset-status/previews/characters/field-engineer.webp`
-- Master paths: -
-- Generated source paths: -
-
 ### Lane Gunner
 
 - Type: character
@@ -398,20 +382,6 @@ Generated coverage board for lore entries and their package-owned generated art.
 - Master paths: `packages/assets/masters/art/characters/v01/vector-master-v01.png`<br>`packages/assets/masters/ui/scourge-survivors-v01/vector.png`
 - Generated source paths: `packages/assets/sources/generated/2026-06-16/lore/characters/master-candidates/vector-master-v01.png`<br>`packages/assets/sources/generated/2026-07-21/scourge-survivors/players/pyre/vector-turnaround-source.png`<br>`packages/assets/sources/generated/2026-12-16/games/scourge-survivors/identity/vector-source.png`
 
-### Wallwright
-
-- Type: character
-- Status: in-progress
-- Note: `Characters/Wardens/Wallwright.md`
-- Sprite base: `portrait-wallwright`
-- Catalog entities: `warden-wallwright`
-- Catalog variants: 1/1
-- Runtime records: 0
-- Package asset paths: `packages/assets/entities/warden-wallwright/deadlane.webp`<br>`packages/assets/entities/warden-wallwright/pactfall.webp`
-- Preview paths: `packages/assets/lore/asset-status/previews/characters/wallwright.webp`
-- Master paths: -
-- Generated source paths: -
-
 ### Warden Artillerist
 
 - Type: character
@@ -433,7 +403,7 @@ Generated coverage board for lore entries and their package-owned generated art.
 - Note: `Characters/Wardens/Warden-Bastion.md`
 - Sprite base: `portrait-warden-bastion`
 - Catalog entities: `warden-bastion`
-- Catalog variants: 1/1
+- Catalog variants: 1/2
 - Runtime records: 0
 - Package asset paths: `packages/assets/entities/warden-bastion/pactfall.webp`
 - Preview paths: `packages/assets/lore/asset-status/previews/characters/warden-bastion.webp`

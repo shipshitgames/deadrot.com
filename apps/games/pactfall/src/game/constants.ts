@@ -23,10 +23,10 @@ export const CONSTANTS = {
   maxDelta: 1 / 30, // clamp the delta so a tab-out doesn't teleport entities
 
   // Arena (a single lane running along +Z, centered on the origin)
-  // Canon: the sanctioned Pyre–Warden duels happen in Ashgate's arena district.
+  // Canon: the sanctioned Pyre–Warden duels happen at The Sunder.
   arena: {
-    name: "Ashgate Arena District",
-    loreId: "ashgate",
+    name: "The Sunder",
+    loreId: "the-sunder",
     front: "holdout",
     length: 64, // along Z
     width: 14, // along X

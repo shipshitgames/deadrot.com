@@ -93,7 +93,7 @@ Avoid generic rounded SaaS rectangles unless the element is purely invisible lay
 
 - Master custody: `packages/assets/masters/art/lore-comic-v01/human-master-lineup-comic-v01.png`
 - Published source: `packages/assets/sources/generated/2026-06-17/lore/comic-v01/human-master-lineup-comic-v01.png`
-- Coverage: [[Bulwark]], [[Ranger]], [[Patch]], [[Vector]], [[Pyre-Cauterizer]], [[Pyre-Saboteur]], [[Pyre-Duelist]], [[Warden-Bastion]], [[Lane-Gunner]], [[Field-Engineer]], [[Wallwright]], and [[Warden-Artillerist]].
+- Coverage: [[Bulwark]], [[Ranger]], [[Patch]], [[Vector]], [[Pyre-Cauterizer]], [[Pyre-Saboteur]], [[Pyre-Duelist]], [[Warden-Bastion]], [[Lane-Gunner]], Field Engineer, Wallwright, and [[Warden-Artillerist]].
 
 ### UI / Codex Page
 

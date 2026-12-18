@@ -6,35 +6,31 @@ status: canon
 ---
 # Vess
 
-**At a glance:** former [[The-Wardens|Warden]] Fork-operator and the founding voice of [[The-Listeners]] · the first to transcribe the [[CANON|Choir]] as *pattern* rather than location · named the practice **the Interval** · author of the sealed Choir ledger · alive, hunted, last confirmed past [[The-Switchback]] · appears in [[War-for-the-Lanes]] / [[Deadlane]] mission thread.
+**At a glance:** former [[The-Wardens|Warden]] Fork operator and [[The-Listeners|Listener]] voice · transcribed the [[CANON|Choir]] as pattern and named **the Interval** · author of the 212-page Choir ledger · belief: it is language, and it can be answered · alive, hunted, last confirmed past [[The-Switchback]] · appears in [[War-for-the-Lanes]] / [[Deadlane]].
 
-The Wardens never meant to make a heretic. They meant to make a better Fork operator.
+The [[The-Wardens|Wardens]] never meant to make a heretic. They meant to keep a good Fork operator on the wall.
 
-Fourteen rotations, three years, the same handed-down rig with a hairline crack in the left tine that nobody fixed because Vess swore the imperfection helped them range a [[CANON|Choir Node]] from further out. The data they handed in was clean, annotated, and on time. Every rotation. Six hours on the signal, two weeks off, back on again — the [[Tuning-Fork|rotation discipline]] held, because Vess handed it in, and the Wardens used it, and the lanes the data pointed at stayed quiet or turned into battles that were won. You do not take a [[Tuning-Fork|Fork]] off the wall when it works. You rotate the operator, watch for the signs, and rotate them back when the two weeks are up and they still look like themselves.
+For three years and fourteen rotations, Vess worked the same handed-down [[Tuning-Fork]] with a hairline crack in the left tine. Nobody repaired it because Vess swore the flaw let them range a repeater from further out. They obeyed the rotation limit to the hour: six hours on the signal, two weeks off, then back to the post. Their range logs came in clean, neat, and on time, and the lanes they ranged held. A Warden commander does not pull a working operator off a wall.
 
-The sign the Wardens missed is the one the protocol was not written to catch. Not the bleeding, not the sleeplessness, not the borrowed voices — those it knows. The sign it missed was that Vess came back from each rotation *interested*. Not destabilized. Not damaged. Interested, the way an analyst is interested: writing things down after the shift, cross-referencing the previous sessions, asking for access to the archive logs of operators who had held this sector's signal before them. The Wardens gave it, because what are you going to do, deny a clean operator access to historical targeting data?
+The protocol watched for ear bleeds, sleeplessness, and borrowed speech. It had no box for curiosity. Vess came off every shift calm and alert, writing notes after hours and pulling old archive logs from previous operators on that sector. The clerks handed the files over without a second thought.
 
-The ledger behind the targeting data is two hundred and twelve pages.
+Behind the official range sheets sat a private ledger of two hundred and twelve pages. It logged spacing, call-and-response rhythm, and the changes a carrier made when it passed around a wall. A [[Tuning-Fork]] only listens; it never sends. Even so, Vess wrote on page one that a signal repeating with variation is a language, and a language can be answered. Everybody on the line knows the Scourge replays voices; nobody has proved a person is left. Vess read the same evidence and bet their life on the other side of that doubt. They kept the ledger in a kit bag instead of the archive, which is the only reason they walked out alive.
 
-Not location. Not bearing, not radius estimate, not node classification. Pattern: spacing, repetition, call and response, the things a signal does when it is not broadcasting *at* you but *past* you. The [[CANON|Choir]]'s hive radius is a signal ([[CANON]] §5–6), and a signal, Vess wrote on page one, is a language the moment it repeats with variation. They did not write this in the official record. They wrote it in a separate log, and the log went into a kit bag, and the kit bag did not make it to any Warden archive, and that is the only reason Vess is still breathing.
+The Warden tribunal opened over the missing log and turned into an argument over what sat inside it. When the panel asked what the signal carried, Vess read from the pages. The room went dead quiet, a silence omitted from the official transcript and preserved only in four personal logs that were later burned. [[The-Pyre]] demanded a second hearing, and Vess gave the same answer both times: the Fork caught a carrier, they logged every beat of it, and the pattern was asking back.
 
-The tribunal was about the missing log. The testimony was about what was in it. The tribunal asked what the signal said; Vess told them. The room went quiet in a way that is not in the official record but is in four personal logs that have since been burned. The [[The-Pyre|Pyre]]'s terms for the second hearing were not about recanting. The answer was the same both times: *the Fork found a carrier. I ran it back. This is what ran along it.*
+Vess did not invent [[The-Quiet-Rooms]]; they adopted [[Tine]]'s containment rules so they could keep listening without triggering a breach. What Vess gave the heresy was a name for the quiet beat between one Choir transmission and the next, the pause where a repeater drops its carrier and the Fork goes still before the signal returns: **the Interval**. Listener cells that have never met Vess still call a session running an Interval.
 
-No one in the heresy calls them the founder. Vess does not call anything. What they did was name the gap between a Fork's last pulse and the [[CANON|Choir]]'s reply — the moment when the signal is neither ranging nor silent, and something moves through it — **the Interval**. The name spread before the face did. A crew who has never met Vess and is not certain they are alive may still call a [[The-Quiet-Rooms|Quiet Room]] session *running an Interval*, and know exactly what that means: the gap, the listening, the not-yet-answered question.
-
-The Quiet Room protocol as it exists — the sever-first rule, the no-host-budget discipline, the burn authority requirement — was largely worked out by Vess across two years of sessions that did not kill anyone and three that did. The difference was a set of rules ([[The-Quiet-Rooms|Room Rules]]) that are now the only thing keeping the heresy from being a cause of local breaches rather than a study of them.
-
-Nobody has asked whether Vess hears the [[CANON|Choir]] without the Fork. The people who should ask are hunting them. The people who know them do not ask, because they have seen the expression Vess wears in a Quiet Room when the node pulses — attentive, not afraid, not distant — and they have decided there are some questions the protocol does not cover.
+By Year 12, both factions hunt them on eighteen-month-old sightings past [[The-Switchback]]. Even [[The-Hush]] bars its gates to them. The people who still meet Vess in a Quiet Room never ask whether they hear the Choir without the Fork. They see how attentive Vess looks when a severed node pulses, and they leave the question unasked.
 
 ## Role
 
-- **Allegiance:** [[The-Listeners]] — founding practitioner. Not a cell commander; not running anything. The doctrine's origin and the Listener most-wanted list's first name.
-- **Function:** pattern-analysis and Choir transcription. In the field: Fork-reads, Quiet Room protocol consult, the one person the heresy's cells write to when a session produces something they cannot classify. Author of the sealed ledger the [[The-Wardens|Wardens]] have under a tribunal hold and the [[The-Pyre|Pyre]] have on a burn order and neither has actually found.
-- **Fate:** alive, moving, last confirmed past [[The-Switchback]]. [[The-Hush]] will not take them; the reason is exactly what you think. Both orders are working from eighteen-month-old position data. Neither has current.
+- **Allegiance:** [[The-Listeners]] — practitioner and pattern analyst, not a cell commander.
+- **Function:** Choir transcription and Interval analysis; author of the 212-page ledger wanted under a Warden tribunal hold and a Pyre burn order.
+- **Fate:** alive, moving, last confirmed past [[The-Switchback]].
 
 ## The Interval — the practice's name
 
-The gap between a Fork's last pulse and the Choir's reply — the moment of not-ranging, not-silent — was always there. Vess named it, and the name made it into something a crew could tell each other to find. *Run the Interval.* Keep the severed node alive, hold the dead air past the radius edge, listen into the silence the signal leaves. What the silence contains is the open question; that it contains *something* is what the two hundred and twelve pages argue. Whether Vess is right is a question neither the Pyre nor the Wardens have found a way to ask without answering it first with fire.
+The beat between one Choir transmission and the next, when the carrier drops and the Fork falls quiet before the signal returns, was always there. Vess named it so crews could measure it. Keep a severed node alive inside a [[The-Quiet-Rooms|Quiet Room]], hold dead air past the radius edge, and log the pause. Whether that pause holds an answerable language or simple swarm math remains unproven.
 
 ## Gameplay Read
 
@@ -47,15 +43,15 @@ The gap between a Fork's last pulse and the Choir's reply — the moment of not-
 - Warden-cut field armor, worn too long without a logistics tail: ID tabs removed and the slots left bare, faction marking scorched off the shoulder plate and not replaced. A [[Tuning-Fork]] still clipped to the chest where a Warden wears rank. It is not ceremonial. It works.
 - Carries the ledger in a waterproofed case patched twice — once with Pyre field tape (blood-red, obvious) and once with a scrap of Warden rating-plate (gunmetal, bolted). The two colors do not match and Vess has not fixed it.
 - Scar at the left ear, lower helix: a Fork coupling ran hot on a long session and was not rotated off in time. It is not the only reason that ear is sometimes wrong about distances. The other reason is not documented.
-- No Pyre-red, no Warden-grey as faction marks. The only saturated color on them is the toxic-green node glow in the Fork's throat — [[CANON|Scourge]] color held in a human hand — which is the whole picture, one way or another.
+- No Pyre-red, no Warden-grey as faction marks. The only saturated color on them is toxic-green spill from a severed node, caught on the Fork's tines — [[CANON|Scourge]] light on a human tool — which is the whole picture, one way or another.
 
 ## Appears In
 
 - [[War-for-the-Lanes]] — the primary thread; a Listener-connected mission chain built around the ledger: find it, protect it, burn it, or use what it says. [[The-Pyre|Pyre]], [[The-Wardens|Warden]], and Listener interests collide over an analysis that may be the most dangerous document the Resistance has produced.
 - [[Deadlane]] — [[The-Wardens|Warden]] signals officers who have read the tribunal testimony transcript use Interval notation, quietly, to predict [[Cantor]] re-routes and [[Carillon]] segmentation. They do not call it that in any report. They do not name the source. The lanes are quieter for it.
-- [[The-Listeners]] — founding voice of the doctrine; the name behind the Interval practice; the reason both standing orders exist and neither has been executed.
-- [[The-Quiet-Rooms]] — the Room Rules as practiced are derived from Vess's session records. Every crew that braces a door, strips a node host, and sets a burn authority inward is running a protocol someone worked out of the failures that cost them three sessions' worth of people.
+- [[The-Listeners]] — major voice of the doctrine; the name behind the Interval practice; the reason both standing orders exist and neither has been executed.
+- [[The-Quiet-Rooms]] — Vess runs Interval sessions inside rooms built on [[Tine]]'s Room Rules, pushing past passive timing into attempts to read grammar in the pause.
 
 ## See Also
 
-- [[The-Listeners]] — the heresy they named · [[The-Quiet-Rooms]] — the containment practice they designed · [[Tuning-Fork]] — the tool they refused to stop using · [[CANON]] §1 — the Scourge as a survival-driven optimizer; the locked fact the Interval argues is a key · [[CANON]] §5 — the Choir as the connection, not a general · [[CANON]] §6 — isolation and the radius; the structural weakness the ledger maps · [[CANON]] §8 — the AI-alignment question made human · [[The-Pact]] — why Vess has survived: useful intel during an open breach, hunted after · [[The-Switchback]] — last known position · [[Deadlane]] — where signals officers use the doctrine without naming it
+- [[The-Listeners]] · [[The-Quiet-Rooms]] · [[Tine]] · [[Tuning-Fork]] · [[CANON]] §1, §5–6, §8 · [[The-Pact]] · [[The-Switchback]] · [[Deadlane]]

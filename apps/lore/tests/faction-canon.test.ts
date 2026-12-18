@@ -43,9 +43,7 @@ const wardenCrossLinks = [
   "Warden-Artillerist",
   "Warden-Courier",
   "Warden-Defense-Pilot",
-  "Field-Engineer",
   "Lane-Gunner",
-  "Wallwright",
 ];
 
 function readContent(filePath: string): string {

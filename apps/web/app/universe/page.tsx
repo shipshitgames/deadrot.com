@@ -99,9 +99,7 @@ export default function UniversePage() {
           <h2 className="mt-3 font-display text-4xl font-bold uppercase tracking-tight text-bone sm:text-5xl">
             The Heroes
           </h2>
-          <p className="mt-3 max-w-2xl text-ash">
-            The ones who hold the lanes. Every operator a sprite forged on stream.
-          </p>
+          <p className="mt-3 max-w-2xl text-ash">The ones who hold the lanes, and what it costs them.</p>
           <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
             {characters.map((c) => (
               <EntityCard

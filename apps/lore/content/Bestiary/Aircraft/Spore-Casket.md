@@ -17,7 +17,7 @@ It is not a breach. It is not a singer. It is not a clever little ship pretendin
 
 It is a delivery body.
 
-The [[Scourge]] grows Spore-Caskets out of whatever orbit gives it: spent escape pods, missile casings, broken drone shells, sealed cargo coffins, frozen casualties, and sloughed breach tissue packed tight around mycelial host-slurry. While the [[CANON|Choir]] reaches it through a [[Descant]] or carrier column, the casket drifts with ugly purpose. It slides into intercept lanes, hides inside debris, and waits until a pilot, shield line, or falling transport comes close enough to matter. Sever the column and the casket goes feral with everything else. It still drifts. It still bursts. It only stops leading the target.
+The [[Scourge]] grows Spore-Caskets out of whatever orbit gives it: spent escape pods, missile casings, broken drone shells, sealed cargo coffins, frozen casualties, and sloughed breach tissue packed tight around mycelial host-slurry. While the [[CANON|Choir]] reaches it through a carrier column, the casket drifts with ugly purpose. It slides into intercept lanes, hides inside debris, and waits until a pilot, shield line, or falling transport comes close enough to matter. Sever the column and the casket goes feral with everything else. It still drifts. It still bursts. It only stops leading the target.
 
 That is the Skyhook's arithmetic: every casket killed high is one nest that does not get the chance to become ground work.
 
@@ -27,7 +27,7 @@ The [[The-Pyre|Pyre]] burn them on sight. The [[The-Wardens|Wardens]] mark field
 
 ## Behaviour
 
-- **Drifts as payload, not command.** A Spore-Casket carries host seed, spore acid, and parasite hooks. It does not extend the Choir, relay orders, or keep other Scourge coordinated. A nearby [[Descant]] or [[Orbital-Breach-Carrier]] may guide it; the casket itself is not a node.
+- **Drifts as payload, not command.** A Spore-Casket carries host seed, spore acid, and parasite hooks. It does not extend the Choir, relay orders, or keep other Scourge coordinated. A nearby [[Orbital-Breach-Carrier]] may guide it; the casket itself is not a node.
 - **Hides in orbital clutter.** It masks inside wreckage, dead pods, spent munitions, and frozen debris around [[The-Skyhook]]. Connected caskets lead targets and pressure flight lanes; severed caskets coast on instinct and proximity.
 - **Bursts on closeness or damage.** If a ship crosses its kill bubble, the casket blossoms into hull shards and spore slurry. Shooting it too late can still spread the cloud across the fighter's path.
 - **Seeds surfaces, not portals.** Anything the burst touches can become contaminated host matter: shield panels, fuel lines, station skin, cargo hulls, or falling debris. That is physical infection consistent with [[CANON]], not a mystical rift.
@@ -39,7 +39,7 @@ The [[The-Pyre|Pyre]] burn them on sight. The [[The-Wardens|Wardens]] mark field
 - A **medium orbital hazard** for [[Starblight]]: slower than a [[Scourge-Fighter]], smaller than a boss, dangerous because its death space matters.
 - Telegraph: a cold tumbling silhouette, then a toxic-green pulse through cracked hull ribs, then petal plates opening before the burst.
 - Counter-play is timing and vector control: detonate it at range, shove it into other Scourge, burn the cloud before it crosses the player, or prioritize falling caskets before they leave the screen toward the ground war.
-- Differentiation: unlike [[Descant]], it is not a repeater. Unlike [[Orbital-Breach-Carrier]], it is not a boss carrier. Unlike [[Spore-Lung]], it does not anchor and breathe a room full of fog. It is a one-use coffin of host matter in the sky.
+- Differentiation: it is not a repeater. Unlike [[Orbital-Breach-Carrier]], it is not a boss carrier. Unlike [[Spore-Lung]], it does not anchor and breathe a room full of fog. It is a one-use coffin of host matter in the sky.
 
 ## Visual Motifs
 
@@ -63,5 +63,5 @@ Scourge orbital spore mine, voidship host grown from a rusted escape pod and mis
 
 ## Appears In
 
-- [[Starblight]] - the living mine field around carriers and [[Descant]] screens; pilots clear caskets at range before a burst contaminates the Skyhook or blocks a firing vector. In the [[Zero-Day]] prologue, it is one of the first quiet payloads humanity mistakes for dead wreckage.
+- [[Starblight]] - the living mine field around carriers and their screens; pilots clear caskets at range before a burst contaminates the Skyhook or blocks a firing vector. In the [[Zero-Day]] prologue, it is one of the first quiet payloads humanity mistakes for dead wreckage.
 - [[Warline]] - an orbital intercept result: caskets burned high reduce surface breach pressure; caskets missed become bad news for the lane reports below.

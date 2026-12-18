@@ -8,7 +8,13 @@ status: draft
 
 **At a glance:** [[The-Pyre]] Purger / balanced baseline operator · medium armor, rifle-first silhouette · average mobility, health, and damage · appears in [[Scourge-Survivors]].
 
-Baseline Pyre Purger: the balanced operator players should understand first.
+Ranger lost the top knuckle of his right index finger to frostbite on the Year 9 push up [[Ash-Reach]]. He did not ask for a replacement. He took a file to his rifle's trigger guard so his middle finger could work the pull, and he never missed a drop after that.
+
+In Year 12, he is the quietest gun in his cell. He checks his seals twice, marks his ammo by feel, and speaks only when a corridor forks. Most Purgers go down into [[Perdition]] looking for a clean death or a loud burn. Ranger wants something smaller and harder: four helmets counted through [[The-Pyre-Gate]], and four helmets counted back out. He has never seen it happen twice in a row.
+
+The cell still talks about the cold stairwell under [[Ash-Reach]], when a [[Chorister]] pinned them behind a jammed blast door. The swarm outside had learned the cadence of their reloads. Ranger wedged his rifle through the bent hinge gap and held the lane for twenty minutes with a frozen hand until [[Bulwark]] blew the locks off.
+
+What Ranger hides is what that same stairwell cost him. He carried the cell's hand [[Tuning-Fork]] jammed under his left collar the whole twenty minutes, and his left ear never came back right. He reads the Fork now by the shake in his palm, not the ring in his head. In tight corridors, he always puts [[Vector]] on his left flank. She thinks he trusts her draw. He does, and he also cannot hear a [[Swarm-Ripper]] coming from that side. Only [[Patch]] knows, and Patch keeps signing his medical slate clean.
 
 ## Role
 - Allegiance: [[The-Pyre]].
