@@ -38,7 +38,7 @@ and the breach in front of it, a Warden answers *up the line*.
   fields, ammunition, and dead-road priority. This is the rank that signs off on what the [[The-Pact]]
   calls the *extraction clock* — when to hold, when to fall back, who covers the gate.
 - **Crews and trades, not warriors.** The rank-and-file are organized by *trade*, not glory:
-  engineers who build, gunners who hold, wallwrights who seal, couriers who carry the order between
+  builders who raise and seal, gunners who hold, couriers who carry the order between
   holdouts when the lanes go dark. A Warden's worth is their function on the line.
 - **The order is sacred.** Because they coordinate by message and not by zeal, the **written order**
   — the hold order, the fall-back order, the extraction window — is treated almost as a relic. A
@@ -109,9 +109,9 @@ inside their walls when the order comes down.
   undertakers with better walls. The Wardens take it as a compliment — undertakers, at least, keep
   showing up.
 - **How they are made.** Through *trade*, not initiation. A recruit is apprenticed to a crew —
-  engineer, gunner, wallwright, courier — and earns standing by keeping their piece of the line
+  builder, gunner, courier — and earns standing by keeping their piece of the line
   alive. Rank comes from reliability under fire, not zeal. The culture rewards the gunner who never
-  moves and the [[Field-Engineer]] who gets a tower back up before the next wave, not the hero who
+  moves and the [[Warden-Bastion]] who gets a tower back up before the next wave, not the hero who
   dies well.
 - **Daily culture & rites.** Life is a duty roster: wall-watch, repair shift, drill, the reading of
   the day's orders. Their one real rite is **the order itself** — the hold order read aloud at the
@@ -148,12 +148,8 @@ The Wardens' named operators, each a different face of *hold the line*:
   deliver it intact. ([[Redline]])
 - [[Warden-Defense-Pilot]] — defensive pilot; lane defense moved into orbit, shielding the lanes
   below. ([[Starblight]])
-- [[Field-Engineer]] — baseline tower builder who turns broken ground into a defendable lane.
-  ([[Deadlane]])
 - [[Lane-Gunner]] — heavy ranged defender who plants and never moves, winning by attrition as the
   Scourge breaks itself on the line. ([[Deadlane]])
-- [[Wallwright]] — shield-and-barricade specialist who builds the last wall before a lane becomes a
-  grave. ([[Deadlane]])
 
 ## Appears in
 - [[Deadlane]] (vs the Scourge) · [[Pactfall]] (vs the Pyre) · [[Redline]] / [[Starblight]] (named

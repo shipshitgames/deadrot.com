@@ -48,7 +48,7 @@
     "factionName": "The Pyre",
     "role": "Scout Purger",
     "tagline": "Stays alive by never standing still.",
-    "accent": "toxic",
+    "accent": "hellfire",
     "overview": "A breach runner with a death wish and a sensor suite. Vector is the Pyre's fast, light scout, sent in to mark breaches and kite swarms while everyone slower tries to keep up.\n\nSlim armor over a black pressure suit, long running legs, and ember accents kept thin and quick. Speed is the build, and the build is staying alive.",
     "gameplayRead": ["Slim silhouette", "Compact SMG or carbine", "Sensor fins, grapnel, or breach-marker gear"],
     "visualMotifs": [
@@ -152,29 +152,6 @@
     "spriteBase": "portrait-pyre-interceptor-pilot"
   },
   {
-    "slug": "field-engineer",
-    "name": "Field Engineer",
-    "factionSlug": "the-wardens",
-    "factionName": "The Wardens",
-    "role": "Tower builder",
-    "tagline": "Turns broken ground into a defendable lane.",
-    "accent": "rust",
-    "overview": "Somebody has to make the line hold, and that somebody is you. The Field Engineer is the Wardens' baseline builder, a practical technician working under fire with a tower-control rig and a harness full of clamps and repairs.\n\nNo glory, no heroics. Just put the towers up, keep them firing, and make sure the lane is still there when the Scourge arrives.",
-    "gameplayRead": [
-      "Compact utility silhouette",
-      "Tower-control tablet, baton, or wrist rig",
-      "Tool harness and repair clamps"
-    ],
-    "visualMotifs": [
-      "Gunmetal work armor",
-      "Industrial yellow markings and bone stencils",
-      "Ember-lit shield hardware",
-      "Grease, scratches, weld scars, and field repairs"
-    ],
-    "appearsIn": ["deadlane"],
-    "spriteBase": "portrait-field-engineer"
-  },
-  {
     "slug": "lane-gunner",
     "name": "Lane Gunner",
     "factionSlug": "the-wardens",
@@ -196,29 +173,6 @@
     ],
     "appearsIn": ["deadlane"],
     "spriteBase": "portrait-lane-gunner"
-  },
-  {
-    "slug": "wallwright",
-    "name": "Wallwright",
-    "factionSlug": "the-wardens",
-    "factionName": "The Wardens",
-    "role": "Shield and barricade specialist",
-    "tagline": "Builds the last wall before a lane becomes a grave.",
-    "accent": "rust",
-    "overview": "When the line is about to fall, you're what's left between it and the dirt. The Wallwright is the Wardens' shield-and-barricade specialist, a builder-protector hauling heavy field hardware into the worst of it.\n\nShield emitter on the back, barricade anchors on the arms, and a slab of chest armor between the Scourge and everyone behind you. No paladins here, just a wall that fights back.",
-    "gameplayRead": [
-      "Square heavy silhouette",
-      "Shield emitter backpack",
-      "Deployable barricade anchors on arms or belt"
-    ],
-    "visualMotifs": [
-      "Slab chest armor",
-      "Gunmetal and worn steel",
-      "Industrial hazard stripes used sparingly",
-      "Ember-lit field nodes"
-    ],
-    "appearsIn": ["deadlane"],
-    "spriteBase": "portrait-wallwright"
   },
   {
     "slug": "warden-artillerist",
@@ -244,17 +198,22 @@
     "name": "Warden Bastion",
     "factionSlug": "the-wardens",
     "factionName": "The Wardens",
-    "role": "Pactfall tank support",
-    "tagline": "Turns a duel into a fortified position.",
+    "role": "Lane anchor and engineer",
+    "tagline": "Turns broken ground into a fortified position.",
     "accent": "rust",
-    "overview": "The line holds, even inside a blood-arena. The Bastion is the Wardens' arena tank and support, deploying a shield projector to turn open ground into a position your team can actually live on.\n\nHeavy but organized, square and deliberate. Where the Pyre heavy burns through, you simply refuse to give the ground back.",
-    "gameplayRead": ["Shield projector", "Square silhouette", "Heavy but organized armor geometry"],
+    "overview": "The line holds because someone built it under fire. Bastion anchors the lane with a projected shield, wires the firing towers before the siren ends, and drops the last barricade when the front buckles.\n\nHeavy but organized, square and deliberate. He is also the one with his hand on the drop-bar, deciding when the shutter closes and who is still outside.",
+    "gameplayRead": [
+      "Shield projector",
+      "Square silhouette",
+      "Heavy but organized armor geometry",
+      "Tower-control rig and deployable barricade anchors"
+    ],
     "visualMotifs": [
       "Worn gunmetal slab armor with industrial yellow",
       "Ember barrier hardware",
       "Riveted plates and utility braces"
     ],
-    "appearsIn": ["pactfall"],
+    "appearsIn": ["deadlane", "pactfall"],
     "spriteBase": "portrait-warden-bastion"
   },
   {

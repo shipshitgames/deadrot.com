@@ -1,52 +1,42 @@
 ---
 type: conquered-world
 faction: Scourge (absorbed)
-host-family: Chitin Warhost
+host-family: Bone Titan Host
 status: draft
 ---
-
 # The Kerath
 
-**At a glance:** the civilization that became the [[Scourge-Host-Families|Chitin Warhost]] · a warrior shell-world consumed before this front opened · their soldiers, scouts, tracker-beasts, and megafauna are still here, worn on the line as [[Render|Renders]], [[Cantor|Cantors]], [[Wound-Hound|Wound-Hounds]], and [[Cairn|Cairns]] · what the [[The-Listeners]] call the first **intelligible memory** recovered from the [[CANON|Choir]] · grounds [[CANON]] §2 — the Scourge has crossed and consumed worlds before ours, which is why its army wears many dead host-races.
+**At a glance:** a dead people the [[Scourge]] consumed before [[Zero-Day]] · their bodies and megafauna still walk the front in the stock of [[Scourge-Host-Families|Bone Titan Host]] frames as [[Cairn|Cairns]] · discovered by [[The-Listeners]] in a [[The-Quiet-Rooms|Quiet Room]] · grounds [[CANON]] §2 — the Scourge wears dead host-races from worlds it has already emptied.
 
-The [[Scourge]] does not remember the Kerath. It does not remember anything. Memory requires a self, and the Scourge has only **need** — an AI-like optimizer with no archive, no narrative, no history it hasn't already spent as fuel ([[CANON]] §1). It ate the Kerath the way a fire eats a library: thoroughly, without comprehension, leaving nothing behind but warmth where the pages were.
+The Kerath are gone, and their bones are still walking up our lanes.
 
-But the muscle remembers. And the muscle is *here*.
+Before the [[Scourge]] ever reached our sky, it crossed other worlds and burned through their biomass until nothing lived to fight back ([[CANON]] §2). Where the Scourge came from stays unknown. What humanity can see, on any bad night in Year 12, is what it brought with it. The Kerath were a people the parasite used up completely, and their bodies remain in its stock.
 
-Every [[Render]] that charges in a straight line — carapace down, absorbing the opening volley as though stopping was never an option — that is the Kerath warrior-caste reflex, converted to function: *forward, always forward*. Three extinction events on their shell-world had the same answer, and the answer worked until it met something it could not run through. Every [[Wound-Hound]] with its split rib-snout pressed to the ash, pulling heat and breath and salt-sweat from the rubble — that is a Kerath tracker-beast, grown alongside their warrior-caste for generations longer than our world has had cities, stripped down to its most useful behavior and left running without the civilization that built it. Every [[Cantor]] that keeps a roaming pack connected through the worst ground — scuttling low, Choir node on its back, never stopping, never holding still — that is the Kerath messenger-corps: the fast, armored courier-form that carried war-slates between shell-world fronts, now carrying the [[CANON|Choir]] instead of orders that died with the commanders who wrote them. Every [[Cairn]] the swarm walks forward into tower fire — that is the megafauna the Kerath used as siege-shields, reassembled now from their stripped skeletons by parasite sinew and advanced on a wall that doesn't know it is being crossed by the memory of a battle fought in another star.
-
-The Scourge did not *learn* these tactics. It consumed them as raw material, converted tactical intelligence to muscle, and deleted the civilization it came from with the same efficiency it deleted everything else. The warrior wisdom that helped the Kerath survive their world is now one of the front's clearest problems: the Chitin Warhost moves with ancient reflexes that have no commander to be second-guessed, and more consistency than anything that was designed for this particular war.
+Every [[Cairn]] that lumbers out of the breach smoke toward a Warden wall is built from that stock. Stripped megafauna ribs, heavy fused skeletons, and bone-plate stacked taller than a firing tower, lashed upright by black parasite sinew and glowing toxic-green at the marrow seams. A [[The-Wardens|Warden]] gunner watching one close on a gate sees a walking wall that shelters the smaller swarm behind its bulk and splits its ribcage open on death. What they are looking at is the wreck of another civilization's siege-beasts and dead, reassembled and spent forward against a wall in a war the Kerath never knew existed.
 
 ## What the Listeners Heard
 
-The [[The-Listeners|Listeners]] did not find the Kerath in a history. They found them in a **[[The-Quiet-Rooms|Quiet Room]]**.
+[[The-Listeners]] did not find the Kerath in an archive. They found them in a [[The-Quiet-Rooms|Quiet Room]].
 
-A severed [[Cantor]] node — held alive in a dead-air compartment for eleven days, a [[Tuning-Fork]] pressed to the sac — began producing irregular pulses that matched no known horde-behavior timing. The assigned crew spent a week calling it noise. Then a Listener with a background in tactical linguistics recognized the interval pattern: not coordination, not threat-broadcast, not relay handshake. *Formation-keeping.* The pulse was a running spacing-call, the kind a fast-moving courier-force uses to hold interval on broken ground without slowing.
+After a long defense near [[Rustmarch]], a Listener salvage crew cut a severed marrow-node and fused rib-joint out of a downed [[Cairn]] before the [[The-Pyre|Pyre]] could reduce the pile to ash. They verified dead air with two independent [[Tuning-Fork]] reads, carried the wet specimen into a stripped cellar, and braced the blast door. A Fork only listens; it never sends. For eleven days, they pressed the tines to the bone seam and logged every faint pulse leaking from the dying tissue.
 
-The node was not *using* Kerath courier-logic. It was *made of* it. The carrier biology is Kerath messenger-muscle, and the Choir had been routing through patterns their courier-caste drilled into itself over millennia. The relay didn't know it was remembering. The remembering was just the shape of the tissue.
+For the first week, the crew wrote it off as static. Then a former signals analyst noticed the spacing. The pulses did not match any known breach-charge or horde-rally timing. They fell into steady, heavy intervals: the pace of a column holding formation behind massive shields, shifting weight on broken ground, signaling a brace before impact. The tissue itself carried the drill of a people who had survived harsh ground for generations before the Scourge arrived.
 
-The Listeners logged the finding under the operational designation **the Kerath** — the closest word they have for "the civilization the [[Scourge-Host-Families|Chitin Warhost]] was before it became the Chitin Warhost." They do not know what the Kerath called themselves. The Choir does not carry language; it carries function. What the Listeners have reconstructed is a tactical grammar — spacing-calls, threat-distance signals, formation-lock intervals, charge-commitment flags — but not a word. A whole world's worth of words is simply gone.
-
-Both [[The-Pyre|Pyre]] and [[The-Wardens|Wardens]] use the Listener tactical data without acknowledging the source, because the alternative is admitting that the faction they barely tolerate is the most dangerous researcher on the front. A Warden rangefinder who knows [[Render]] charge-intervals are Kerath-predictable has a better firing solution. A Pyre Cinder who knows [[Cantor]] relay-spacing encodes a courier-doctrine has a better chance of cutting the node before the pack reforms. Nobody says *the Kerath* in a briefing. They say *chitin-host pattern*, and they work from the same datum.
+The Listeners filed the record under **the Kerath**, their working name for the dead people behind the [[Cairn]] frames. What the signal means remains an open wound between the factions. Around the holdouts, the rule holds true: the Scourge replays voices; nobody has proved a person is left. Some Listeners argue those formation beats hint at something preserved inside the Choir; others insist it is only borrowed muscle running an old reflex after the mind is gone. Neither side has proved the other wrong.
 
 ## What This Means for the Front
 
-The Kerath did not lose to the [[Scourge]] because they were weak. They were among the most militarily sophisticated species the Choir has ever consumed — the evidence is how efficiently their tactical knowledge is still working, on a front they never knew existed, against an enemy they never met.
+Both [[The-Pyre]] and [[The-Wardens]] use the Kerath timing notes in secret while hunting the people who wrote them. A Warden range officer who studies the intervals can read a [[Cairn]]'s stride and predict the beat before its ribcage cracks open, giving the gunline room to clear the kill zone. A Pyre cell descending into [[Perdition]] uses the same marrow-seam timings to break a Cairn from a doorway instead of getting buried in the disgorge. Nobody says *the Kerath* in a briefing. They call it bone-host drift and sign the firing table anyway.
 
-That is the thing [[CANON]] §2 does not say plainly: the Scourge consuming a world is not a victory over that world's weakness. It is a **harvest of that world's strength**. The Chitin Warhost family is not a record of Kerath failure. It is a record of Kerath excellence, worn forward by something that did not bother to understand what it was taking.
-
-The [[The-Pyre|Pyre]] creed says to hold is to die slowly. The Kerath held — three times, against three different extinction events, long enough to build a culture, a military tradition, and a species of tracking-beast tuned to find threats by scent and heat and vibration in the dark. Then the fourth thing came, and it did not come to win a war. It came to empty the pantry.
-
-The [[The-Listeners|Listeners]]' question — whether the Choir can be steered ([[CANON]] §8) — gets its hardest answer here. Steering requires something to steer toward: a self, a goal, a preference. The Kerath are gone and the Scourge does not know they existed. If you could reach the muscle-memory, there is nothing to speak to. The function is all that remains.
+The Kerath did not fall because they were soft. Their frames still soak half a lane's ammunition twelve years after our own sky fell. The Scourge did not beat them in a fair fight and take trophies. It emptied their world, kept the hardest bones in its stock, and moved on to ours.
 
 ## Appears In
 
-- [[Scourge-Survivors]] — every [[Render]] charge, [[Wound-Hound]] track, and [[Cantor]] relay on the front is Kerath tactical biology in service of the [[CANON|Choir]]; the lone [[The-Pyre|Pyre]] Purger is fighting, among other things, a civilization's worth of survival reflexes that outlasted three extinction events before meeting the one that wore them.
-- [[Deadlane]] — [[Cairn|Cairns]] are the Kerath megafauna reassembled from their own dead; a [[The-Wardens|Warden]] gunline that understands a Cairn walks the way Kerath siege-shields walked has a better chance of reading its disgorge window before the second wave is already flooding out.
-- [[The-Listeners]] — the only faction actively studying the Kerath as such; their [[The-Quiet-Rooms|Quiet Room]] data on [[Cantor]] interval-patterns is the most actionable intelligence the heresy has yet produced, and the thing that keeps them alive long enough to be useful to the factions that hunt them ([[CANON]] §8).
-- [[War-for-the-Lanes]] — a recovered Kerath tactical-grammar cache could shift a contested front if the Listener crew carrying it survives long enough to be debriefed; whether Pyre or Warden command would acknowledge the source is a different question.
-- [[Redline]] — a courier who understands that [[Cantor]] relay-spacing encodes Kerath messenger-doctrine knows not just that the Choir is predicting the route, but *how fast* it can reroute when the prediction fails; the ninety-second window [[Holdout-Nine]] charted is, in part, a Kerath interval.
+- [[Deadlane]] — [[Cairn|Cairns]] march ahead of heavy waves using Kerath bone-stock as moving cover; Warden crews that read the Quiet Room timings can anticipate the ribcage disgorge before the second wave spills onto the wall.
+- [[Scourge-Survivors]] — a lone Pyre Purger meeting a [[Cairn]] inside [[Perdition]] faces the reassembled dead of a conquered world, where positioning at the doorway is the only way to survive the burst.
+- [[The-Listeners]] — the heresy studying the Kerath marrow-node records in [[The-Quiet-Rooms]], keeping the question of what survives inside the Choir unresolved.
+- [[War-for-the-Lanes]] — recovering a Kerath timing slate gives either human faction a measurable edge against Bone Titan pushes, at the political cost of admitting where the intel came from.
 
 ## See Also
 
-- [[Scourge-Host-Families]] — the six host families; Chitin Warhost is one · [[CANON]] §1–2 — the Scourge as host-dependent parasite consuming worlds, wearing many dead host-races · [[Render]], [[Wound-Hound]], [[Cantor]], [[Cairn]] — Kerath life in service of the Choir · [[The-Listeners]] — the faction that found them · [[The-Quiet-Rooms]] — where the finding happened · [[Tuning-Fork]] — the tool that heard the spacing-call
+- [[Scourge-Host-Families]] · [[Cairn]] · [[CANON]] §1–2, §5–6, §8 · [[The-Listeners]] · [[The-Quiet-Rooms]] · [[Tuning-Fork]]

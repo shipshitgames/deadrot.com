@@ -1,66 +1,62 @@
 ---
 type: faction-detail
-faction: Wardens
-doctrine: defensive expenditure accounting
+faction: shared (Wardens / Pyre)
+doctrine: wall accounting and run sheets under The Pact
 status: canon
 ---
 # The Brace Ledger
 
-**At a glance:** [[The-Wardens|Warden]] field practice · a wall crew's live hold sheet, reserve count, break threshold, and [[The-Pact|Pact]] gate promise in one object · turns "hold the line" into measured [[CANON|Choir]] isolation instead of stubborn last stands · appears in [[Deadlane]] / [[War-for-the-Lanes]] / [[Scourge-Survivors]].
+**At a glance:** [[The-Wardens|Warden]] wall book and [[The-Pyre|Pyre]] run sheet bound on one page · records who was left outside, why, what the hold bought, the break line, the cut named, and the four closing marks · two factions that mistrust each other forced to sign the same slate under [[The-Pact]] · appears in [[Deadlane]] / [[Scourge-Survivors]] / [[War-for-the-Lanes]] / [[Pactfall]].
 
-The Wardens do not ask whether a wall can hold.
+The Brace Ledger is the book a wall commander keeps. Open any battered page in Year 12 and you see the same three columns in grease pencil: who was left outside, why the shutter dropped, and who signed the line.
 
-They ask what the hold is buying.
+[[The-Wardens]] do not ask whether a wall can hold forever. They ask what the hold is buying. Bolted beside a gate winch or a lane command post before the first tower warms, the Ledger lists the wall span, the crew, the ammunition and heat reserve, the [[Tuning-Fork]] bearings, the nearest repeater read, and the evacuation door. Every entry starts with the same Warden rule: **name the purchase**. Five minutes for a civilian convoy. One clean angle to range a [[Chorister]]. Time to wire a breaker and sever the local carrier. If a commander cannot write down what the defense is buying, the Wardens refuse to call it a hold. They call it a pile of meat waiting for the [[Scourge]] to wear.
 
-A Brace Ledger is the slate, bolted plate, or cracked field tablet fixed to a lane command post before the first tower warms. It names the wall segment, the crew, the towers tied into it, the ammunition and heat reserve, the [[Tuning-Fork|Fork]] bearings, the nearest repeater read, the evacuation door, the Pyre handoff mark, and the exact condition under which the line must stop being a wall and become a cut. If the sheet cannot say what time, silence, or severance the defense is buying, the [[The-Wardens|Wardens]] do not call it a hold. They call it a pile of bodies waiting to be used.
+Below the purchase sits the **break line**, written in red before the sirens blow. It sets the exact threshold where the crew stops fighting the wall and drops the span: wall heat, ammo count, casualty load, or a Fork ringing across the fallback path. Wardens trust the wall and the procedure too much, and the break line is where that faith turns cold. When the clock crosses red, the commander seals the gate even if human voices are still hammering on the steel. The Scourge replays voices; nobody has proved a person is left once a lane goes dark. A Warden would rather write three names in the outside column than open a clean door to a connected pack.
 
-That is the part the [[The-Pyre|Pyre]] forget when they call the Wardens cowards. A Last Manifest spends one life toward a named cut. A Brace Ledger spends a wall toward a named window. Both exist because [[CANON]] is ugly and specific: the [[Scourge]] is host-dependent, the [[CANON|Choir]] is physical connection, and humans only win locally by starving hosts or isolating repeaters. A wall that keeps the swarm dense and coordinated forever is not courage. It is a feeder trough. A wall that fragments the wave long enough to range a [[Chorister]], launch a Nail, open a gate, or get civilians behind a clean door has bought something real.
+The other half of the same page belongs to [[The-Pyre]].
 
-Every Ledger has a break line written before the first breach horn. The number changes by lane: tower reserve, wall temperature, ammunition count, casualty load, Fork confidence, Beacon clock, Pyre extraction window. The rule does not. When the wall stops buying isolation and starts offering the Scourge fresh host-mass, the crew either pulls back clean, drops the span, or burns the ground under it. Wardens hate retreat. They hate feeding the Choir more.
+Whenever a Pyre cell launches through [[The-Pyre-Gate]] to sever a repeater from the inside, they clip their run sheet onto the facing column of the Ledger. The Pyre do not ask if a Purger is willing to die; they ask what the death is meant to cut. Their half of the page names the operator, the cell, the fuel tanks drawn from [[The-Cinder-Wells]], the [[Blackout-Nail]] count, and the exact target: a repeater, a carrier cable, a host cache, or a breach organ. The Pyre burn what they fear, and outsiders call them reckless, yet a Purger who dies in a hallway without naming the cut is treated as wasted.
 
-Under [[The-Pact]], the Ledger is also a promise. If a Pyre cell is running a [[The-Last-Manifest|Last Manifest]] through the breach, the Warden side of the wall writes the door, the clock, and the last acceptable opening. If the Purger comes back breathing inside that window, the gate opens even if the lane officer hates the cell's creed. If the window closes and the Forks ring green across the carrier path, the same officer marks the door cold and collapses the route before the Choir can wear it back into the city.
+Under [[The-Pact]], neither faction gets to sign alone during a live breach. The Pyre cell writes the cut and the heat drawn; the Warden lane officer countersigns the extraction door and the clock. They do not trust each other. The Wardens think the Pyre spend lives and shared heat like water; the Pyre think the Wardens hide behind procedure until the gate shuts five seconds too early. Even so, both names go on the same page, because a Purger needs a door that opens on time and a wall crew needs a repeater dead before the swarm breaks the steel.
 
-The Ledger is not a prayer. It is not mercy. It is the Warden answer to extinction math: count what the line costs, count what the line buys, and stop before pride becomes biomass.
+Every Pyre run closes at the bottom of the sheet with one of four marks: **cut held**, **cut failed**, **operator recovered**, or **operator unverified**. The first three are ink and ash. Everyone hates **operator unverified**, because a body left unburned in Scourge ground is a host the Choir can still spend. When a Purger actually walks back through the Warden door before the break line and signs their own margin in hellfire wax, nobody makes a joke.
+
+Both sides are right about something, and both are wrong about something. The Wardens keep the city breathing by counting every brick and closing the steel on schedule; the Pyre keep the Choir bleeding by walking into the dark with fire. The Brace Ledger is the ugly proof that neither one survives without the other's signature.
 
 ## Ledger Rules
 
-- **Name the purchase.** Every Brace Ledger must state the concrete thing the hold is buying: repeater range, evacuation minutes, Pyre launch/extraction, tower rebuild time, dead-air closeout, or a clean fallback door. No abstract bravery.
-- **Map the Choir.** Fork bearings, repeater estimates, pylon reads, and dead-air edges are logged against [[CANON]] sections 5-6. The Ledger cannot promise victory; it can only name how this wall fragments the local signal.
-- **Count the reserve.** Towers, Nails, Beacon charges, heat draws, ammunition, wall anchors, med space, and crew rotations are counted before the wave hits. A Warden line can spend itself, but it must know what it is spending.
-- **Write the break line early.** The collapse, retreat, burn, or gate-seal threshold is set while the crew is still calm. No officer gets to invent heroics after the wall is already full of dead.
-- **Honor the Pact door.** During a live breach response, Pyre handoff marks and extraction clocks are part of the Ledger. The Wardens do not adopt Pyre doctrine; they keep the promised door honest until the Choir makes it unsafe.
-- **Close the carriers.** After the hold, the Ledger is not complete until the crew runs [[The-Dead-Air-Liturgy]]: wires counted, corpses cleared, blood sealed, warm machines isolated, and any route that could carry the Choir marked dead or rebuilt clean.
+- **Name the purchase.** The Warden half must state what the hold is buying: repeater range, evacuation minutes, tower rebuild time, or a Pyre extraction window.
+- **Write the break line early.** The gate-seal or collapse threshold is set before the wave hits. No officer invents heroics once the steel is hot.
+- **Name the cut.** The Pyre half must name the physical target to sever or starve, plus every tank and charge drawn from [[The-Cinder-Wells]].
+- **Countersign the door.** During a live breach under [[The-Pact]], the Warden officer signs the extraction clock and holds the door open until the break line or a compromised carrier closes it.
+- **Close the sheet.** Every Pyre run ends in one of four marks: `cut held`, `cut failed`, `operator recovered`, or `operator unverified`.
+- **Close the carriers.** After the wave, the wall crew runs [[The-Dead-Air-Liturgy]] to clear corpses, seal blood, and verify dead air before closing the book.
 
 ## Gameplay Read
 
-- A **mission contract and pressure meter** for [[Deadlane]]: what the wall is defending, which repeater must be ranged, when to spend tower reserve, and when the correct play is to drop a span instead of holding it one wave too long.
-- A **Warline operation receipt**: a successful defense shifts the front because the Ledger bought something legible - five evacuation minutes, one severed lane pocket, one Pyre extraction, one clean fallback - not because a wall magically solved the war.
-- A **Pact tension hook** for [[Scourge-Survivors]] and [[Pactfall]]: grudges can start over a gate opened late, a Pyre cell marked unverified, a Warden officer accused of sealing too soon, or a heat draw that left another wall thin.
-- Failure is visible and procedural: a crossed-out Fork bearing, a break line ignored, a carrier path left green, a wall held after it became host supply, or a gate opened into a connected route.
+- A **mission contract and pressure meter** for [[Deadlane]]: what the wall is buying, how much reserve remains, and when to drop a span before the break line fails.
+- A **run sheet and extraction contract** for [[Scourge-Survivors]]: the target named at [[The-Pyre-Gate]], the heat spent, and whether the Warden door stays open long enough to walk back out.
+- A **Pact tension hook** for [[Pactfall]] and [[War-for-the-Lanes]]: grudges ignite over a gate sealed early, a countersign disputed, or a cell marked `operator unverified`.
 
 ## Visual / Prop Brief
 
-- A battered Warden wall slate, not a clean command tablet: gunmetal frame, bone-white ceramic inserts, grease-pencil grids, riveted tower tags, red break-line marks, and ash-stained clock notches.
-- The silhouette is practical and bolted down. It hangs beside a tower controller, gate winch, or firing step where a crew can slap new counts onto it under smoke.
-- Colors stay in [[Style-Bible]] discipline: gunmetal, bone, ash, blood-red strike marks, rust, and hellfire heat stamps. Toxic-green appears only as Scourge signal bleed on a failed carrier or active Fork mark.
-- Used variants should show the truth of the wall: cracked corners, thumb-worn tower tags, dried blood wiped across a reserve count, burn marks around a deleted route, and one clean line where the break threshold was set before panic.
+- A heavy, bolted gunmetal wall book with bone-white ceramic inserts and a clip rail for scorched Pyre oilskin run sheets.
+- Left column in Warden grease pencil: lane grid, tower tags, red break-line mark, and the names of anyone left outside the shutter.
+- Right column for the Pyre run sheet: heat-blistered edges, blood-red closing stamps, hellfire wax seal, and the Warden officer's countersignature across the seam.
+- Colors stay in [[Style-Bible]] discipline: gunmetal, bone, rust, ash, blood red, and hellfire orange. Toxic green appears only as Scourge signal residue on a failed carrier mark.
 
 ## Prompt Seed
 
-DOOM-grim Warden brace ledger prop, battered gunmetal wall slate with bone-white ceramic inserts and riveted tower tags, grease-pencil lane grid, blood-red break-line marks, ash-stained clock notches, hellfire heat stamps, cracked corners and dried blood wiped across reserve counts, bolted beside a heavy tower controller and gate winch, one toxic-green failed carrier mark bleeding at the edge, gritty military field accounting, heavy shadows, no neon, no clean sci-fi blue, no readable real-world text.
+DOOM-grim bolted gunmetal wall ledger with bone-white ceramic inserts and a clipped scorched Pyre run sheet, grease-pencil lane grid, red break-line mark, hellfire wax cautery seal, Warden lane-clock stamp, blood-red closing marks, ash grime and dried blood across reserve counts, bolted beside a heavy gate winch, heavy shadows, no neon, no readable real-world text.
 
 ## Appears In
 
-- [[Deadlane]] - the live hold sheet for a Warden lane: tower reserve, Fork bearings, break threshold, and the moment the player chooses whether to keep holding or drop the span to preserve isolation.
-- [[War-for-the-Lanes]] - operation feed proof that a defense bought a specific front result: evacuation completed, repeater ranged, Pyre extraction held, dead-air closeout clean, or fallback door sealed.
-- [[Scourge-Survivors]] - the Warden-side promise behind a Pyre run: a gate and clock written before the Purger descends, then honored or sealed according to the Ledger when extraction gets ugly.
-- [[Pactfall]] - political fuel for sanctioned grudges when one side argues the Ledger saved the line and the other argues it abandoned a run.
+- [[Deadlane]] — the live wall book tracking tower reserve, Fork bearings, and the break line.
+- [[Scourge-Survivors]] — the Pyre run sheet issued at [[The-Pyre-Gate]] and countersigned by the Warden wall officer holding the extraction door.
+- [[War-for-the-Lanes]] — campaign receipt proving what a hold or purge actually bought on the front.
+- [[Pactfall]] — source of arena grudges when one faction blames the other for a sealed gate or a wasted cut.
 
 ## See Also
 
-- [[The-Wardens]] - the doctrine that writes it
-- [[The-Last-Manifest]] - the Pyre offensive counterpart
-- [[The-Pact]] - why the gate promise matters
-- [[The-Dead-Air-Liturgy]] - the closeout drill after a cut
-- [[Tuning-Fork]] - how the wall finds the repeater
-- [[CANON]] sections 5-6 - the Choir and isolation
+- [[The-Wardens]] · [[The-Pyre]] · [[The-Pact]] · [[The-Pyre-Gate]] · [[The-Cinder-Wells]] · [[The-Dead-Air-Liturgy]] · [[Tuning-Fork]] · [[Blackout-Nail]] · [[CANON]] §5-6

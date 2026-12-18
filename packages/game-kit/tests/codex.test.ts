@@ -42,9 +42,9 @@ test("creature entries carry tier kicker + threat/visual sections", () => {
 test("character kickers come from the faction, locations from control", () => {
   const entries = codexEntriesForGame("deadlane");
 
-  const engineer = entries.find((e) => e.slug === "field-engineer");
-  assert.ok(engineer);
-  assert.match(engineer.kicker ?? "", /^THE WARDENS — /);
+  const bastion = entries.find((e) => e.slug === "warden-bastion");
+  assert.ok(bastion);
+  assert.match(bastion.kicker ?? "", /^THE WARDENS — /);
 
   const spire = entries.find((e) => e.slug === "the-spire");
   assert.ok(spire);

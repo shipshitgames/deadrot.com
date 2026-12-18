@@ -7,7 +7,7 @@ status: canon
 ---
 # Quaver
 
-**At a glance:** Flesh-host **Choir-repeater**, the airborne/mobile relay class · fast, fragile, hovers out of melee reach and spits at range · keeps a local pocket of swarm coordinated where no rooted node stands — kill it and that pocket drops feral · the Choir's cheap, expendable sky-ear, spent like ammunition · appears in [[Scourge-Survivors]] / [[Deadlane]].
+**At a glance:** Flesh-host **Choir-repeater**, the young, airborne stage of a [[Cantor]] · fast, fragile, hovers out of melee reach and spits at range · keeps a local pocket of swarm coordinated where no rooted node stands — kill it and that pocket drops feral · the Choir's cheap, expendable sky-ear, spent like ammunition · appears in [[Scourge-Survivors]] / [[Deadlane]].
 
 The first repeater a Pyre Purger ever kills is usually the wrong one. You go in low through a
 breach, you find the rooted thing singing in the dark, you put it down — and the swarm doesn't
@@ -42,6 +42,8 @@ free when you finally notice it.
 - **Kill it and the pocket drops.** Every Scourge it was carrying in that patch goes briefly
   **feral** ([[CANON]] §6) — loose, blind, instinct-only — until another Quaver drifts over or a
   rooted relay covers the gap. A soft, local, temporary version of the Chorister severance.
+- **A Cantor that has not lived long enough.** The few Quavers that survive come down, are grafted
+  into heavier chitin stock, and walk the next lane as a [[Cantor]]. Most never land.
 - **Spent freely.** Killing one doesn't dent the wider Choir ([[CANON]] §2); the Scourge simply
   lofts another. It grows them off cheap flesh stock and treats them like ammunition.
 

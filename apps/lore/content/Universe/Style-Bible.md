@@ -182,7 +182,7 @@ Cloth or ash tabards and bone-white sigils appear on the **Zealot** variant but 
 
 The Warden read is **an engineer keeping broken infrastructure alive** — methodical, disciplined, *less fanatical than the Pyre.* Not a paladin, not a knight, not a clean white sci-fi soldier.
 
-**Variation lanes:** **Field Engineer** (compact tool rig, tower controller, light armor) · **Lane Gunner** (heavier armor, stabilized weapon platform, ammo feed) · **Wallwright** (shield emitter, barricade anchors, reinforced silhouette).
+**Variation lanes:** **Warden Bastion** (tower rig, shield emitter, barricade anchors, square silhouette) · **Lane Gunner** (heavier armor, stabilized weapon platform, ammo feed).
 
 The third faction, [[The-Listeners]], reads visually as battered Warden/Pyre salvage with improvised antennae and breach-listening rigs — no clean signature of its own; lean on the two grammars above and degrade them.
 

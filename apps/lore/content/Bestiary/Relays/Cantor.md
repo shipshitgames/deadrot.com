@@ -7,7 +7,7 @@ status: canon
 ---
 # Cantor
 
-**At a glance:** [[Scourge-Host-Families|Chitin Warhost]] mobile Choir-repeater · carries a Choir node on its back so a roaming pack stays one mind · cowardly runner that flees and dies its pack feral · appears in [[Deadlane]] / [[Scourge-Survivors]].
+**At a glance:** [[Scourge-Host-Families|Chitin Warhost]] mobile Choir-repeater · carries a Choir node on its back so a roaming pack stays one mind · grown from a [[Quaver]] that lived long enough · cowardly runner that flees and dies its pack feral · appears in [[Deadlane]] / [[Scourge-Survivors]].
 
 A mobile **Choir-repeater** — the second named relay class after the rooted [[Chorister]]. Where
 a Chorister is *planted* astride a breach and never willingly moves, a Cantor **runs with the

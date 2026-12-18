@@ -7,7 +7,7 @@ faction: neutral
 ---
 # The Lantern
 
-**At a glance:** the old world's orbital defense crown above first-contact Earth · command ring of **the Skywatch**, humanity's one fleet to meet the [[Scourge]] in the open sky · went dark on [[Zero-Day]] — *the night we lost the sky* · the wreck the [[The-Skyhook|Skyhook]] was spliced from · dead, held by no one since the fall · seen only in [[Starblight]]'s Zero Day memory run.
+**At a glance:** the old world's orbital defense crown above the first-contact world · command ring of **the Skywatch**, humanity's one fleet to meet the [[Scourge]] in the open sky · went dark on [[Zero-Day]] — *the night we lost the sky* · the wreck the [[The-Skyhook|Skyhook]] was spliced from · dead, held by no one since the fall · seen only in [[Starblight]]'s Zero Day memory run.
 
 We named it for the light: a ring of guns and watch-posts strung across the dark, the brightest thing humanity ever hung over its own head, lit so that nothing could come down out of the void without crossing it first. The Skywatch crewed it — every hull, every long-gun, every pair of eyes the old world could put in orbit, one fleet, no rivals yet, no Pact yet, because there was nothing yet to argue about.
 

@@ -8,7 +8,7 @@ genre: one-lane MOBA
 
 # Bloodlane
 
-**At a glance:** [[Pactfall]] v1 design doc · one-lane Pyre-vs-Warden MOBA format · center [[Scourge]] jungle can force a Pact truce · staged in [[Ashgate]]'s arena district and the [[The-Hollow-Lanes|Hollow Lanes]] doctrine frame.
+**At a glance:** [[Pactfall]] v1 design doc · one-lane Pyre-vs-Warden MOBA format · center [[Scourge]] jungle can force a Pact truce · staged in [[The-Sunder]] and the [[The-Hollow-Lanes|Hollow Lanes]] doctrine frame.
 
 Bloodlane is the first real [[Pactfall]] ruleset, not a separate public title yet. It is the
 sanctioned arena where [[The-Pyre]] and [[The-Wardens]] spend the feud that [[The-Pact]]
@@ -58,9 +58,9 @@ or be overrun together.
 
 ## Arena & Locations
 
-Bloodlane is staged in [[Ashgate]]'s arena district: close enough to the foundries, gates,
-and shared supply pressure that a sanctioned bout feels politically useful instead of theatrical.
-The arena is not a front-line civil war. It is where Ashgate lets the feud vent without risking
+Bloodlane is staged at [[The-Sunder]], over the sealed breach scar where the Pact was sworn:
+close enough to the war that a sanctioned bout feels politically useful instead of theatrical.
+The arena is not a front-line civil war. It is where the Pact lets the feud vent without risking
 a gate, convoy, or extraction clock.
 
 The lane borrows the doctrine of [[The-Hollow-Lanes|the Hollow Lanes]] without claiming every

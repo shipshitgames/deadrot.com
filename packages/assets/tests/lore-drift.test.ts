@@ -43,6 +43,9 @@ const CATALOG_TO_LORE_EXCEPTIONS: Record<string, string> = {
   "scourge-swarm": "swarm-ripper",
   "scourge-spitter": "swarm-spitter",
   "scourge-elite": "render",
+  // One Warden covers towers and barricades; the two older art entries stay in the catalog.
+  "warden-field-engineer": "warden-bastion",
+  "warden-wallwright": "warden-bastion",
 };
 
 test("every roster game has a lore entry, and every lore game is on the roster", () => {

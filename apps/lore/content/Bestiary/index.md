@@ -49,9 +49,6 @@ Choir infrastructure: the things that let the Scourge keep thinking past its nat
 - [[Chorister]]
 - [[Cantor]]
 - [[Carillon]]
-- [[Descant]]
-- [[Bourdon]]
-- [[Aeolian]]
 - [[Quaver]]
 
 ## Organs

@@ -18,7 +18,7 @@ roads.
 The courier front of the war. [[Deadlane]] holds the lanes, [[Scourge-Survivors]] descends
 into the breaches, [[Starblight]] burns the orbit — **Redline keeps the holdouts talking**
 when the breaches sever the wired relays and the Scourge floods the corridors between them.
-A severed holdout is a dead holdout; the runner is the human repeater the Choir can't jam.
+A severed holdout is a dead holdout; the runner is the one wire the Choir can't jam.
 Both factions field couriers under [[Timeline|the Pact]] — a Pyre runner carries a burn
 order, a Warden runner carries a hold order, and on the road they run the same gauntlet.
 

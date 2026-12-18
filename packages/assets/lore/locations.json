@@ -18,7 +18,7 @@
     "control": "wardens",
     "accent": "bone",
     "tagline": "The Warden capital holds for the one reason that never fails: nowhere behind it to go.",
-    "overview": "Ashgate made things before Zero-Day — foundries, fabrication yards, and not one defensive structure worth the name — and after the fall its output saved it. The Wardens made it their capital for the foundries that arm the Resistance, the repeater crown that keeps the Choir cut to pieces at the city's edge, and the fact that three lanes converge here. The eastern approach is sealed under a rampart of towers and kill-corridors, the Pyre keep a camp at the eastern gate, and the two factions settle their feud in the arena district under sanctioned Pactfall bouts.",
+    "overview": "Ashgate made things before Zero-Day — foundries, fabrication yards, and not one defensive structure worth the name — and after the fall its output saved it. The Wardens made it their capital for the foundries that arm the Resistance, the breaker crown that keeps the Choir cut to pieces at the city's edge, and the fact that three lanes converge here. The eastern approach is sealed under a rampart of towers and kill-corridors, the Pyre keep a camp at the eastern gate, and the two factions take their feud to The Sunder for sanctioned Pactfall bouts.",
     "warRole": "Hold Ashgate and the lane network stays coherent; lose it and the Resistance splinters into pockets the Choir can swallow one at a time.",
     "appearsIn": ["deadlane", "scourge-survivors", "pactfall"],
     "boss": {
@@ -70,8 +70,8 @@
     "kind": "breach-city",
     "control": "scourge",
     "accent": "toxic",
-    "tagline": "Where the names run out and the source pulses.",
-    "overview": "The deepest known breach-region — not a place so much as a depth, where the walls stop being rock with growth on them and become growth with no rock left. The air is so dense with the Scourge that the Choir is a pressure behind the eyes, and there is no severing a single repeater because the repeaters are the ground. On the war-map it is one mark: the Choir Node, the densest repeater-heart ever charted, where the signal is made rather than relayed. Only one squad has ever come back from its edge.",
+    "tagline": "Where the names run out and the nearest source pulses.",
+    "overview": "The deepest known breach-region — not a place so much as a depth, where the walls stop being rock with growth on them and become growth with no rock left. The air is so dense with the Scourge that the Choir is a pressure behind the eyes, and there is no severing a single repeater because the repeaters are the ground. On the war-map it is one mark: the Choir Node, the densest repeater-heart ever charted, the loudest source anyone has reached, though not the only one. Only one squad has ever come back from its edge.",
     "warRole": "The far end of the Purge — isolation is unwinnable at this depth, so a burned wound in the Choir Node buys a quiet lane for a season and never closes the breach.",
     "appearsIn": ["scourge-survivors"],
     "boss": {
@@ -231,6 +231,18 @@
     "overview": "The Wardens' command bastion and long-gun battery on the one piece of high ground that mattered, north of Ashgate up the causeway. A spotter on its crown reads the eastern approach a full shift before the wall does, and the long guns drop fire on kill-corridors the gunners never see. Lose the Spire and Ashgate goes blind, then the guns turn the wrong way, then there's no wall.",
     "warRole": "The rearward command-and-fire node of the Ashgate network — early warning and artillery that fragments the swarm before the Choir can mass it densely enough to coordinate.",
     "appearsIn": ["deadlane", "scourge-survivors"],
+    "boss": null
+  },
+  {
+    "slug": "the-sunder",
+    "name": "The Sunder",
+    "kind": "holdout",
+    "control": "contested",
+    "accent": "bone",
+    "tagline": "When the wound opens, the argument ends.",
+    "overview": "An old transit hub where a Pyre cell and a Warden garrison argued for an hour while a Chorister rooted in the east stack. The breach came through the gap the argument kept open. They sealed it together, cut one sentence above the scar, and that sentence became the Pact. Neither faction claims the ground. Both send their best here to settle the feud in sanctioned Pactfall matches, over the same floor the breach came through.",
+    "warRole": "The one holdout run jointly under the Pact — the feud gets an arena here so it never gets a gate.",
+    "appearsIn": ["pactfall"],
     "boss": null
   },
   {

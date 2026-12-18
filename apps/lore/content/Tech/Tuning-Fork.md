@@ -10,8 +10,8 @@ status: draft
 You cannot sever what you cannot find. The Scourge's one weakness is **isolation** — kill its
 [[Chorister|repeaters]] or push a node past the edge of its radius and the local horde drops
 to feral ([[CANON]] §6) — but the repeaters do not stand in the open. A [[Chorister]] hides
-behind the swarm it empowers; a [[Cantor]] runs buried in the pack; a [[Descant]] sits behind
-an escort screen; a [[Bourdon]] is sunk in the rock. The horde *is* the wall around the thing
+behind the swarm it empowers; a [[Cantor]] runs buried in the pack; a [[Quaver]] circles
+above it; a [[Carillon]] rides the dead pylons. The horde *is* the wall around the thing
 worth killing. The **Tuning Fork** is how humanity sees through it.
 
 It is a passive receiver — old-world signals gear, salvaged and re-grown after [[Zero-Day]] —
@@ -51,8 +51,8 @@ conversation nobody sanctioned.
 - Falls **deaf in dense swarm-noise** — packed Scourge drown the carrier, so the Fork is least
   use exactly where the horde is thickest. You earn the range; you don't get it free.
 - Cross-front consistency: it's *why* a [[Deadlane]] crew can prioritise the [[Cantor]] in a
-  wave, why a Purger can find the [[Bourdon]] in the deep, and why a [[Starblight]] pilot can
-  pick the [[Descant]] out of the escort screen. One tool, one win condition, every game.
+  wave, why a Purger can find the [[Chorister]] in the deep, and why a [[Starblight]] pilot can
+  pick the [[Orbital-Breach-Carrier]] relay out of the escort screen. One tool, one win condition, every game.
 
 ## Sprite / Item Brief
 
@@ -78,7 +78,7 @@ gritty military field-tech, no neon, single object on near-black background.
   marking the repeater ([[Chorister]] / [[Cantor]]) so the crew knows which node to break to send
   the wave feral.
 - [[Scourge-Survivors]] — a Pyre Purger's hand unit tolling down the dark toward the
-  [[Chorister]] / [[Bourdon]] deep in [[Perdition]]; the deeper you go, the louder it sings and
+  [[Chorister]] deep in [[Perdition]]; the deeper you go, the louder it sings and
   the more it costs to keep listening.
-- [[Starblight]] — pilot-rig tuned up the gravity well to pick the [[Descant]] out of its escort
+- [[Starblight]] — pilot-rig tuned up the gravity well to pick the [[Orbital-Breach-Carrier]] relay out of its escort
   screen, the high node to sever to blind the falling wave.

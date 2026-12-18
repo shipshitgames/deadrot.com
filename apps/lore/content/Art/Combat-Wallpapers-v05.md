@@ -8,8 +8,8 @@ supersedes:
 ---
 # Combat Wallpapers v05
 
-This is the active Deadrot combat-wallpaper direction: realistic gritty
-warzone key art with clean readable lighting. Keep rubble, smoke, cracked
+This is the active Deadrot combat-wallpaper direction: gritty warzone key art
+in the one comic/cel-ink medium ([[Style-Bible]] §8), with clean readable lighting. Keep rubble, smoke, cracked
 ground, embers, and weathered armor. Reject the dotted failure mode caused by
 speckled Scourge glow and tiny point-light detail.
 

@@ -159,7 +159,7 @@ From `scourge-survivors` and current lore:
 - Pyre / Scourge Survivors: [[Ranger]], [[Bulwark]], [[Vector]], [[Patch]].
 - Scourge shared enemies: [[Swarm-Ripper]], [[Swarm-Spitter]], [[Breach-Boss]].
 - Scourge host families: [[Scourge-Host-Families]].
-- Warden / Deadlane concepts: [[Field-Engineer]], [[Lane-Gunner]], [[Wallwright]].
+- Warden / Deadlane concepts: Field Engineer, [[Lane-Gunner]], Wallwright.
 - Pactfall concepts: [[Pyre-Duelist]], [[Pyre-Cauterizer]], [[Warden-Bastion]], [[Warden-Artillerist]], [[Trucebreaker]].
 - Starblight concepts: [[Pyre-Interceptor-Pilot]], [[Warden-Defense-Pilot]], [[Scourge-Fighter]], [[Orbital-Breach-Carrier]].
 

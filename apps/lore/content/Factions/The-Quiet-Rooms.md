@@ -24,9 +24,9 @@ host-rich ground left inside the walls.
 That is why the rooms are called quiet. Not because the node is silent. It never is. Quiet means
 the wider Choir is not answering.
 
-The practice began as battlefield salvage. A [[Tuning-Fork]] found the repeater, a [[Blackout-Nail]]
-cut the carrier, and everyone sane moved on before another relay grew around the wound. A few
-Listener crews did not move on. They dragged the severed thing into a dead-air compartment,
+The practice began as battlefield salvage, and [[Tine]] built the first room. A [[Tuning-Fork]] found the repeater, a [[Blackout-Nail]]
+cut the carrier, and everyone sane moved on before another relay grew around the wound. Tine
+did not move on. She and a small crew dragged the severed thing into a dead-air compartment,
 starved it, braced the doors, and listened until the batteries died or the Pyre found them. The
 first usable record was not a translation. It was a timing mark: three pulses before a feral pack
 reconnected, five before a [[Cantor]] could route around a burn, nine before a captured line
