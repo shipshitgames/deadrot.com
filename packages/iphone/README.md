@@ -27,3 +27,15 @@ bash packages/iphone/build.sh
 The first command exercises the seven simulations with synthetic input. The second builds the two named unsigned iOS development executables. The last builds all seven in sequence. See Saved/ios.log inside each project for compiler output. To preview a game, open its project in the Unreal editor and play the Entry map with mouse input in landscape.
 
 These builds use simple Canvas graphics, local opponents and local scores. Warline runs a standalone tactical scenario. No client submits operations to the persistent front. The development build check does not cook content, sign apps or upload to TestFlight. Device acceptance still requires a packaged build, launch, touch play through a round, suspend and resume, score persistence after restart, frame pacing and thermal checks.
+
+## Shipping builds
+
+Run `bash packages/iphone/testflight.sh check` to check all eight Unreal project identifiers and versions offline. Set `APPLE_TEAM_ID` and configure Xcode signing for that team. Prepare the Scourge editor assets first when targeting Scourge Survivors. Use the game directory names as arguments.
+
+```sh
+bash packages/iphone/testflight.sh archive brawl scourge-survivors
+bash packages/iphone/testflight.sh export brawl
+bash packages/iphone/testflight.sh upload brawl
+```
+
+Archive builds Shipping into each project's Saved/Archives directory. Move an existing archive before rebuilding. Export produces a local IPA. Upload exports again, resolves the exact bundle ID using authenticated asc, uploads and waits for processing without assigning tester groups. Create the app record first and use a new build number for each upload. The script preserves the archive's version and build number.
