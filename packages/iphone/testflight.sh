@@ -36,6 +36,8 @@ for slug in "$@"; do
     [[ ! -e $archive ]] || { echo "Move existing $archive before rebuilding" >&2; exit 1; }
     mkdir -p Intermediate Saved/Archives Content
     printf 'DEVELOPMENT_TEAM = %s\n' "$APPLE_TEAM_ID" > Intermediate/Signed.xcconfig
+    # Unreal links camera APIs even though these games do not use camera input.
+    echo 'INFOPLIST_KEY_NSCameraUsageDescription = Unreal Engine includes camera capture support. This game does not use your camera, and you can play without granting access.' >> Intermediate/Signed.xcconfig
     XCODE_XCCONFIG_FILE="$PWD/Intermediate/Signed.xcconfig" \
       "$engine/Build/BatchFiles/RunUAT.sh" BuildCookRun -project="${projects[0]}" \
       -nop4 -unattended -platform=IOS -clientconfig=Shipping -distribution -build -cook -map=/Engine/Maps/Entry \
@@ -44,6 +46,10 @@ for slug in "$@"; do
   app="$archive/Products/Applications/$name-IOS-Shipping.app"
   test "$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")" = "$bundle"
   test "$(plutil -extract CFBundleShortVersionString raw "$app/Info.plist")" = 0.1.0
+  plutil -extract NSCameraUsageDescription raw "$app/Info.plist" | grep -q '[^[:space:]]' || {
+    echo "Missing camera purpose string. Rebuild $archive before uploading." >&2
+    exit 1
+  }
   codesign --verify --deep --strict "$app"
   codesign -dv "$app" 2>&1 | grep -Fx "TeamIdentifier=$APPLE_TEAM_ID"
   [[ $action != archive ]] || continue
