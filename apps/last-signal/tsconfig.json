@@ -1,1 +1,5 @@
-{ "extends": "../games/tsconfig.base.json", "include": ["src", "chapter.ts"] }
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "noEmit": true, "lib": ["ES2022", "DOM"] },
+  "include": ["chapter.ts"]
+}

@@ -1,0 +1,42 @@
+name: LastSignal
+options:
+  deploymentTarget:
+    iOS: "18.0"
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    GENERATE_INFOPLIST_FILE: YES
+targets:
+  LastSignal:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - path: Generated/Story.js
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.deadrot.lastsignal
+        INFOPLIST_KEY_CFBundleDisplayName: Last Signal
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: 1
+  LastSignalUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: LastSignal
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.deadrot.lastsignal.tests
+schemes:
+  LastSignal:
+    build:
+      targets:
+        LastSignal: all
+    test:
+      targets: [LastSignalUITests]

@@ -1,13 +1,14 @@
 # Last Signal • First Contact
 
-A private mobile playtest. Mara and the garage story are provisional. Build with Bun from the Deadrot root, then use the studio narrative runner from a checkout containing the narrative subpath.
+Native portrait iPhone playtest. Requires iOS 18+, Xcode, XcodeGen, Bun and a local studio checkout containing the merged narrative runtime. Set STUDIO to its absolute path. From this directory run
 
 ```sh
-bun run --cwd apps/last-signal build
-bun run --cwd apps/last-signal test:unit
-bun "$STUDIO/packages/engine/src/narrative/serve.ts" "$PWD/apps/last-signal" "$SAVE_PATH"
+bash iOS/prepare.sh
+open iOS/LastSignal.xcodeproj
 ```
 
-Set STUDIO to the studio checkout and SAVE_PATH to a writable SQLite file outside the repository. Open the printed address. Vite alone cannot serve the private chapter. Messages and evidence persist in the runner, with the save ID in browser storage. Restart from Evidence.
+Select the LastSignal scheme and an iPhone simulator. Run the app or run the UI test suite. Re-run prepare after editing chapter.ts, the bridge, or the project specification.
 
-Tap replies or type a request. The game recognizes a limited set of actions. The runner can optionally classify paraphrases and render a reconstruction from Evidence at the gate. The default surveillance illustration works offline from providers. The reconstruction is decorative and never affects the ending. See the narrative runner README for provider configuration and privacy limits.
+SwiftUI owns the interface. JavaScriptCore evaluates the bundled chapter and the pinned pure narrative runtime offline. No web view, server or credentials are required. The playtest accepts suggested replies and typed intents. It saves locally and independently of previous server sessions. The Evidence sheet includes restart. The player can inspect bundled rules. Provider classification, generated frames and purchases are absent in this build.
+
+The JS bundle is generated locally from studio commit 2e07c3d until the engine publishes its narrative export. Test the chapter rules with bun run test:unit. Distribution requires a final app icon, Apple team signing and an App Store Connect record for com.deadrot.lastsignal.

@@ -36,8 +36,10 @@ Scope: this entire `deadrotcom` repository.
 
 - Use Bun for package management.
 - Prefer workspace packages over local duplication.
-- Keep gameplay loops imperative and Three.js-centered; keep React in app shells
-  and UI overlays.
+- Ship standalone mobile games. Use Unreal for 3D action and SwiftUI for
+  native narrative and reading experiences. Browser clients are legacy.
+  Do not start new browser games or present web tests as iPhone verification.
+- Check the iPhone gameplay renderer separately from menu and launch art.
 - Ship runtime raster (sprites, UI, textures) as WebP; PNG/JPEG are source/master
   formats only (one exception: `ui/social/og.jpg`). See
   `packages/assets/docs/asset-format-policy.md`; the `assets:check` gate enforces it.
