@@ -24,6 +24,20 @@ function job(source, name) {
 }
 
 describe("release-confidence wiring", () => {
+  test("API image includes every workspace manifest before the frozen install", () => {
+    const { workspaces } = JSON.parse(read("package.json"));
+    const dockerfile = read("apps/api/Dockerfile");
+    const install = dockerfile.indexOf("RUN bun install --frozen-lockfile");
+    expect(install).toBeGreaterThan(0);
+    const copies = dockerfile
+      .slice(0, install)
+      .split("\n")
+      .filter((line) => line.startsWith("COPY --parents "));
+    for (const workspace of workspaces) {
+      expect(copies.some((line) => line.split(/\s+/).includes(`${workspace}/package.json`))).toBe(true);
+    }
+  });
+
   test("docs-only pull requests still emit both required aggregate gates", () => {
     const workflows = [
       {

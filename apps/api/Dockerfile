@@ -1,29 +1,12 @@
-# syntax=docker/dockerfile:1.7
+# syntax=docker/dockerfile:1.7-labs
 
 FROM oven/bun:1.3.14 AS base
 WORKDIR /app
 
 FROM base AS deps
 COPY package.json bun.lock turbo.json tsconfig.base.json ./
-COPY apps/api/package.json apps/api/package.json
-COPY apps/web/package.json apps/web/package.json
-COPY apps/lore/package.json apps/lore/package.json
-# Every workspace member's package.json must be present or `bun install
-# --frozen-lockfile` below can't resolve the frozen lockfile. Keep in sync with
-# apps/games/* and packages/* — a missing member fails the build (brawl was).
-COPY apps/games/brawl/package.json apps/games/brawl/package.json
-COPY apps/games/deadlane/package.json apps/games/deadlane/package.json
-COPY apps/games/pactfall/package.json apps/games/pactfall/package.json
-COPY apps/games/redline/package.json apps/games/redline/package.json
-COPY apps/games/rothulk/package.json apps/games/rothulk/package.json
-COPY apps/games/scourge-survivors/package.json apps/games/scourge-survivors/package.json
-COPY apps/games/starblight/package.json apps/games/starblight/package.json
-COPY apps/games/warline/package.json apps/games/warline/package.json
-COPY packages/assets/package.json packages/assets/package.json
-COPY packages/catalog/package.json packages/catalog/package.json
-COPY packages/game-kit/package.json packages/game-kit/package.json
-COPY packages/ui/package.json packages/ui/package.json
-COPY packages/warline/package.json packages/warline/package.json
+# Preserve workspace paths in the install layer, including newly added games.
+COPY --parents apps/*/package.json apps/games/*/package.json packages/*/package.json ./
 RUN bun install --frozen-lockfile
 
 FROM deps AS builder
