@@ -3,9 +3,9 @@
 A private mobile playtest. Mara and the garage story are provisional. Build with Bun from the Deadrot root, then use the studio narrative runner from a checkout containing the narrative subpath.
 
 ```sh
-bun run --cwd apps/games/last-signal build
-bun run --cwd apps/games/last-signal test:unit
-bun "$STUDIO/packages/engine/src/narrative/serve.ts" "$PWD/apps/games/last-signal" "$SAVE_PATH"
+bun run --cwd apps/last-signal build
+bun run --cwd apps/last-signal test:unit
+bun "$STUDIO/packages/engine/src/narrative/serve.ts" "$PWD/apps/last-signal" "$SAVE_PATH"
 ```
 
 Set STUDIO to the studio checkout and SAVE_PATH to a writable SQLite file outside the repository. Open the printed address. Vite alone cannot serve the private chapter. Messages and evidence persist in the runner, with the save ID in browser storage. Restart from Evidence.
