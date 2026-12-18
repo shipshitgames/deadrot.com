@@ -2,6 +2,13 @@
 
 last_verified: 2026-06-17
 
+## Mobile direction (2026-12-18)
+
+Games ship as mobile downloads. Use Unreal for 3D games and native SwiftUI for
+Last Signal and reading experiences. Existing browser games are being retired.
+The web hub handles discovery and downloads. Verify the iPhone app itself.
+Last Signal lives in `apps/last-signal` outside the legacy browser matrix.
+
 ## What this is
 The shipped Deadrot monorepo (Turborepo + Bun), GitHub
 `shipshitgames/deadrotcom`.
