@@ -1,9 +1,22 @@
 #!/usr/bin/env bash
 set -euo pipefail
-: "${BOOK:?Set BOOK to the absolute path of a book pack folder}"
-[[ -f "$BOOK/book.json" ]] || { echo "No book.json in $BOOK" >&2; exit 1; }
+: "${BOOK:?Set BOOK to the book pack folder}"
+BOOK=$(cd "$BOOK" && pwd -P)
 cd "$(dirname "$0")"
-rm -rf Generated
-mkdir -p Generated/Book
-cp -R "$BOOK/book.json" "$BOOK/art" "$BOOK/depth" Generated/Book/
+mkdir -p Generated
+stage=$(mktemp -d Generated/.prepare.XXXXXX)
+cleanup() {
+    if [[ -d "$stage/previous" ]]; then
+        if [[ -d Generated/Book ]]; then mv Generated/Book "$stage/rejected"; fi
+        mv "$stage/previous" Generated/Book
+    fi
+    rm -rf "$stage"
+}
+trap cleanup EXIT
+xcrun --sdk macosx swiftc App/Book.swift Pack/main.swift -o "$stage/pack"
+"$stage/pack" "$BOOK" "$stage/Book"
+if [[ -e Generated/Book ]]; then mv Generated/Book "$stage/previous"; fi
+mv "$stage/Book" Generated/Book
 xcodegen generate
+trap - EXIT
+rm -rf "$stage"

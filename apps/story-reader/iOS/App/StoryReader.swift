@@ -60,7 +60,9 @@ struct ReaderView: View {
         .sheet(isPresented: $showsPages) { PageList(reader: reader) }
         .onChange(of: phase, initial: true) { _, phase in
             reader.isAwake = phase != .background
-            if phase == .active, !reduceMotion { reader.tilt.start() } else { reader.tilt.stop() }
+        }
+        .onChange(of: phase == .active && !reduceMotion, initial: true) { _, enabled in
+            if enabled { reader.tilt.start() } else { reader.tilt.stop() }
         }
     }
 
@@ -112,6 +114,8 @@ private struct PageList: View {
                             } label: {
                                 thumbnail(leaf)
                             }
+                            .accessibilityLabel(leaf == 0 ? "Cover" : "Page \(leaf)")
+                            .accessibilityAddTraits(leaf == reader.leaf ? .isSelected : [])
                             .accessibilityIdentifier("leaf-\(leaf)")
                         }
                     }

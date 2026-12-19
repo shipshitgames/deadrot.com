@@ -35,10 +35,12 @@ import XCTest
 
     func testPageListJumpsAndBookReopensThere() {
         open(1)
+        XCTAssertFalse(app.images["art"].label.isEmpty)
         app.buttons["pageNumber"].tap()
         let third = app.buttons["leaf-3"]
         XCTAssertTrue(third.waitForExistence(timeout: 5))
         if !third.isHittable { app.scrollViews.firstMatch.swipeDown() }
+        XCTAssertEqual(third.label, "Page 3")
         third.tap()
         expectPage(3)
         app.terminate()

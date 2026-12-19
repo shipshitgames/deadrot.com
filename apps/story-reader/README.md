@@ -9,7 +9,9 @@ BOOK=/path/to/pack bash iOS/prepare.sh
 open iOS/StoryReader.xcodeproj
 ```
 
-Select the StoryReader scheme and an iPhone simulator. Run the app or run the UI test suite. Re-run prepare after changing the pack or the project specification. The pack is copied to `iOS/Generated`, which Git ignores. Do not commit story text or art here.
+Select the StoryReader scheme and an iPhone simulator. Run the app or run the UI test suite. Re-run prepare after changing the pack or the project specification. Preparation decodes the book with the app’s Swift models and checks animation parameters, cue text, touch targets and image pairs before replacing the previous pack. Only the manifest and referenced images go into the ignored `iOS/Generated` directory. Keep the manifest free of unpublished material. Depth maps may use a lower resolution with the same 2:3 aspect ratio. Do not commit story text or art here.
+
+Run `bash iOS/Pack/test.sh` after preparation to check image selection and rejection of invalid packs.
 
 ## Book pack
 
