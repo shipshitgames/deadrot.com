@@ -1,0 +1,133 @@
+import CoreGraphics
+import Foundation
+
+/// A book pack: `book.json` next to `art/page-NN.jpg` and `depth/page-NN.png`.
+/// Every position and size is a fraction of the art, measured from its top left.
+struct Book: Decodable {
+    let title: String
+    let subtitle: String
+    let closing: String
+    let cover: Page
+    let pages: [Page]
+
+    static let folder = Bundle.main.bundleURL.appending(path: "Book")
+
+    static func load() throws -> Book {
+        try JSONDecoder().decode(Book.self, from: Data(contentsOf: folder.appending(path: "book.json")))
+    }
+}
+
+struct Page: Decodable {
+    /// Number of the art and depth files, so the cover can reuse a page.
+    let art: Int
+    let text: [String]
+    let alt: String
+    let camera: Camera
+    /// How far near and far parts of the art slide apart, as a fraction of its width.
+    let relief: Double
+    let effects: [Effect]
+    let particles: [Particles]
+    let touch: Touch?
+
+    var artURL: URL { file("art", "jpg") }
+    var depthURL: URL { file("depth", "png") }
+
+    private func file(_ folder: String, _ type: String) -> URL {
+        Book.folder.appending(path: "\(folder)/page-\(String(format: "%02d", art)).\(type)")
+    }
+
+    /// Seconds a reader needs to reach a phrase in this page's text.
+    func readingTime(to phrase: String?) -> Double {
+        guard let phrase else { return 0 }
+        let story = text.joined(separator: " ")
+        guard let found = story.range(of: phrase) else { return 0 }
+        let wordsPerSecond = 4.0
+        return Double(story[..<found.lowerBound].split(separator: " ").count) / wordsPerSecond
+    }
+}
+
+struct Camera: Decodable {
+    /// Zoom, then the offset of the view across and down.
+    let from: [Double]
+    let to: [Double]
+    let seconds: Double
+}
+
+struct Trigger: Decodable {
+    enum Source: String, Decodable {
+        /// Follows the reader's finger.
+        case touch
+        /// Starts once the reader has finished the touch.
+        case done
+    }
+
+    let on: Source?
+    let cue: String?
+    let delay: Double?
+}
+
+struct Effect: Decodable {
+    enum Kind: String, Decodable {
+        case move, turn, scale, flow, light, ripple, shake
+    }
+
+    enum Motion: String, Decodable {
+        case steady, grow, settle, sway, pulse, flicker, shiver, flash, ticks
+    }
+
+    let kind: Kind
+    let motion: Motion
+    let start: Trigger
+    let at: [Double]?
+    let size: [Double]?
+    let angle: Double?
+    let feather: Double?
+    let box: Bool?
+    /// Keep the effect behind (`far`) or in front of (`near`) this depth.
+    let far: Double?
+    let near: Double?
+    /// Distance for `move` and `ripple`, speed per second for `flow`.
+    let move: [Double]?
+    let pivot: [Double]?
+    let amount: Double?
+    let color: [Double]?
+    let seconds: Double?
+    let period: Double?
+    let count: Int?
+    /// Stops the effect after this many seconds, or at this phrase.
+    let lasts: Double?
+    let until: String?
+    /// Begins in the changed state and returns to the drawn one.
+    let reverse: Bool?
+    let haptic: Haptic?
+}
+
+enum Haptic: String, Decodable {
+    case light, heavy
+}
+
+struct Particles: Decodable {
+    enum Look: String, Decodable {
+        case ash, dust, ember, brass, debris
+    }
+
+    let look: Look
+    let start: Trigger
+    let area: [Double]
+    let drift: [Double]
+    let count: Int
+    let lasts: Double?
+}
+
+struct Touch: Decodable {
+    enum Kind: String, Decodable {
+        case tap, hold, drag
+    }
+
+    let kind: Kind
+    let area: [Double]
+    let hint: String
+    /// Drag vector that completes the touch.
+    let drag: [Double]?
+    let haptic: Haptic?
+}
