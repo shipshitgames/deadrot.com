@@ -25,4 +25,4 @@ depth/page-01.png    the same frame in greyscale, white is near
 
 With Reduce Motion on, pages fade, the art stays still and only slow changes of light remain.
 
-Launch with `-leaf 12` to open a page directly. Leaf 0 is the cover. Audio, purchases and an app icon are absent in this build.
+Launch with `-leaf 12` to open a page directly. Leaf 0 is the cover. The app icon uses the Deadrot emblem. Audio and purchases are absent in this build.
