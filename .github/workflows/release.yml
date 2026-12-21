@@ -213,6 +213,11 @@ jobs:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
       SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+      # Public by design (it only encodes clerk.deadrot.com). Vercel stores these as
+      # Sensitive, so `vercel pull` cannot supply them to the build.
+      NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: pk_live_Y2xlcmsuZGVhZHJvdC5jb20k
+      NEXT_PUBLIC_CLERK_SIGN_IN_URL: /sign-in
+      NEXT_PUBLIC_CLERK_SIGN_UP_URL: /sign-up
     steps:
       - uses: actions/checkout@v6
         with:
@@ -231,6 +236,13 @@ jobs:
         # A release deploys the whole catalog (8 games + web + lore) so prod
         # always matches the tag.
         run: node scripts/deploy-changed-games.mjs --all
+      - name: Verify the live sites respond
+        run: |
+          for url in https://deadrot.com/ https://lore.deadrot.com/; do
+            curl --fail --silent --show-error --location --max-time 30 \
+              --retry 5 --retry-delay 5 --retry-all-errors --output /dev/null "$url"
+            echo "$url OK"
+          done
 
   deploy-api:
     name: Deploy API to EC2

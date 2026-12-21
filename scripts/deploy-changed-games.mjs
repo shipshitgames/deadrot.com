@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 import { spawnSync } from "node:child_process";
-import { existsSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
+
+import { dropSensitivePlaceholders } from "./lib/vercel-env.mjs";
 
 const repoRoot = path.resolve(new URL("..", import.meta.url).pathname);
 const gamesRoot = path.join(repoRoot, "apps/games");
@@ -92,6 +94,7 @@ for (const t of targets) {
     // the committed per-app links under <app>/.vercel are untouched.
     rmSync(path.join(repoRoot, ".vercel"), { recursive: true, force: true });
     run("bunx", ["vercel", "pull", "--yes", `--environment=${target}`], repoRoot, deployEnv);
+    cleanPulledEnv(t.slug);
     run("bunx", ["vercel", "build", ...prodFlag], repoRoot, deployEnv);
     // Upload sourcemaps from the PREBUILT output (.vercel/output/static), the dir
     // that actually ships — so injected debug IDs land in the deployed JS and maps
@@ -144,6 +147,15 @@ function runGit(gitArgs, required) {
 function run(command, commandArgs, cwd, env) {
   const result = spawnSync(command, commandArgs, { cwd, stdio: "inherit", shell: false, env: env ?? process.env });
   if (result.status !== 0) process.exit(result.status ?? 1);
+}
+
+function cleanPulledEnv(slug) {
+  const envPath = path.join(repoRoot, ".vercel", `.env.${target}.local`);
+  if (!existsSync(envPath)) return;
+  const { source, dropped } = dropSensitivePlaceholders(readFileSync(envPath, "utf8"));
+  if (!dropped.length) return;
+  writeFileSync(envPath, source);
+  console.log(`${slug}: not readable at build time, left to the job or runtime: ${dropped.join(", ")}`);
 }
 
 // Like run(), but never aborts the deploy — used for the best-effort Sentry
