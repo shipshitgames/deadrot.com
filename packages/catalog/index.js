@@ -83,7 +83,7 @@ export const GAME_APPS = [
     title: "Brawl",
     accent: "#c1121f",
     devPort: 5181,
-    deployUrl: "https://brawl.vercel.app",
+    deployUrl: "https://brawl-eta.vercel.app",
     status: "IN DEV",
   },
 ];

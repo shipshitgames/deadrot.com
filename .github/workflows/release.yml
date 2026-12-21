@@ -243,6 +243,7 @@ jobs:
               --retry 5 --retry-delay 5 --retry-all-errors --output /dev/null "$url"
             echo "$url OK"
           done
+          bun scripts/check-live-games.mjs
 
   deploy-api:
     name: Deploy API to EC2
