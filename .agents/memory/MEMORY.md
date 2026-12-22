@@ -61,7 +61,7 @@ Workflow expectations for agents are documented in
 Master asset layout and sprite atlas conventions are documented in
 `.agents/memory/masters-and-sprite-atlases.md`.
 Model routing for Unreal and Blender work is documented in
-`.agents/memory/model-routing.md`: Opus 5.5 orchestrates, and GPT-6.3 Astra makes
+`.agents/memory/model-routing.md`: Claude Opus orchestrates, and GPT-6.3 Astra makes
 every Unreal Engine update.
 
 Studio tooling that builds/generates those assets lives in the sibling repo:
