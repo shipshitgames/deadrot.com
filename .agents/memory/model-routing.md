@@ -4,7 +4,7 @@ last_verified: 2026-12-18
 
 Decided by Vincent on 2026-12-18 for Unreal and Blender work:
 
-- **Claude Opus 5.5 orchestrates the thread.** It plans, writes the briefs,
+- **Claude Opus orchestrates the thread.** It plans, writes the briefs,
   checks the results and reports back.
 - **GPT-6.3 Astra makes every Unreal Engine update.** This covers C++,
   shaders, materials, the in-game HUD, imports, builds and captures. Small fixes
