@@ -1,23 +1,22 @@
 # Model Routing
 
-last_verified: 2026-12-18
+last_verified: 2026-12-23
 
-Decided by Vincent on 2026-12-18 for Unreal and Blender work:
+Decided by Vincent on 2026-12-23 for game work. Replaces the 2026-12-18 rule
+that gave Astra every Unreal change:
 
-- **Claude Opus orchestrates the thread.** It plans, writes the briefs,
-  checks the results and reports back.
-- **GPT-6.3 Astra makes every Unreal Engine update.** This covers C++,
-  shaders, materials, the in-game HUD, imports, builds and captures. Small fixes
-  are included. The Unreal games live in their own repositories, not here.
-- **Astra also makes everything built in Blender**: models, rigs and animation
-  clips.
+- **Claude Opus builds game mechanics and gameplay**: simulation, balance,
+  controls, enemy behaviour, their tests, and the Unreal code that hosts them.
+  It also plans, briefs Astra and checks the results.
+- **GPT-6.3 Astra makes everything visual**: art direction, models, rigs,
+  animation, materials, shaders, effects, HUD design and captures, in Unreal
+  and Blender.
 
-In T3 Code, hand this work over with `delegate_task` (Codex, `gpt-6.3-astra`,
+In T3 Code, hand visual work over with `delegate_task` (Codex, `gpt-6.3-astra`,
 medium effort or higher; high for rigging, animation and multi-file work). If
 Astra is unavailable, say so and stop; do not switch models.
 
-This overrides the general Claude routing in `CLAUDE.md` for Unreal and Blender
-work only.
+This overrides the general Claude routing in `CLAUDE.md` for game work only.
 
 ## Scourge Survivors enemies
 

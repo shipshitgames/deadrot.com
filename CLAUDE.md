@@ -10,6 +10,6 @@ Update this file only when Claude-specific bootstrapping changes.
 
 ## Claude model routing
 
-- Unreal Engine and Blender work: Claude Opus orchestrates, GPT-6.3 Astra makes
-  every change. See `.agents/memory/model-routing.md`.
+- Game work: Claude Opus builds mechanics and gameplay, GPT-6.3 Astra makes
+  everything visual. See `.agents/memory/model-routing.md`.
 - All other model routing follows the agent's global configuration.
