@@ -2,8 +2,9 @@
 
 Generated on 2026-06-17 as a Deadrot game-art and UI exploration pass.
 
-This is not a replacement for the locked pixel-art bible. It is a test lane for
-comic/cel-shaded game assets: thick ink outlines, smooth fills, readable shapes,
+This lane informed the 2026-06-17 comic-ink lock. The active rules are in
+`apps/lore/content/Universe/Style-Bible.md`. The boards show the target style for
+game assets: thick ink outlines, smooth fills, readable shapes,
 comic-panel UI, and no dotted/stippled grit.
 
 ## Files
@@ -20,8 +21,8 @@ comic-panel UI, and no dotted/stippled grit.
 
 ## Direction
 
-- Use this lane for exploration of game UI, menu art, character sheets, and
-  possible non-pixel runtime assets.
+- Use these boards as style references only: ink, value blocks, palette, and
+  lighting. Do not crop them into production art or copy their interface text.
 - The Scourge still needs stronger parasite-host language: exposed host shells,
   invasive tendrils through armor seams, hijacked machinery, rupture cysts, and
   consumed anatomy should be visible even in comic style.

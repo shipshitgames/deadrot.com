@@ -7,7 +7,8 @@ updated: 2026-06-17
 # Comic Style Exploration v01
 
 This was a Deadrot exploration lane for comic/cel-shaded game art and UI. Its
-results informed the 2026-06-17 comic-ink lock in [[Style-Bible]]. It is kept as
+results informed the 2026-06-17 comic-ink lock in [[Style-Bible]]. The active
+rules for panels, insets, sound words, and captions are [[Style-Bible]] §16–17. It is kept as
 evidence, not an alternate active art direction or generation brief.
 
 ## XIII Research Notes

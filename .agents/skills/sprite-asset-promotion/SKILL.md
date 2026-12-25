@@ -78,10 +78,9 @@ Delegates To:
 8. Log.
    - Append final asset path, processing command, and decision to `lore/Art/Generation-History.md`.
 
-## Pixel-Art Master Workflow
+## Comic-Ink Master Workflow
 
-For a pixel-art game, the high-res master is the art-direction source, not the
-shipped sprite.
+The high-res comic-ink master is the art-direction source, not the shipped sprite.
 
 1. Lock the role read first.
    - If runtime sprites already read better at gameplay size, make a lore
@@ -93,12 +92,13 @@ shipped sprite.
    - The master must provide strict front, true side, and back views.
    - A 3/4 pose is allowed only as an extra action/read pose.
    - Reject "pretty creature sheets" where the side view is actually 3/4.
-3. Produce target-size sprite bases from the approved master.
+3. Clean the approved master at source resolution, then check it at target size.
    - Downscaling is a starting point, not a final asset.
-   - Manually clean silhouette, palette, alpha, feet anchor, and matte residue at
-     runtime resolution.
-4. Generate animation frames from the cleaned sprite basis, not from raw
-   high-res art.
+   - Manually clean silhouette, ink contours, palette, alpha, feet anchor, and
+     matte residue until it reads at runtime
+     resolution.
+4. Generate animation frames from the cleaned basis, not from raw art, and
+   export to the runtime size last.
 5. Promote runtime assets only after visual QA at game scale.
 
 Do not call a generated high-res image "locked" if the existing runtime sprite

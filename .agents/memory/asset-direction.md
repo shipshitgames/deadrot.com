@@ -1,6 +1,6 @@
 ---
 status: active
-last_verified: 2026-06-25
+last_verified: 2026-12-25
 ---
 
 # Asset Direction & Generation Pipeline
@@ -15,6 +15,9 @@ contours, flat readable value blocks, graphic shadows, controlled grime, sharp
 silhouettes, and disciplined faction color. Pixel-art assets may remain as
 temporary runtime scaffolding while production comic sheets are generated and
 promoted, but new masters must not reinforce the old pixel target.
+
+Panels, insets, sound words, captions, and the 3D cel look follow Style Bible
+§16–17. `assetgen` prompts use the same comic-ink style by default.
 
 Avoid halftone dots, stipple fields, noisy speckles, dithered pixel grids, fake
 bokeh, and painterly sparkle. The Scourge must read as parasite takeover in

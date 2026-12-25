@@ -254,7 +254,9 @@ A subject is rendered for one of two jobs. **Never request a rim-lit void and a 
 | **HERO / VOID** (the locked look, default) | `void #0a0a0a` + hellfire rim-light | bestiary plates, marketing, the style-ref source, anything seen by a human. Cut out in post with **rembg** (anime/object model) — never chroma-key, because the subject's own dark shadows live against near-black. |
 | **GAME-CUTOUT** | flat solid `#00ff00` chroma-key, no shadow / gradient / reflection / floor | **only** when a clean billboard alpha is the explicit deliverable and rembg-on-void won't do, and only on a native-alpha path (gpt-image-1). Never put `#00ff00` anywhere in the subject. |
 
-**Default to HERO/VOID + rembg.** gpt-image-2 cannot output transparency anyway; do not chase native alpha. The `transparent background` notion refers to the *final delivered cutout*, produced in post — not to the generated frame.
+**Comic-ink cutouts: ask for real transparency.** Black contours vanish into a near-black background, so keying near-black out also erases the ink. For sprites, weapons, pickups, icons, and effects, ask Codex image generation for a transparent background and keep the alpha it returns (checked 2026-12-25). Check the contours on a mid-grey background before promotion.
+
+**HERO/VOID stays the default for art seen whole:** plates, key art, and marketing. Cut a void plate out with rembg only when no transparent version exists, and check the outline afterwards.
 
 **No separate "hi-fi" or website track.** Key art, marketing plates, and website character/bestiary portraits use the same locked comic/cel-ink medium (§1–2) on the HERO/VOID background — not generic concept renders. Any prompt asking for pixel art, halftone dots, stipple, noisy speckled lights, or dotted texture is off-canon unless explicitly marked as legacy scaffolding.
 
@@ -262,7 +264,7 @@ A subject is rendered for one of two jobs. **Never request a rim-lit void and a 
 
 ## 12. The negative-prompt set
 
-Always-on style exclusions. On providers with a real negative prompt these map there; on providers without one, fold them into the positive suffix as `only / single / plain` constraints. Pixel art and dotted/noisy effects are exclusions for all new work:
+Style exclusions for isolated subjects and cutouts. For a UI board, drop the text and HUD entries; for a group plate, drop `multiple characters`; for key art and environments, drop the scenery and floor entries. On providers with a real negative prompt these map there; on providers without one, fold them into the positive suffix as `only / single / plain` constraints, or add them once as a closing `Avoid:` list (what `assetgen` does). Pixel art and dotted/noisy effects are exclusions for all new work:
 
 ```text
 photorealistic, photographic skin, shallow depth of field, lens bokeh, smooth 3D render,
@@ -325,7 +327,7 @@ gripping correctly, muzzle pointing away from the player into screen space,
 not reversed, clean comic/cel ink, transparent-cutout friendly background.
 ```
 
-**UI / onomatopoeia clause:**
+**UI / onomatopoeia clause** (layout exploration only; shipping words are live text, see §17):
 
 ```text
 comic-page UI board with slanted ink panels, heavy black borders, chunky
@@ -366,7 +368,7 @@ plain near-black void background (#0a0a0a), no scenery, no props, no other creat
 no floor plane, no cast shadow on a ground, no text, no watermark, no logo.
 ```
 
-### 13.1 FPS billboard — `scourge-survivors` (multi-view: front / side / back)
+### 14.1 Legacy pixel recipe: FPS billboard — `scourge-survivors` (multi-view: front / side / back)
 
 - **Framing:** *first-person game billboard sprite, front-facing, full body.* Subject faces camera dead-on (front); side and back views share the identical design so the engine can mirror the side in code.
 - **Scale / anchor:** single centered full-body figure, **feet on one baseline,** no cropped boots, generous even padding. Legacy pixel-grid targets after post were **rank-and-file ≈ 110 px tall; bosses ≈ 180 px tall.** New comic production sheets should keep higher source resolution and clean cutout padding.
@@ -388,7 +390,7 @@ high-detail medium-chunky PIXEL ART, blood and rust and gunmetal, hellfire ember
 industrial, high contrast, heavy shadows, NO neon, no text, centered, NOT smooth 3D render.
 ```
 
-### 13.2 Top-down — `deadlane`
+### 14.2 Legacy pixel recipe: Top-down — `deadlane`
 
 - **Framing:** *top-down / high-angle game sprite, silhouette readable from above.* High oblique looking down on the crown, shoulders, and weapon footprint.
 - **Scale / anchor:** centered, full body, baseline at the feet / base footprint. Blockier silhouette than the FPS avatar — units are seen small.
@@ -410,7 +412,7 @@ high-detail medium-chunky PIXEL ART, blood and rust and gunmetal, hellfire ember
 industrial, high contrast, heavy shadows, NO neon, no text, centered, NOT smooth 3D render.
 ```
 
-### 13.3 Isometric 3/4 — `pactfall`
+### 14.3 Legacy pixel recipe: Isometric 3/4 — `pactfall`
 
 - **Framing:** *isometric 3/4-view game sprite, champion scale.* Classic MOBA three-quarter down-angle (~30–45°), body turned slightly so depth and the weapon-side read.
 - **Scale / anchor:** centered full body, **feet on one baseline,** champion-hero proportions — more heroic than the PvE games.
@@ -431,7 +433,7 @@ high-detail medium-chunky PIXEL ART, blood and rust and gunmetal, hellfire ember
 industrial, high contrast, heavy shadows, NO neon, no text, centered, NOT smooth 3D render.
 ```
 
-### 13.4 Side-on arcade — `starblight`
+### 14.4 Legacy pixel recipe: Side-on arcade — `starblight`
 
 - **Framing:** *side-on / top-down arcade space-shooter sprite, crisp readable silhouette.* Pure profile or flat top-down for ships — pick the cleanest arcade read.
 - **Scale / anchor:** centered, full subject, anchored on its **long axis** (a ship's hull line, a pilot's vertical). Tight, crisp silhouette.
@@ -452,7 +454,7 @@ high-detail medium-chunky PIXEL ART, blood and rust and gunmetal, hellfire ember
 industrial, high contrast, heavy shadows, NO neon, no text, centered, NOT smooth 3D render.
 ```
 
-### 13.5 Runner — `redline`
+### 14.5 Legacy pixel recipe: Runner — `redline`
 
 - **Framing:** *side-on Sonic-like runner sprite, profile silhouette readable at courier-lane speed.* Strict left/right profile, running / motion pose, mirrorable in code.
 - **Scale / anchor:** centered, full body, **feet on one baseline,** forward-leaning run posture (lead and trailing leg both readable).
@@ -474,7 +476,7 @@ high-detail medium-chunky PIXEL ART, blood and rust and gunmetal, hellfire ember
 industrial, high contrast, heavy shadows, NO neon, no text, centered, NOT smooth 3D render.
 ```
 
-### 13.6 Platformer — `rothulk`
+### 14.6 Legacy pixel recipe: Platformer — `rothulk`
 
 - **Framing:** *side-on Mario-like platformer sprite, profile silhouette, clear readable pose.* Side profile, neutral/idle or a clear action pose that reads at small scale, mirrorable.
 - **Scale / anchor:** centered, full body, **feet on one baseline,** slightly more compact and chunky than the runner — stable, grounded, instantly-parsed shape at small size. Generous padding for jump/attack frames if the asset is a sheet base.
@@ -495,7 +497,7 @@ high-detail medium-chunky PIXEL ART, blood and rust and gunmetal, hellfire ember
 industrial, high contrast, heavy shadows, NO neon, no text, centered, NOT smooth 3D render.
 ```
 
-### 13.7 Boss
+### 14.7 Legacy pixel recipe: Boss
 
 - **Framing:** **use the host game's framing string** — a `scourge-survivors` boss is a front-facing FPS billboard; a `starblight` Orbital-Breach-Carrier is a side-on arcade silhouette. The boss recipe is a *modifier* on the game skeleton, not a separate camera.
 - **Scale / anchor:** centered, full body, baseline at feet/footprint. Bigger final pixel-grid target (**bosses ≈ 180 px tall**) and a more complex, asymmetrical silhouette than any base unit — but the **chest/head core stays readable during movement.**
@@ -518,7 +520,7 @@ high-detail medium-chunky PIXEL ART, blood and rust and gunmetal, hellfire ember
 industrial, high contrast, heavy shadows, NO neon, no text, centered, NOT smooth 3D render.
 ```
 
-### 13.8 Tiling texture
+### 14.8 Legacy pixel recipe: Tiling texture
 
 - **Framing:** flat, orthographic, **straight-on — no perspective, no rim-light, no single subject.** The one asset type that breaks the creature-render framing. The generator already swaps `kind` to *seamless tileable texture;* let that drive framing — do **not** add the hero/void or chroma clauses.
 - **Scale / anchor:** edge-to-edge **seamless tile,** no focal subject, no vignette, even flat lighting so it tiles without seams or hotspots. Square, power-of-two friendly.
@@ -535,7 +537,7 @@ sparingly; toxic-green only on Scourge growth; NO neon, no text, no watermark, n
 dark, gritty, DOOM-like, high contrast.
 ```
 
-### 13.9 UI icon
+### 14.9 Legacy pixel recipe: UI icon
 
 - **Framing:** flat, centered, **single graphic glyph** — not a 3D render. Front-on, no perspective, no rim-light, no environment. Reads as a sigil/marker, not a creature.
 - **Scale / anchor:** centered in a square frame with even padding; must **read at small HUD size** (~24–32 px). Hard near-square edges, `rounded.sm` (2px) feel — consistent with [[DESIGN]]'s shape language. Ship flat SVG/vector where possible.
@@ -552,7 +554,7 @@ Warden / toxic-green node for Scourge}; sparse ember glow only, no soft large gl
 readable text or letters, no watermark, no logo. Flat solid background for clean vectorization.
 ```
 
-### 13.10 FX — blood / ember / muzzle / breach
+### 14.10 Legacy pixel recipe: FX — blood / ember / muzzle / breach
 
 - **Framing:** flat, centered **VFX burst on a plain near-black field,** front-on, no subject. Built as a particle/impact sprite (one cell or a sheet).
 - **Scale / anchor:** centered radial or directional burst with **falloff to transparent at the edges,** built to composite additively over the void scene. Square frame, generous bleed room. Final delivery on transparent alpha.
@@ -608,7 +610,126 @@ Freeze the approved master, the prompt skeleton, the provider, the model version
 
 ---
 
-## 16. Pointers — where the rest lives
+## 16. Comic presentation grammar
+
+The house look (§2) says how a thing is drawn. This section says how the comic page behaves around it. *XIII* (2003) is a reference for the grammar only: never copy its assets, characters, layouts, or title treatment. The research is in [[Comic-Style-Exploration-v01]].
+
+Every value marked † is a starting value to tune on a real iPhone build. All sizes are screen points (pt), so they hold on every iPhone display.
+
+**The action comes first.** The fight owns the main panel. Never cover the crosshair, a live threat, its attack path, a weak point, a landing edge, or a touch control. If the space closes, drop the decoration at once.
+
+### Panels and gutters
+
+- Open a new panel only for a change of place, time, or consequence. Continuous action stays in one frame.
+- Use a black keyline, a hard offset shadow, and a clean bone gutter: 2 pt† rule, 8 pt† gutter. On a void gutter, switch the keyline to bone so the edge stays visible.
+- Slant a panel edge toward an attack. Use square divisions for comparing or choosing.
+- Keep labels level and gutters empty.
+
+### Insets
+
+- An inset is earned by a decisive event the player might miss: a precision kill on an elite's core, a breach sealing offscreen, a clue that reveals a hidden route.
+- Never use one for routine hits, repeated kills, or tutorial reminders during danger. Never stop play or move the camera for one.
+- Try the upper leading corner inside the safe area, then the opposite corner. If neither is clear, skip it.
+- At most 25%† of usable width, one at a time, 0.9 s† on screen, 3 s† between insets.
+- Any clue shown in an inset must also stay available in the codex or dossier.
+
+### Captions and speech cards
+
+- Location, time, and orders go in rectangular strips with no tail.
+- Speech goes on bone with a black edge and a short tail aimed at the speaker. Over comms, replace the tail with a callsign and radio mark. Only a speaker gets a tail; buttons and cards never do.
+- The reader advances story cards and can reopen past dialogue.
+
+### Sound words as drawn objects
+
+- Draw the word at runtime from localized text in the display face. Apply the shape, outline, and offset with text transforms or vector paths, never as a baked image.
+- Shape the word like its force: sharp rising wedges for a fracture, a wide squat baseline for a landing.
+- Bone letters, heavy black outline. Add a blood offset for damage or a hellfire edge for heat. **Never toxic-green lettering.**
+- Place it beside the contact point, in open space along the recoil. It may cross only its own burst or inset border, by at most 10%† of letter height, and never a gutter.
+- One† sound word on screen at a time, for 0.5 s†. A volley merges into its strongest beat. A banner or callout may show beside it; if they compete for space, the sound word goes first.
+- Every decorative sound word must be removable without losing an instruction.
+
+### Menus as pages
+
+- Pause frames the frozen action beside a column of verbs, with objective and kit in a lower strip. Resume has the strongest contrast.
+- Mark selection three ways: a pointer, a changed outline, and a blood fill.
+- Dossiers combine a portrait, gear, and field notes. On narrow screens, stack them in reading order and keep the main action in reach.
+
+### Line, shadow, and the 3D cel look
+
+Rules for the Unreal games, so 3D reads as the same comic:
+
+- Ink visible silhouettes and major overlaps: 2 pt† for close weapons and hands, 1.5 pt† for midrange figures, 1 pt† for distant threats. Interior lines are lighter. Drop them before they shimmer or fill the gaps between limbs.
+- Below the lit base, use two† hard shadow steps: one broad material shadow and one near-black contact shadow. No smooth falloff.
+- Keep the low hellfire rim on one side only.
+- Group wear into deliberate chips and welds. Suppress fine texture and normal-map noise with distance; far scenery becomes broad flat masses.
+- No halftone, stipple, speckle, or dithering in textures, shaders, or effects.
+
+### iPhone and accessibility checks
+
+- In SwiftUI narrative pages, support Dynamic Type and reflow panels before shrinking text. Start body copy at 17 pt† and touch targets at 44 × 44 pt. VoiceOver order matches reading order.
+- With Reduce Motion on, replace shakes, zooms, and sliding panels with still cuts. Keep the timing and meaning.
+- Pair every danger colour with its own shape and label.
+- Test on the smallest supported iPhone: in motion, muted, in greyscale, and at large text sizes. The player must still find the attacker, the selected action, and the next objective.
+
+---
+
+## 17. Lettering and voice
+
+Words on the page are instruments, not wallpaper: bold, sparse, readable at a glance.
+
+### Three kinds of combat word
+
+| Kind | Job | Rule |
+|---|---|---|
+| **Sound word** | decoration: the noise of an impact | may vanish without loss; hidden from VoiceOver |
+| **Callout** | information: `HEADSHOT!`, `RELOAD`, `EMPTY`, `LOCKED` | stays in a HUD status card; has a VoiceOver equivalent |
+| **Banner** | a change in the fight: `BREACH SURGE`, `BREACH SEALED`, `BREACH-BOSS`, `ELITE WAVE` | keeps its space first, then callouts, then sound words; has a VoiceOver equivalent |
+
+### Rules
+
+- **Silence is the default.** No words for footsteps, chip damage, burn ticks, single pellets, stray wall shots, or ordinary swarm deaths.
+- **Length.** Sound word: one word, ten characters at most. Callout, banner, menu item: one to three words. Caption: twelve words at most, one beat per panel.
+- **Case.** Sound words, callouts, banners, and headers are ALL CAPS in the display face. Captions, dialogue, and codex notes are sentence case.
+- **Punctuation.** Sound words take no end punctuation; a hyphen inside a compound such as `KA-CHUNK` is fine. A callout or banner may take one `!` for a lethal headshot, a boss arrival, or an emergency. Never `!!`, `?!`, or an ellipsis.
+- **Repetition.** Wait at least 0.5 s† before the same event type letters again. One word per trigger pull or swing, never per pellet or per enemy hit.
+- **Live text only.** Never bake sound words, captions, labels, or menu text into sprites, textures, or panel art. Shipping copy comes from localized strings.
+
+### Approved sound words
+
+Each word belongs to one event, so a player can learn it.
+
+| Event | Words | Use |
+|---|---|---|
+| Light hit | `TAK`, `THUP` | clean single shots only |
+| Heavy hit | `CHUNK`, `CRUNCH` | close shotgun blast, high-knockback hit |
+| Weak-point break | `KRAK` | non-lethal break; a lethal headshot uses the `HEADSHOT!` callout |
+| Blade | `RIP`, `SLASH` | one per connecting swing |
+| Explosion | `BOOM`, `KRA-BOOM` | replaces any smaller word |
+| Fire | `BURN`, `FWOOSH` | ignition or burst, never burn ticks |
+| Reload | `CLACK`, `KA-CHUNK` | beside the `RELOAD` callout |
+| Empty weapon | `CLICK` | beside the `EMPTY` callout |
+| Shield or armour | `PING`, `CLANG` | shield deflect; metal plate |
+| Heavy landing or wall | `THUD` | large bodies and concrete |
+| Breach opening | `REND` | beside the breach banner |
+| Scourge death | `SPLAT`, `BURST` | elites, ruptures, isolated kills |
+| Boss arrival | `THOOM` | beside the boss banner |
+
+### Who speaks, and how
+
+- **[[The-Pyre]]:** clipped orders, burn counts, dry gallows math. Never sermons.
+- **[[The-Wardens]]:** flat logbook prose about walls, clocks, reserves, and cost. Never glory.
+- **[[The-Listeners]]:** quiet field-tape notes: counts, gaps, open questions. They never claim proof.
+- **The [[Scourge]]:** no dialogue, speech card, or narrator. The Choir may replay the voices of the dead and the taken ([[CANON]]). Show that only as a degraded, unverified recording, never as Scourge speech, and never confirm that a person remains.
+
+Voice examples, not new lore:
+
+> **Pyre:** "One repeater left. One tank left. Fair trade."
+> **Warden:** "Hold the choke five minutes. Drop the shutter at red."
+> **Listener:** "Three pulses before the pack reconnects. Record it. Never answer."
+
+---
+
+## 18. Pointers — where the rest lives
 
 - **Tokens (authoritative):** [[DESIGN]] — the 11-color palette, type, UI, shape, and component tokens. Never relitigate them here.
 - **Production boundary:** [[DESIGN]] identifies the Deadrot custody paths; reusable generator tooling lives in `../shipshitgames`.

@@ -80,7 +80,7 @@ sci-fi soldier — the read is **an engineer keeping broken infrastructure alive
 - **Insignia.** A **square / buttressed shield-and-tower sigil**, stencilled in `bone`/off-white on
   gunmetal — the same square, planted, modular shape language as their armor and their towers. No
   flame, no blade; a Pyre sigil is triangular and aggressive, a Warden's is square and grounded
-  ([[Style-Bible]] §8, §13.9).
+  ([[Style-Bible]] §8, §14.9).
 - **Colors & palette.** Strictly within the global palette law — **blood on gunmetal, lit by furnace
   fire.** Bodies and plate are worn steel and `gunmetal`; marks and stencils are `bone`. The one
   permitted accent is **`industrial-yellow` hazard striping, used sparingly** — the only place a
