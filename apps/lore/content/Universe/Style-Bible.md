@@ -254,7 +254,9 @@ A subject is rendered for one of two jobs. **Never request a rim-lit void and a 
 | **HERO / VOID** (the locked look, default) | `void #0a0a0a` + hellfire rim-light | bestiary plates, marketing, the style-ref source, anything seen by a human. Cut out in post with **rembg** (anime/object model) — never chroma-key, because the subject's own dark shadows live against near-black. |
 | **GAME-CUTOUT** | flat solid `#00ff00` chroma-key, no shadow / gradient / reflection / floor | **only** when a clean billboard alpha is the explicit deliverable and rembg-on-void won't do, and only on a native-alpha path (gpt-image-1). Never put `#00ff00` anywhere in the subject. |
 
-**Default to HERO/VOID + rembg.** gpt-image-2 cannot output transparency anyway; do not chase native alpha. The `transparent background` notion refers to the *final delivered cutout*, produced in post — not to the generated frame.
+**Comic-ink cutouts: ask for real transparency.** Black contours vanish into a near-black background, so keying near-black out also erases the ink. For sprites, weapons, pickups, icons, and effects, ask Codex image generation for a transparent background and keep the alpha it returns (checked 2026-12-25). Check the contours on a mid-grey background before promotion.
+
+**HERO/VOID stays the default for art seen whole:** plates, key art, and marketing. Cut a void plate out with rembg only when no transparent version exists, and check the outline afterwards.
 
 **No separate "hi-fi" or website track.** Key art, marketing plates, and website character/bestiary portraits use the same locked comic/cel-ink medium (§1–2) on the HERO/VOID background — not generic concept renders. Any prompt asking for pixel art, halftone dots, stipple, noisy speckled lights, or dotted texture is off-canon unless explicitly marked as legacy scaffolding.
 

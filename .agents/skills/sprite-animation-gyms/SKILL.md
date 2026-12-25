@@ -28,9 +28,10 @@ The whole loop, one line:
 
 - Generate a **front-facing concept at the highest resolution available**: neutral pose,
   **stable silhouette, readable at game scale**. Pass the game concept so it keeps key features.
-- Re-prompt to a **game-ready version on a plain near-black background** and cut it out with
-  `rembg`. Use chroma green only when that fails, and never for Scourge: keying eats the
-  toxic-green breach cores (Style Bible §11).
+- Re-prompt to a **game-ready version on a real transparent background** and keep that alpha.
+  Never key out near-black: it erases the black ink contours. Use chroma green only when no
+  transparent version is possible, and never for Scourge: keying eats the toxic-green breach
+  cores (Style Bible §11).
 - **Clean the ink** before slicing: key out the background, remove matte residue, and check
   that contours stay closed and value shapes stay flat at game scale. Keep the source
   resolution through animation and export to the runtime size last. Do not run `assetgen pixelize` on new Deadrot art: the locked style is comic
