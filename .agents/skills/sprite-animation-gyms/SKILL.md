@@ -1,12 +1,12 @@
 ---
 name: sprite-animation-gyms
-description: Produce and validate animated 2D/billboard sprites for a Ship Shit Games title — generate animations with VIDEO models (Grok Imagine, 1s-clip rule) instead of image-gen sheets, pixel-snap AI art to real pixels, and validate every asset in single-scene "gym" harnesses (collision/attack bounds, hit-frame selection, platform collision strips). Also covers the 2D level atlas + JSON manifest and a gizmo-based level editor that persists to level.json. Use when generating/animating sprites, debugging floating or mis-hitting characters, or building element/level editors.
+description: Produce and validate animated 2D/billboard sprites for a Ship Shit Games title — generate animations with VIDEO models (Grok Imagine, 1s-clip rule) instead of image-gen sheets, clean AI art into crisp comic-ink cutouts, and validate every asset in single-scene "gym" harnesses (collision/attack bounds, hit-frame selection, platform collision strips). Also covers the 2D level atlas + JSON manifest and a gizmo-based level editor that persists to level.json. Use when generating/animating sprites, debugging floating or mis-hitting characters, or building element/level editors.
 license: MIT
 metadata:
   version: "0.1.0"
   tags: "sprites, animation, ai-generation, gym, level-editor, 2d"
   author: Ship Shit Games
-when_to_use: "animate a sprite, generate a walk cycle, character looks like it's floating, attack doesn't register on the right frame, build a character gym, build a level editor, pixel-snap AI art, parallax background, sprite atlas"
+when_to_use: "animate a sprite, generate a walk cycle, character looks like it's floating, attack doesn't register on the right frame, build a character gym, build a level editor, clean up AI art, parallax background, sprite atlas"
 ---
 
 # Sprite Animation & Gyms
@@ -22,17 +22,19 @@ tool is `@shipshitgames/research` in the studio monorepo (Studio cockpit → **R
 
 The whole loop, one line:
 
-> **concept → anchor → animate (video) → snap → slice → atlas → gym → level → game**
+> **concept → anchor → animate (video) → clean → slice → atlas → gym → level → game**
 
 ## Art pipeline (per character/enemy)
 
 - Generate a **front-facing concept at the highest resolution available**: neutral pose,
   **stable silhouette, readable at game scale**. Pass the game concept so it keeps key features.
-- Re-prompt to a **game-ready version on a chroma-green background** so the background keys
-  out cleanly for transparency.
-- **Pixel-snap** the result. AI models only *spoof* pixel art — zoom in and edges are mushy.
-  Snapping gives crisp, **infinitely scalable** real pixels. Our tool: `assetgen pixelize`
-  (see `packages/assetgen/src/pixelize.ts`); the author used Sprite Fusion Pixel Snapper.
+- Re-prompt to a **game-ready version on a plain near-black background** and cut it out with
+  `rembg`. Use chroma green only when that fails, and never for Scourge: keying eats the
+  toxic-green breach cores (Style Bible §11).
+- **Clean the ink** before slicing: key out the background, remove matte residue, and check
+  that contours stay closed and value shapes stay flat at game scale. Keep the source
+  resolution through animation and export to the runtime size last. Do not run `assetgen pixelize` on new Deadrot art: the locked style is comic
+  ink, and that tool only maintains legacy pixel sprites. The source build pixel-snapped here.
 - Generate a **west/left-facing** anchor and **flip horizontally** for the right-facing one —
   don't generate both.
 
@@ -114,7 +116,7 @@ straight back to the offending entry.
 
 **Do**
 - Animate locomotion with a video model; keep clips ≤1s; stitch into a `sprite-anim` sheet.
-- Pixel-snap every AI sprite before slicing (`assetgen pixelize`).
+- Clean contours, alpha, and matte residue on every AI sprite before slicing.
 - Validate bounds + hit-frames in a gym before wiring the asset into a game.
 - Persist levels and enemy configs to JSON on disk.
 

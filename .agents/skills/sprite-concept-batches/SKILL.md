@@ -97,9 +97,9 @@ Use case: stylized-concept
 Asset type: 2D game character/enemy concept sprite, full-body cutout for <game>.
 Primary request: Create one full-body concept sprite for <canon target>, <role>.
 
-Style: dark, gritty, DOOM-like game sprite rendering; blood, rust, gunmetal, bone,
-hellfire ember light, grimy industrial surfaces, high contrast, heavy shadows, NO neon;
-sharp painterly game asset, not pixel art, not photorealistic.
+Style: clean comic-book / cel-shaded ink, bold black contours, flat readable value shapes; blood, rust, gunmetal, bone,
+hellfire ember light, grimy industrial surfaces, high contrast, graphic flat shadows, NO neon;
+not pixel art, no halftone or stipple, not painterly, not photorealistic.
 
 Character/Creature design: <from lore stub prompt seed + gameplay read>. For Scourge,
 state the host family and show the parasite wearing, consuming, or rewriting that host/medium.

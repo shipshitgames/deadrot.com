@@ -53,10 +53,12 @@ Do not leave generated assets only under `$CODEX_HOME/generated_images`.
 6. Runtime promotion is a separate step. Do not write generated raw images
    straight into `games/<game>/...` without cleanup, format conversion, manifest
    updates, and validation.
-   - For pixel-art sprites, a high-res master is not enough. It must match the
-     runtime visual lock, include strict front/true-side/back views, and survive
+   - For runtime sprites, a high-res comic-ink master is not enough. It must match the
+     runtime visual lock, include the views its game camera needs, and survive
      target-size cleanup before runtime promotion.
-   - Treat 3/4-only sheets as concept references, not production masters.
+   - FPS billboards need strict front, true-side, and back views; treat 3/4-only
+     sheets as concept references there. Isometric and side-on games follow their
+     own camera in Style Bible §10.
 7. Run:
 
    ```bash

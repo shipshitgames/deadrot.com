@@ -46,8 +46,8 @@ Use these folder names consistently inside an archive batch:
 - `promising-needs-cleanup/raw/` - chroma-backed sprites, weapons, projectiles,
   pickups, icons, or sheets that need alpha cleanup, cropping, style work, and
   semantic naming.
-- `to_delete/raw/` - off-brand, malformed, generic, duplicate, non-pixel-art, or
-  low-priority outputs staged for human review before removal.
+- `to_delete/raw/` - off-brand, malformed, generic, duplicate, off the locked comic-ink
+  style, or low-priority outputs staged for human review before removal.
 - `approved-source/` - optional temporary staging for files that are ready to be
   renamed into `sources/generated`.
 
@@ -81,8 +81,9 @@ least one of these uses:
 - Composition worth regenerating even if text is malformed.
 
 Send to `to_delete/raw` when it is generic, text-mangled with no useful
-composition, duplicate noise, off-brand sci-fi, not Deadrot, or merely
-non-pixel concept art with no reference value.
+composition, duplicate noise, off-brand sci-fi, not Deadrot, or outside the
+locked comic-ink style (pixel art, halftone, smooth 3D, photoreal) with no
+reference value.
 
 ## Promotion rules
 
