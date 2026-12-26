@@ -6,19 +6,24 @@ struct PageArt: View {
     let touch: TouchState
     /// When the reader opened the page. Nil keeps the art still.
     let opened: Date?
+    /// Drawn into the scene behind its front cutout, so it takes the same camera, light and shake.
+    let inked: AnyView?
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(Tilt.self) private var tilt
     @State private var art: UIImage?
     @State private var depth: UIImage?
+    @State private var front: UIImage?
 
-    init(page: Page, touch: TouchState, opened: Date?) {
+    init(page: Page, touch: TouchState, opened: Date?, inked: AnyView? = nil) {
         self.page = page
         self.touch = touch
         self.opened = opened
+        self.inked = inked
         // Loaded here because a turning page is drawn before any task runs.
         _art = State(initialValue: UIImage(contentsOfFile: page.artURL.path))
         _depth = State(initialValue: UIImage(contentsOfFile: page.depthURL.path))
+        _front = State(initialValue: page.frontURL.flatMap { UIImage(contentsOfFile: $0.path) })
     }
 
     var body: some View {
@@ -28,9 +33,21 @@ struct PageArt: View {
                 let moment = Moment(page: page, time: time, touch: touch)
                 ZStack {
                     if let art, let depth {
+                        let reach = CGSize(width: 80, height: 80)
                         Image(uiImage: art)
                             .resizable()
-                            .layerEffect(shader(moment, space.size, depth), maxSampleOffset: CGSize(width: 80, height: 80))
+                            .layerEffect(shader(moment, space.size, depth), maxSampleOffset: reach)
+                        if let inked {
+                            // Letters follow the camera, shake and light, but never smear with the smoke behind them.
+                            inked
+                                .compositingGroup()
+                                .layerEffect(shader(moment, space.size, depth, letters: true), maxSampleOffset: reach)
+                            if let front {
+                                Image(uiImage: front)
+                                    .resizable()
+                                    .layerEffect(shader(moment, space.size, depth), maxSampleOffset: reach)
+                            }
+                        }
                     }
                     if !reduceMotion {
                         ParticleField(moment: moment)
@@ -44,16 +61,16 @@ struct PageArt: View {
         .accessibilityIdentifier("art")
     }
 
-    private func shader(_ moment: Moment, _ size: CGSize, _ depth: UIImage) -> Shader {
+    private func shader(_ moment: Moment, _ size: CGSize, _ depth: UIImage, letters: Bool = false) -> Shader {
         let view = reduceMotion ? (1.0, 0.0, 0.0) : camera(moment)
-        let lean = reduceMotion ? .zero : lean(moment.time)
+        let lean = reduceMotion || letters ? .zero : lean(moment.time)
         return ShaderLibrary.pageArt(
             .float2(size),
             .float(moment.time),
             .float3(view.0, view.1, view.2),
             .float2(lean),
             .image(Image(uiImage: depth)),
-            .floatArray(page.effects.flatMap { floats($0, moment) })
+            .floatArray(page.effects.filter { !letters || $0.kind == .light }.flatMap { floats($0, moment) })
         )
     }
 

@@ -73,4 +73,23 @@ import XCTest
         app.buttons["Read again"].tap()
         XCTAssertTrue(app.buttons["Start reading"].waitForExistence(timeout: 6))
     }
+
+    /// Only a comic pack has panels: taps reveal them, then turn the page.
+    func testTapsRevealPanelsThenTurnThePage() throws {
+        open(1)
+        expectPage(1)
+        try XCTSkipUnless(app.otherElements["comic"].waitForExistence(timeout: 3), "Not a comic")
+        let edge = app.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5))
+        edge.tap()
+        XCTAssertTrue(app.images.matching(identifier: "art").element(boundBy: 1).waitForExistence(timeout: 3))
+        expectPage(1)
+        for _ in 0..<12 where app.buttons["pageNumber"].label.hasPrefix("Page 1 ") {
+            edge.tap()
+            sleep(2)
+        }
+        expectPage(2)
+        swipe(from: 0.1, to: 0.9)
+        expectPage(1)
+        XCTAssertGreaterThan(app.images.matching(identifier: "art").count, 1, "A page already read opens complete")
+    }
 }

@@ -13,6 +13,14 @@ struct PageView: View {
     private var isOpen: Bool { reader.leaf == leaf && reader.isAwake }
 
     var body: some View {
+        if let panels = page?.panels {
+            ComicPage(panels: panels, leaf: leaf, reader: reader, isOpen: isOpen)
+        } else {
+            prose
+        }
+    }
+
+    private var prose: some View {
         GeometryReader { screen in
             let footer: CGFloat = (1...reader.book.pages.count).contains(leaf) ? 64 : 0
             let art = CGSize(width: screen.size.width, height: screen.size.width * 1.5)

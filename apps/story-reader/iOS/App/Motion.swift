@@ -13,6 +13,16 @@ final class TouchState {
     /// Seconds a drag takes to finish after the reader lets go early.
     static let followThrough = 0.3
 
+    /// Completes the touch without a finger.
+    func perform(_ touch: Touch, at now: Double) {
+        used = true
+        progress = 1
+        pressedAt = now
+        releasedAt = touch.kind == .hold ? now + 2 : now
+        doneAt = now
+        touch.haptic?.play()
+    }
+
     func pull(at time: Double) -> Double {
         guard let releasedAt else { return progress }
         return progress + (1 - progress) * smooth((time - releasedAt) / Self.followThrough)
@@ -37,8 +47,8 @@ struct Moment {
         case .done where touch.used:
             began = touch.doneAt
         default:
-            // Nobody touched it: the story moves on by itself.
-            began = page.readingTime(to: start.cue)
+            // Nobody touched it: the story moves on by itself. A comic panel has no cue and waits.
+            began = start.cue.map { page.readingTime(to: $0) }
         }
         guard let began, time >= began + delay else { return nil }
         return time - began - delay

@@ -28,9 +28,14 @@ struct Page: Decodable {
     let effects: [Effect]
     let particles: [Particles]
     let touch: Touch?
+    /// A comic page. Its own art is then only the picture in the page list.
+    let panels: [Panel]?
+    /// The pack has a cutout of what stands in front, so a sound word can pass behind it.
+    let front: Bool?
 
     var artURL: URL { file("art", "jpg") }
     var depthURL: URL { file("depth", "png") }
+    var frontURL: URL? { front == true ? file("front", "png") : nil }
 
     private func file(_ folder: String, _ type: String) -> URL {
         Book.folder.appending(path: "\(folder)/page-\(String(format: "%02d", art)).\(type)")
@@ -44,6 +49,37 @@ struct Page: Decodable {
         let wordsPerSecond = 4.0
         return Double(story[..<found.lowerBound].split(separator: " ").count) / wordsPerSecond
     }
+}
+
+/// One comic panel. Positions are fractions of the comic page; a tap reveals the next panel.
+struct Panel: Decodable {
+    /// Top left, top right, bottom right, bottom left.
+    let corners: [[Double]]
+    /// Left, top and width of the part of the art shown, as fractions of the art.
+    let focus: [Double]
+    let shot: Page
+    let letters: [Letter]
+}
+
+struct Letter: Decodable {
+    enum Kind: String, Decodable {
+        case caption, speech, radio, sound
+    }
+
+    let kind: Kind
+    let text: String
+    /// Centre on the comic page, or for a sound word its source in the art: a muzzle, a lever.
+    let at: [Double]
+    let width: Double?
+    /// The speaker's mouth.
+    let tail: [Double]?
+    /// Sideways bow of the tail, as a fraction of its length.
+    let bow: Double?
+    /// Callsign on a radio card.
+    let from: String?
+    let start: Trigger
+    /// Where a sound word stands in the art: top left, top right, bottom right, bottom left.
+    let quad: [[Double]]?
 }
 
 struct Camera: Decodable {

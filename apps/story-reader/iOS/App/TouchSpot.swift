@@ -130,11 +130,7 @@ private final class SpotView: UIView {
 
     override func accessibilityActivate() -> Bool {
         guard let touch, let state, let now else { return false }
-        state.used = true
-        state.progress = 1
-        state.pressedAt = now
-        state.releasedAt = touch.kind == .hold ? now + 2 : now
-        finish(touch, state, now)
+        state.perform(touch, at: now)
         return true
     }
 }

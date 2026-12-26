@@ -99,7 +99,8 @@ static float reach(device const float *e, float2 p, float depth) {
         if (m <= 0) continue;
         half weight = e[11] > 0 ? glow : 1.0h;
         color.rgb *= max(0.0h, 1 + m * half(e[11]) * weight);
-        color.rgb += m * half3(e[12], e[13], e[14]) * (0.15h + glow);
+        color.rgb += m * half3(e[12], e[13], e[14]) * (0.15h * color.a + glow);
     }
-    return half4(clamp(color.rgb, 0.0h, 1.0h), 1);
+    // Lettering and cutouts are clear around their shapes, and must stay so.
+    return half4(clamp(color.rgb, 0.0h, color.a), color.a);
 }
