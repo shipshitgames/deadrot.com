@@ -689,7 +689,7 @@ Words on the page are instruments, not wallpaper: bold, sparse, readable at a gl
 
 - **Silence is the default.** No words for footsteps, chip damage, burn ticks, single pellets, stray wall shots, or ordinary swarm deaths.
 - **Length.** Sound word: one word, ten characters at most. Callout, banner, menu item: one to three words. Caption: twelve words at most, one beat per panel.
-- **Case.** Sound words, callouts, banners, and headers are ALL CAPS in the display face. Captions, dialogue, and codex notes are sentence case.
+- **Case.** Sound words, callouts, banners, and headers are ALL CAPS in the display face. Dialogue in balloons and radio cards is ALL CAPS in the comic lettering face; VoiceOver still reads it in sentence case. Captions and codex notes are sentence case.
 - **Punctuation.** Sound words take no end punctuation; a hyphen inside a compound such as `KA-CHUNK` is fine. A callout or banner may take one `!` for a lethal headshot, a boss arrival, or an emergency. Never `!!`, `?!`, or an ellipsis.
 - **Repetition.** Wait at least 0.5 s† before the same event type letters again. One word per trigger pull or swing, never per pellet or per enemy hit.
 - **Live text only.** Never bake sound words, captions, labels, or menu text into sprites, textures, or panel art. Shipping copy comes from localized strings.
