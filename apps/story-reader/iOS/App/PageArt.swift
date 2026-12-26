@@ -38,7 +38,7 @@ struct PageArt: View {
                             .resizable()
                             .layerEffect(shader(moment, space.size, depth), maxSampleOffset: reach)
                         if let inked {
-                            // Letters follow the camera, shake and light, but never smear with the smoke behind them.
+                            // Letters follow the camera, the shake and any glow, but never smear with smoke or dim with a lamp.
                             inked
                                 .compositingGroup()
                                 .layerEffect(shader(moment, space.size, depth, letters: true), maxSampleOffset: reach)
@@ -70,7 +70,7 @@ struct PageArt: View {
             .float3(view.0, view.1, view.2),
             .float2(lean),
             .image(Image(uiImage: depth)),
-            .floatArray(page.effects.filter { !letters || $0.kind == .light }.flatMap { floats($0, moment) })
+            .floatArray(page.effects.filter { !letters || $0.kind == .light && ($0.amount ?? 0) > 0 }.flatMap { floats($0, moment) })
         )
     }
 
