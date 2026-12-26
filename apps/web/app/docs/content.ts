@@ -1,6 +1,6 @@
 // Data-only content for the public docs page. No JSX lives here; the sibling
 // page.tsx is pure layout over these records.
-import { BookOpen, type LucideIcon, RadioTower, Server, Swords } from "lucide-react";
+import { BookOpen, type LucideIcon, RadioTower, Swords } from "lucide-react";
 
 export const contents = [
   { label: "Start", href: "#start" },
@@ -109,12 +109,6 @@ export const appSurfaces: {
   href?: string;
   description: string;
 }[] = [
-  {
-    icon: Server,
-    path: "apps/api",
-    title: "Player API",
-    description: "The Bun/Postgres API for player-facing Deadrot services.",
-  },
   {
     icon: BookOpen,
     path: "apps/web",

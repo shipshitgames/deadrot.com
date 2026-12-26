@@ -5,7 +5,6 @@ import Link from "next/link";
 import { FactionCardGrid } from "@/components/faction/faction-card-grid";
 import { Backdrop } from "@/components/site/atmosphere";
 import { Eyebrow } from "@/components/site/eyebrow";
-import { Waitlist } from "@/components/site/waitlist";
 import { Button } from "@/components/ui/button";
 import { assetUrl } from "@/lib/assets";
 import { accentVars, universe } from "@/lib/content";
@@ -32,7 +31,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = createSocialMetadata({
   title: "DEADROT",
   description:
-    "A blood-soaked Ship Shit Games universe. Watch the builds, explore the factions and lore, and join the waitlist for download-only mobile releases.",
+    "A blood-soaked Ship Shit Games universe. Watch the builds, explore the factions and lore, and follow the download-only mobile releases.",
   path: "/",
   openGraphTitle: "DEADROT - Ship Shit Games",
 });
@@ -91,7 +90,7 @@ export default function Home() {
               variant="outline"
               className="border-gunmetal font-display uppercase tracking-widest text-bone hover:border-hellfire hover:text-hellfire"
             >
-              <a href="#waitlist">Join the waitlist</a>
+              <a href="#releases">See mobile releases</a>
             </Button>
           </div>
         </div>
@@ -188,27 +187,6 @@ export default function Home() {
       {/* ── FACTIONS ─────────────────────────────────────────────────────── */}
       <section id="factions" className="relative scroll-mt-16 border-t border-gunmetal/40 px-6 py-24">
         <FactionCardGrid />
-      </section>
-
-      {/* ── WAITLIST ─────────────────────────────────────────────────────── */}
-      <section
-        id="waitlist"
-        style={accentVars("hellfire")}
-        className="relative scroll-mt-16 border-t border-gunmetal/40 px-6 py-24"
-      >
-        <div className="mx-auto flex max-w-7xl flex-col items-start">
-          <Eyebrow>Through the breach</Eyebrow>
-          <h2 className="mt-3 max-w-3xl font-display text-4xl font-bold uppercase leading-tight tracking-tight text-bone sm:text-5xl">
-            Be first through the breach
-          </h2>
-          <p className="mt-5 max-w-xl leading-relaxed text-ash">
-            Get build clips, TestFlight invitations, and download links the moment Deadrot mobile releases go live. No
-            spam, just the war.
-          </p>
-          <div className="relative mt-9 w-full">
-            <Waitlist />
-          </div>
-        </div>
       </section>
     </main>
   );

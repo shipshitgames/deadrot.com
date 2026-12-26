@@ -1,6 +1,6 @@
 name: Web E2E
 
-# Smoke coverage for the hub/marketing surface (apps/web) — the waitlist + game
+# Smoke coverage for the hub/marketing surface (apps/web) — the home page + game
 # access states (#355). Kept separate from the game E2E (e2e.yml), which shards
 # per game and never picks up apps/web changes. Playwright boots `next dev` itself
 # (apps/web/playwright.config.ts), so no game dev servers are needed here.

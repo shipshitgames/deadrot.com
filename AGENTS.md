@@ -19,7 +19,6 @@ Scope: this entire `deadrotcom` repository.
 - `packages/assets` is the canonical shared asset package for Deadrot games.
 - `packages/catalog`, `packages/game-kit`, `packages/ui`, and
   `packages/warline` are runtime packages consumed by shipped games.
-- `apps/api` is the player-facing Bun/Postgres API.
 
 ## Boundary
 

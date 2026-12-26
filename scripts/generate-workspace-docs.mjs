@@ -21,7 +21,7 @@ function markdownTable(rows) {
   ].join("\n");
 }
 
-const apps = ["apps/api", "apps/lore", "apps/web"].map(packageAt);
+const apps = ["apps/lore", "apps/web"].map(packageAt);
 const games = [
   "apps/games/brawl",
   "apps/games/deadlane",

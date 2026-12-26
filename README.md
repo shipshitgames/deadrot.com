@@ -24,8 +24,7 @@ Generated game assets and runtime packs ship from this repo.
 ## Apps
 
 - `apps/web` - live Next 16 hub for the universe front, game gallery, factions,
-  waitlist, and game loader.
-- `apps/api` - Bun/Postgres API for player-facing Deadrot services.
+  and game loader.
 - `apps/lore` - Quartz-based lore and canon vault for the DEADROT universe.
 - `apps/games/scourge-survivors` - playable React/Vite/Three.js FPS survivor
   slice with PartyKit support, unit tests, and Playwright E2E.
