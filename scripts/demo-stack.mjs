@@ -6,7 +6,6 @@ import { GAME_APPS } from "../packages/catalog/index.js";
 
 const repoRoot = resolve(new URL("..", import.meta.url).pathname);
 const webPort = parsePort(process.env.DEADROT_DEMO_WEB_PORT, 3000, "DEADROT_DEMO_WEB_PORT");
-const apiPort = parsePort(process.env.DEADROT_DEMO_API_PORT, 3004, "DEADROT_DEMO_API_PORT");
 const selectedGames = parseGameSelection(process.env.DEMO_GAME_SLUGS);
 
 const processes = [
@@ -19,20 +18,6 @@ const processes = [
       NEXT_PUBLIC_POSTHOG_KEY: "",
       NEXT_PUBLIC_SENTRY_DSN: "",
       FLAG_OVERRIDES: process.env.FLAG_OVERRIDES ?? "{}",
-    },
-  },
-  {
-    id: "api",
-    command: "bun",
-    args: ["run", "--cwd", "apps/api", "dev"],
-    url: `http://127.0.0.1:${apiPort}/health/live`,
-    env: {
-      ALLOWED_ORIGINS: process.env.ALLOWED_ORIGINS ?? `http://127.0.0.1:${webPort},http://localhost:${webPort}`,
-      CDN_ORIGIN: process.env.CDN_ORIGIN ?? `http://127.0.0.1:${webPort}/assets`,
-      DATABASE_SSL_MODE: process.env.DATABASE_SSL_MODE ?? "disable",
-      HOST: "127.0.0.1",
-      PORT: String(apiPort),
-      SERVICE_NAME: "deadrot-api",
     },
   },
   ...selectedGames.map((game) => ({
@@ -65,8 +50,6 @@ try {
   console.log("");
   console.log("Deadrot demo stack is reachable.");
   console.log(`Hub: http://127.0.0.1:${webPort}`);
-  console.log(`API live: http://127.0.0.1:${apiPort}/health/live`);
-  console.log(`API ready/degraded: http://127.0.0.1:${apiPort}/health/ready`);
   console.log("Run `bun run demo:smoke` in another terminal for a URL report.");
 } catch (error) {
   console.error(error instanceof Error ? error.message : String(error));

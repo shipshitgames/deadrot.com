@@ -1,14 +1,11 @@
-import { tmpdir } from "node:os";
-import { join } from "node:path";
 import { defineConfig, devices } from "@playwright/test";
 
 // Web (hub) E2E — kept SEPARATE from the root playwright.config.ts, which boots the
 // per-game Vite dev servers. This one boots `next dev` for apps/web only and drives
-// the marketing/access surface (waitlist + game-card access states, #355). Desktop +
-// mobile projects satisfy AC5 ("mobile + desktop smoke tests cover the waitlist path").
+// the marketing/access surface (home + game-card access states, #355) on
+// desktop and mobile.
 //
-// No Clerk env is set (lib/access.ts authEnabled === false), so the smoke path never depends on auth being configured. Waitlist success still requires a
-// durable write: E2E explicitly uses an fsynced JSONL file under the OS temp dir.
+// No Clerk env is set (lib/access.ts authEnabled === false), so the smoke path never depends on auth being configured.
 
 const CI = Boolean(process.env.CI);
 const PORT = Number(process.env.WEB_E2E_PORT ?? 3100);
@@ -43,7 +40,6 @@ export default defineConfig({
     env: {
       ...process.env,
       FLAG_OVERRIDES: process.env.FLAG_OVERRIDES ?? JSON.stringify({ "game-rothulk-visible": false }),
-      WAITLIST_LOCAL_FILE: process.env.WAITLIST_LOCAL_FILE ?? join(tmpdir(), `deadrot-waitlist-e2e-${PORT}.jsonl`),
     },
   },
   projects: [

@@ -8,7 +8,6 @@ Regenerate with `bun run docs:catalog`; CI checks it with `bun run docs:catalog:
 
 | Workspace | Package |
 | --- | --- |
-| `apps/api` | `deadrot-api` |
 | `apps/lore` | `lore` |
 | `apps/web` | `web` |
 

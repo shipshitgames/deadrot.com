@@ -7,11 +7,11 @@ describe("accessState", () => {
   test("maps dev-status to a preview state", () => {
     expect(accessState("PLAYABLE")).toBe("available");
     expect(accessState("IN DEV")).toBe("preview");
-    expect(accessState("CONCEPT")).toBe("waitlist");
+    expect(accessState("CONCEPT")).toBe("concept");
   });
 
-  test("an unknown status degrades to waitlist (never throws)", () => {
-    expect(accessState("MYSTERY" as GameStatus)).toBe("waitlist");
+  test("an unknown status degrades to concept (never throws)", () => {
+    expect(accessState("MYSTERY" as GameStatus)).toBe("concept");
   });
 
   test("no label sells a game or calls a browser build finished", () => {

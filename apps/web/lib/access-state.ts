@@ -4,10 +4,10 @@ import type { GameStatus } from "@/lib/content";
 // free, frozen preview; the shipped games are mobile downloads. Distinct from the
 // dev-status (`GameStatus`: PLAYABLE / IN DEV / CONCEPT, which is build maturity).
 
-export type AccessState = "available" | "preview" | "waitlist";
+export type AccessState = "available" | "preview" | "concept";
 
 /** The states in presentation order. */
-export const ACCESS_STATE_ORDER = ["available", "preview", "waitlist"] as const;
+export const ACCESS_STATE_ORDER = ["available", "preview", "concept"] as const;
 
 export function accessState(status: GameStatus): AccessState {
   switch (status) {
@@ -17,12 +17,12 @@ export function accessState(status: GameStatus): AccessState {
       return "preview";
     default:
       // CONCEPT: a design target, nothing to play yet.
-      return "waitlist";
+      return "concept";
   }
 }
 
 export const ACCESS_STATE_LABEL: Record<AccessState, string> = {
   available: "Web preview",
   preview: "Early preview",
-  waitlist: "Waitlist",
+  concept: "Concept",
 };
