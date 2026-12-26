@@ -20,15 +20,15 @@ colors:
 typography:
   display:
     fontFamily: "\"SSG Comic Condensed\", \"Arial Black\", Impact, sans-serif"
-    fontWeight: 800
+    fontWeight: 700
     letterSpacing: "0em"
     textTransform: "uppercase"
   body:
-    fontFamily: "\"SSG Comic Condensed\", \"Arial Black\", Impact, sans-serif"
-    fontWeight: 600
+    fontFamily: "\"SSG Comic Body\", \"Trebuchet MS\", system-ui, sans-serif"
+    fontWeight: 400
     lineHeight: 1.35
   mono:
-    fontFamily: "\"SSG Comic Condensed\", \"Arial Black\", Impact, sans-serif"
+    fontFamily: "\"SSG Comic Body\", \"Trebuchet MS\", system-ui, sans-serif"
 rounded:
   none: "0px"
   sm: "2px"
@@ -148,7 +148,8 @@ Rule: **red + fire + metal + bone.** Toxic-green is reserved for the Scourge. Ne
 
 - **Display** — SSG Comic Condensed / heavy condensed comic display, UPPERCASE,
   zero tracking. Use for title, menu, HUD labels, and impact words.
-- **Body** — condensed comic sans for readable player-facing UI.
+- **Body** — SSG Comic Body (Inter), sentence case, for descriptions, lore and
+  any text longer than a short label.
 - **Mono** — tabular numerics where possible for counters, ammo, and timers.
 
 ## Layout
