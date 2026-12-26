@@ -96,7 +96,7 @@ Start here, follow the links, open the graph view.
 - Pyre / Scourge Survivors: [[Ranger]], [[Bulwark]], [[Vector]], [[Patch]]
 - Wardens / Deadlane: [[Lane-Gunner]], [[Warden-Bastion]]
 - Pactfall: [[Pyre-Duelist]], [[Pyre-Cauterizer]], [[Warden-Bastion]], [[Warden-Artillerist]], [[Trucebreaker]]
-- Brawl: [[Pyre-Duelist]], [[Warden-Bastion]], [[Render]], [[Trucebreaker]]
+- Brawl: [[Ditch]], [[Pyre-Duelist]], [[Warden-Bastion]], [[Render]], [[Trucebreaker]]
 - Starblight: [[Pyre-Interceptor-Pilot]], [[Warden-Defense-Pilot]], [[Scourge-Fighter]], [[Spore-Casket]], [[Orbital-Breach-Carrier]]
 - Redline: [[Pyre-Courier]], [[Warden-Courier]]
 - Rothulk: [[Pyre-Saboteur]]
