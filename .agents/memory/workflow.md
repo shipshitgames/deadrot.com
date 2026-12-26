@@ -70,7 +70,8 @@ release time (see below) so merges stay quick.
   - `deploy`: promotes the whole catalog (all games + web + lore) to Vercel
     production via `scripts/deploy-changed-games.mjs --all`.
   - `deploy-api`: builds/pushes the `deadrot-api` image to ghcr and deploys it,
-    co-located on the `shipshit-api` EC2 host over Tailscale SSH.
+    co-located on the `shipshit-api` EC2 host over Tailscale
+    with the `EC2_SSH_KEY` org secret.
 - Pushing to `master` does **not** deploy on its own — a release is always a
   deliberate tag.
 - Do not cut a release tag without explicit confirmation.

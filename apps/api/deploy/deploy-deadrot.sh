@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Runs ON the us-west-1 EC2 host that serves api.deadrot.com (52.8.153.188 /
-# i-00e74422e719396c3), co-located with api.shipshit.dev. CI scps this +
-# docker-compose.deadrot.yml to ~/cloud/docker and invokes it over Tailscale SSH.
+# i-00e74422e719396c3), co-located with api.shipshit.dev. CI scps this
+# to ~/cloud/docker and invokes it over SSH via Tailscale. Uses plain `docker run`:
+# the host has no docker compose plugin (same as api.shipshit.games).
 # Deploys ONLY the api-deadrot-com container and hydrates deadrot's OWN env from its
-# dedicated SSM subtree — it never touches the api.shipshit.dev compose, scripts,
+# dedicated SSM subtree — it never touches the api.shipshit.dev scripts,
 # container, or its shared .env.production.
 #
 # The container is named `api-deadrot-com` and joins the shared external `shipshit`
@@ -27,7 +28,7 @@ cd "$(dirname "$0")" # ~/cloud/docker
 : "${GHCR_USER:?GHCR_USER required}"
 : "${GHCR_TOKEN:?GHCR_TOKEN required}"
 
-COMPOSE="docker-compose.deadrot.yml"
+IMAGE="ghcr.io/shipshitgames/deadrot.com/api:${IMAGE_TAG}"
 ENV_FILE=".env.deadrot.production"
 CONTAINER="api-deadrot-com"
 NETWORK="shipshit"
@@ -92,16 +93,35 @@ fi
 mv "${tmp}" "${ENV_FILE}"
 trap - EXIT
 
-# The compose file declares the `shipshit` network external; create it if missing
-# (idempotent — api.shipshit.dev's deploy may have created it already, or we do).
+# Shared with api.shipshit.dev and Caddy; create it if missing (idempotent).
 echo "==> ensure docker network ${NETWORK}"
 docker network inspect "${NETWORK}" >/dev/null 2>&1 || docker network create "${NETWORK}" >/dev/null
 
-export IMAGE_TAG
+# HOST/PORT must stay 0.0.0.0/3004 to match the Caddy upstream. `-e` wins over
+# --env-file, so editing these keys in SSM has no effect here. The published port
+# is localhost-only, for the health check below; public traffic comes via Caddy.
+start_container() {
+  docker run -d \
+    --name "${CONTAINER}" \
+    --restart unless-stopped \
+    --security-opt no-new-privileges:true \
+    --cap-drop ALL \
+    --network "${NETWORK}" \
+    -p 127.0.0.1:3004:3004 \
+    --env-file "${ENV_FILE}" \
+    -e NODE_ENV=production \
+    -e HOST=0.0.0.0 \
+    -e PORT=3004 \
+    -e SERVICE_NAME=deadrot-api \
+    -e ALLOWED_ORIGINS=https://deadrot.com,https://www.deadrot.com \
+    -e CDN_ORIGIN=https://cdn.deadrot.com \
+    "$1"
+}
+
 echo "==> pull ${CONTAINER} image (${IMAGE_TAG})"
 # Pull BEFORE we touch the live container: a registry hiccup aborts here (set -e)
 # with the running container intact, no rollback needed.
-docker compose -f "${COMPOSE}" pull
+docker pull "${IMAGE}"
 
 # Note the currently-running image so we can roll back if the new one fails to
 # start OR is unhealthy. On the first cutover this is the legacy ECR image; it
@@ -121,7 +141,7 @@ rollback() {
   echo "==> rolling back ${CONTAINER} to ${prev_image}" >&2
   docker image inspect "${prev_image}" >/dev/null 2>&1 || docker pull "${prev_image}" >/dev/null 2>&1 || true
   docker rm -f "${CONTAINER}" >/dev/null 2>&1 || true
-  if DEADROT_IMAGE="${prev_image}" docker compose -f "${COMPOSE}" up -d --force-recreate; then
+  if start_container "${prev_image}"; then
     echo "rollback to ${prev_image} initiated" >&2
     return 0
   fi
@@ -129,21 +149,19 @@ rollback() {
   return 1
 }
 
-# The live `api-deadrot-com` container may not be owned by this compose project (the
-# legacy bootstrap created it with `docker run`), so `compose up` would hit a name
-# conflict. Remove it first, then recreate from the compose definition. From here
-# the old container is gone, so any failure must ATTEMPT ROLLBACK rather than abort
+# Remove the live container first, because the new one needs its name. From here the
+# old container is gone, so any failure must ATTEMPT ROLLBACK rather than abort
 # under `set -e` and leave nothing serving — this is a brief recreate blip on every
-# deploy (rm -> up), matching the api.shipshit.dev house pattern.
+# deploy (rm -> run), matching the api.shipshit.dev house pattern.
 if docker container inspect "${CONTAINER}" >/dev/null 2>&1; then
   echo "==> removing existing ${CONTAINER} container before recreate"
   docker rm -f "${CONTAINER}" >/dev/null
 fi
 
 echo "==> up ${CONTAINER} (${IMAGE_TAG})"
-if ! docker compose -f "${COMPOSE}" up -d --force-recreate; then
-  echo "ERROR: 'compose up' failed for ${CONTAINER}; recent logs:" >&2
-  docker compose -f "${COMPOSE}" logs --tail=80 >&2 || true
+if ! start_container "${IMAGE}"; then
+  echo "ERROR: 'docker run' failed for ${CONTAINER}; recent logs:" >&2
+  docker logs --tail=80 "${CONTAINER}" >&2 || true
   rollback || true
   docker logout ghcr.io >/dev/null 2>&1 || true
   exit 1
@@ -167,7 +185,7 @@ if [ -n "${healthy}" ]; then
 fi
 
 echo "${CONTAINER} did not become healthy in time; recent logs:" >&2
-docker compose -f "${COMPOSE}" logs --tail=80 >&2 || true
+docker logs --tail=80 "${CONTAINER}" >&2 || true
 rollback || true
 docker logout ghcr.io >/dev/null 2>&1 || true
 exit 1
