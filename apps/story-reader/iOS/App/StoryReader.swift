@@ -139,7 +139,7 @@ private struct PageList: View {
                 }
             Text(leaf == 0 ? "Cover" : "\(leaf)")
                 .font(.caption.monospacedDigit())
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.white.opacity(0.65))
         }
     }
 }
