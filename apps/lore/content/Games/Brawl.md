@@ -74,7 +74,7 @@ foundation is fun enough to deserve the netcode.
 ## Current roster
 
 - Pyre: [[Pyre-Duelist]].
-- Wardens: [[Warden-Bastion]].
+- Wardens: [[Ditch]] (lead), [[Warden-Bastion]].
 - Scourge: [[Render]], [[Trucebreaker]].
 
 ## Roster target

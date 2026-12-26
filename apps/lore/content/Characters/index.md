@@ -25,6 +25,7 @@ Builders, gunners, wall specialists, and arena defenders.
 - [[Lane-Gunner]]
 - [[Warden-Bastion]]
 - [[Warden-Artillerist]]
+- [[Ditch]]
 
 ## Pilots
 
