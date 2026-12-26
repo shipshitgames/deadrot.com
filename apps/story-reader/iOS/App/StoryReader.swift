@@ -21,6 +21,8 @@ final class Reader {
     let tilt = Tilt()
     private(set) var leaf: Int
     var isAwake = true
+    /// Comic pages read to their last panel. They open complete when the reader comes back.
+    @ObservationIgnored var finished = Set<Int>()
 
     var lastLeaf: Int { book.pages.count + 1 }
 

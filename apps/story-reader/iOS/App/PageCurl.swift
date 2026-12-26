@@ -14,6 +14,10 @@ struct PageCurl: UIViewControllerRepresentable {
         curl.delegate = context.coordinator
         curl.isDoubleSided = true
         curl.view.backgroundColor = .black
+        // Taps reveal panels in a comic, so only a swipe curls the page.
+        if reader.book.pages.contains(where: { $0.panels != nil }) {
+            for case let tap as UITapGestureRecognizer in curl.gestureRecognizers { tap.isEnabled = false }
+        }
         curl.setViewControllers([context.coordinator.page(leaf)], direction: .forward, animated: false)
         return curl
     }

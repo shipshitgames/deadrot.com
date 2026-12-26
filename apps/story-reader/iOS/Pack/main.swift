@@ -34,6 +34,20 @@ func check(_ page: Page, leaf: Int) throws {
         try require(rectangle(group.area) && group.drift.count == 2 && group.count >= 0,
                     "\(label) has invalid particles")
     }
+    for (index, panel) in (page.panels ?? []).enumerated() {
+        let name = "\(label) panel \(index + 1)"
+        try require(panel.corners.count == 4 && panel.corners.allSatisfy { $0.count == 2 }
+                    && panel.focus.count == 3 && panel.focus[2] > 0, "\(name) has an invalid shape")
+        try require(panel.shot.panels == nil, "\(name) cannot contain panels")
+        for letter in panel.letters {
+            try require(!letter.text.isEmpty && letter.at.count == 2 && (letter.tail?.count ?? 2) == 2
+                        && (letter.kind != .sound || letter.quad?.count == 4 && letter.quad!.allSatisfy { $0.count == 2 })
+                        && letter.start.cue == nil && (letter.start.on == nil || panel.shot.touch != nil),
+                        "\(name) has invalid lettering")
+        }
+        try check(panel.shot, leaf: leaf)
+    }
+    try require(page.panels?.isEmpty != true, "\(label) needs at least one panel")
     let story = page.text.joined(separator: " ")
     let triggers = page.effects.map(\.start) + page.particles.map(\.start)
     for cue in triggers.compactMap(\.cue) + page.effects.compactMap(\.until) {
@@ -56,16 +70,21 @@ do {
     let data = try Data(contentsOf: source.appending(path: "book.json"))
     let book = try JSONDecoder().decode(Book.self, from: data)
     try require(!book.pages.isEmpty, "A book needs at least one story page")
-    for folder in ["art", "depth"] {
+    for folder in ["art", "depth", "front"] {
         try files.createDirectory(at: output.appending(path: folder), withIntermediateDirectories: true)
     }
     var copied = Set<Int>()
     for (leaf, page) in ([book.cover] + book.pages).enumerated() {
         try check(page, leaf: leaf)
-        guard copied.insert(page.art).inserted else { continue }
-        let art = try copyImage("art/" + page.artURL.lastPathComponent)
-        let depth = try copyImage("depth/" + page.depthURL.lastPathComponent)
-        try require(art.width * 3 == art.height * 2 && depth.width * 3 == depth.height * 2, "Expected 2:3 art and depth for image \(page.art)")
+        for page in [page] + (page.panels ?? []).map(\.shot) where copied.insert(page.art).inserted {
+            let art = try copyImage("art/" + page.artURL.lastPathComponent)
+            let depth = try copyImage("depth/" + page.depthURL.lastPathComponent)
+            try require(art.width * 3 == art.height * 2 && depth.width * 3 == depth.height * 2, "Expected 2:3 art and depth for image \(page.art)")
+            if let front = page.frontURL {
+                let cutout = try copyImage("front/" + front.lastPathComponent)
+                try require(cutout == art, "The cutout of image \(page.art) must match its art")
+            }
+        }
     }
     try data.write(to: output.appending(path: "book.json"))
     print("Validated \(book.pages.count) pages and \(copied.count) image pairs")
