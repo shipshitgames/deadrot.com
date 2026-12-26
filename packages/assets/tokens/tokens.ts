@@ -17,7 +17,7 @@ export const COLORS = {
 } as const;
 
 export const FONTS = {
-  display: '"SSG Press Start", ui-monospace, SFMono-Regular, Menlo, monospace',
-  body: '"SSG Press Start", ui-monospace, SFMono-Regular, Menlo, monospace',
-  mono: '"SSG Press Start", ui-monospace, SFMono-Regular, Menlo, monospace',
+  display: '"SSG Comic Condensed", "Arial Black", Impact, sans-serif',
+  body: '"SSG Comic Body", "Trebuchet MS", system-ui, sans-serif',
+  mono: '"SSG Comic Body", "Trebuchet MS", system-ui, sans-serif',
 } as const;

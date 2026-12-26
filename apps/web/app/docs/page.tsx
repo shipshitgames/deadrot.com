@@ -130,7 +130,7 @@ export default function DocsPage() {
                 the workspace.
               </p>
             </div>
-            <div className="grid gap-4 md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
               {appSurfaces.map((surface) => {
                 const Icon = surface.icon;
                 const body = (
@@ -139,7 +139,7 @@ export default function DocsPage() {
                       <Icon aria-hidden className="size-5 text-hellfire" />
                       {surface.href ? <ExternalLink aria-hidden className="size-4 text-gunmetal" /> : null}
                     </div>
-                    <p className="mt-5 font-mono text-xs text-hellfire">{surface.path}</p>
+                    <p className="mt-5 break-words font-mono text-xs text-hellfire">{surface.path}</p>
                     <h3 className="mt-2 font-display text-xl font-bold uppercase tracking-tight text-bone">
                       {surface.title}
                     </h3>

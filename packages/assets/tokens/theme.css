@@ -12,7 +12,7 @@
   --color-bone: #e9e3d6;
   --color-ash: #9b958a;
   --color-toxic: #8bdc1f;
-  --font-display: "SSG Press Start", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-body: "SSG Press Start", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-mono: "SSG Press Start", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: "SSG Comic Condensed", "Arial Black", Impact, sans-serif;
+  --font-body: "SSG Comic Body", "Trebuchet MS", system-ui, sans-serif;
+  --font-mono: "SSG Comic Body", "Trebuchet MS", system-ui, sans-serif;
 }

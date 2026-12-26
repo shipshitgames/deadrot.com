@@ -24,15 +24,15 @@ colors:
 typography:
   display:
     fontFamily: "\"SSG Comic Condensed\", \"Arial Black\", Impact, sans-serif"
-    fontWeight: 800
+    fontWeight: 700
     letterSpacing: "0em"
     textTransform: uppercase
   body:
-    fontFamily: "\"SSG Comic Condensed\", \"Arial Black\", Impact, sans-serif"
-    fontWeight: 600
+    fontFamily: "\"SSG Comic Body\", \"Trebuchet MS\", system-ui, sans-serif"
+    fontWeight: 400
     lineHeight: 1.35
   mono:
-    fontFamily: "\"SSG Comic Condensed\", \"Arial Black\", Impact, sans-serif"
+    fontFamily: "\"SSG Comic Body\", \"Trebuchet MS\", system-ui, sans-serif"
 rounded:
   none: "0px"
   sm: "2px"
@@ -102,6 +102,14 @@ The Scourge is a parasite first. Every Scourge design must visibly wear or
 rewrite a host through ruptured tissue, tendrils, black chitin over stolen
 bone/metal, and constrained toxic-green breach organs. Toxic-green is never a
 generic UI or human-faction accent.
+
+## Typography
+
+- **Display:** `SSG Comic Condensed` (Oswald) for headings, buttons, short labels
+  and impact words. Uppercase, bold.
+- **Body:** `SSG Comic Body` (Inter) for lore, descriptions and any text longer
+  than a short label. Sentence case, regular weight.
+- Press Start 2P is legacy. Only the older browser games still use it.
 
 ## Production Boundary
 
