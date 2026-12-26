@@ -266,9 +266,9 @@ jobs:
           docker build -f apps/api/Dockerfile -t "${image}:${GITHUB_SHA}" -t "${image}:latest" .
           docker push "${image}:${GITHUB_SHA}"
           docker push "${image}:latest"
-      # Join the tailnet as tag:ci and reach the host over Tailscale SSH — no key.
+      # Join the tailnet as tag:ci; the host is only reachable over Tailscale.
       - name: Connect to Tailscale
-        uses: tailscale/github-action@v3
+        uses: tailscale/github-action@v4
         with:
           oauth-client-id: ${{ secrets.TAILSCALE_CLIENT_ID }}
           oauth-secret: ${{ secrets.TAILSCALE_CLIENT_SECRET }}
@@ -281,9 +281,10 @@ jobs:
       #
       # PREREQUISITES (until these are met the reachability + identity gates below
       # FAIL the release rather than silently deploying to the wrong/old box):
-      #   1. The us-west-1 box is joined to the tailnet with Tailscale SSH enabled
-      #      and the ACL grants `tag:ci -> ssh ec2-user@<that node>`.
+      #   1. The us-west-1 box is joined to the tailnet and reachable from tag:ci.
       #   2. The repo variable TAILSCALE_INSTANCE_API_IP is set to its 100.x IP.
+      #   3. The org secrets TAILSCALE_CLIENT_ID, TAILSCALE_CLIENT_SECRET and
+      #      EC2_SSH_KEY are shared with this repo.
       # (Do NOT point this at the old `shipshit-api` node 100.73.69.120 — that is
       # the stale us-east-1 box with no deadrot DB access.)
       - name: Verify host reachability
@@ -310,6 +311,19 @@ jobs:
           echo "::error::Cannot reach EC2 host at $HOST_IP via Tailscale after 6 attempts"
           tailscale status
           exit 1
+      - name: Setup SSH key
+        env:
+          EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+          HOST_IP: ${{ vars.TAILSCALE_INSTANCE_API_IP }}
+        run: |
+          set -euo pipefail
+          if [ -z "${EC2_SSH_KEY:-}" ]; then
+            echo "::error::EC2_SSH_KEY is not available. Share the org secret with this repo."
+            exit 1
+          fi
+          install -d -m 700 ~/.ssh
+          (umask 077 && printf '%s\n' "$EC2_SSH_KEY" > ~/.ssh/ec2_key)
+          printf 'Host %s\n  IdentityFile ~/.ssh/ec2_key\n  IdentitiesOnly yes\n' "$HOST_IP" >> ~/.ssh/config
       # A ping proves liveness, NOT identity — and the stale node (shipshit-api ->
       # us-east-1) is the one currently answering on the tailnet. So before shipping
       # anything, SSH in and assert the box is in us-west-1 (the stale box is
@@ -339,7 +353,7 @@ jobs:
               exit 1
               ;;
           esac
-      # Co-located deploy: ship ONLY deadrot's compose + deploy script (never the
+      # Co-located deploy: ship ONLY deadrot's deploy script (never the
       # api.shipshit.dev toolkit), then bring up the `api-deadrot-com` container on the
       # shared `shipshit` docker network — the host's Caddy proxies api.deadrot.com
       # -> api-deadrot-com:3004 by name. deploy-deadrot.sh hydrates deadrot's OWN env
@@ -357,7 +371,6 @@ jobs:
           ssh $ssh_opts "ec2-user@${HOST_IP}" "mkdir -p ~/cloud/docker"
           # shellcheck disable=SC2086
           scp $ssh_opts \
-            apps/api/deploy/docker-compose.deadrot.yml \
             apps/api/deploy/deploy-deadrot.sh \
             "ec2-user@${HOST_IP}:~/cloud/docker/"
           # The ghcr token arrives over stdin (\$(cat) runs on the host), never on

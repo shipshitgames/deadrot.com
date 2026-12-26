@@ -42,14 +42,14 @@ public traffic always arrives via Caddy.
    `${{ vars.TAILSCALE_INSTANCE_API_IP }}`, then **identity** (SSHes in and asserts
    the box reports region `us-west-1`). Either gate failing fails the release —
    it never silently deploys to the wrong/old box.
-3. CI reaches the host over **Tailscale SSH** (no key in CI; public SSH is
-   firewalled), `mkdir -p ~/cloud/docker`, `scp`s **only** `docker-compose.deadrot.yml`
-   + `deploy-deadrot.sh` there, then runs `deploy-deadrot.sh`, which: logs into ghcr,
+3. CI reaches the host with the `EC2_SSH_KEY` org secret, **over Tailscale** (public
+   SSH is firewalled), `mkdir -p ~/cloud/docker`, `scp`s **only** `deploy-deadrot.sh`
+   there, then runs it, which: logs into ghcr,
    renders deadrot's **own** `.env.deadrot.production` from the
    `/shipshit/production/deadrot` SSM subtree (in `AWS_REGION`, default `us-east-1`),
    ensures the `shipshit` network exists, pulls the image, removes the pre-existing
-   `api-deadrot-com` container, `compose up -d` the new one, and waits on
-   `http://127.0.0.1:3004/health/ready` — **rolling back to the previous image** if
+   `api-deadrot-com` container, starts the new one with `docker run` (the host has
+   no compose plugin), and waits on `http://127.0.0.1:3004/health/ready` — **rolling back to the previous image** if
    it does not become healthy.
 
 ### Env / database
@@ -73,9 +73,9 @@ public traffic always arrives via Caddy.
   sharing only the `shipshit` network + Caddy. The deploy **never writes the
   api.shipshit.dev toolkit files** (`docker-compose.production.yml`,
   `deploy-production.sh`, `render-ssm-env.sh`, the shared `~/cloud/.env.production`,
-  or the Caddyfile) — it only adds `docker-compose.deadrot.yml`, `deploy-deadrot.sh`,
-  and its own `~/cloud/docker/.env.deadrot.production`. It declares the `shipshit`
-  network `external` so it never owns/destroys it.
+  or the Caddyfile) — it only adds `deploy-deadrot.sh`,
+  and its own `~/cloud/docker/.env.deadrot.production`. It creates the
+  `shipshit` network only if it is missing and never removes it.
 
 ## First release = ECR → ghcr cutover
 
@@ -96,14 +96,15 @@ deploy** (same single-container pattern api.shipshit.dev uses). Safeguards:
   deploy step surfaces it, do not let it be swallowed.
 - **Gates.** Reachability + `us-west-1` identity must pass first.
 
-## Prerequisites (verified 2026-06-22 — all ✅)
+## Prerequisites
 
 - **Box on tailnet:** the us-west-1 host is the tailnet node `api-shipshit-dev`
-  (`100.100.250.30` → `52.8.153.188`), **keyless Tailscale SSH works** for
-  `ec2-user` (ACL `tag:ci`/member → `ec2-user`). ✅
+  (`100.100.250.30` → `52.8.153.188`), reachable from `tag:ci`. Tailscale SSH is
+  not enabled on it, so `ec2-user` logins need the SSH key.
 - **Repo variable:** `TAILSCALE_INSTANCE_API_IP = 100.100.250.30`. ✅ (Do **not**
   set it to the old `shipshit-api` node `100.73.69.120`.)
-- **Tailscale OAuth:** org secrets `TAILSCALE_CLIENT_ID` / `TAILSCALE_CLIENT_SECRET`. ✅
+- **Org secrets:** `TAILSCALE_CLIENT_ID`, `TAILSCALE_CLIENT_SECRET` and
+  `EC2_SSH_KEY` must be shared with this repo.
 - **ghcr:** pushed under the deadrot.com repo (`GITHUB_TOKEN`, `packages: write`); the
   host pulls with the same token.
 - **SSM / IAM:** `/shipshit/production/deadrot/*` exists in **us-east-1** and the
@@ -112,18 +113,16 @@ deploy** (same single-container pattern api.shipshit.dev uses). Safeguards:
 - **DNS / fronting:** `api.deadrot.com` → `52.8.153.188`, fronted by Caddy →
   `api-deadrot-com:3004`. No DNS change in this deploy.
 
-The remaining step is to **merge this PR** so master's `release.yml` carries the
-repoint + gates; then a `vX.Y.Z` tag performs the ECR → ghcr cutover.
+The first successful release performs the ECR → ghcr cutover.
 
-## Manual deploy (from a tailnet machine)
+## Manual deploy (from a tailnet machine that has the SSH key)
 
 ```bash
 HOST_IP=100.100.250.30   # api-shipshit-dev; NOT the old shipshit-api node
 image=ghcr.io/shipshitgames/deadrot.com/api
 docker build -f apps/api/Dockerfile -t "$image:manual" . && docker push "$image:manual"
 ssh "ec2-user@${HOST_IP}" "mkdir -p ~/cloud/docker"
-scp apps/api/deploy/docker-compose.deadrot.yml apps/api/deploy/deploy-deadrot.sh \
-  "ec2-user@${HOST_IP}:~/cloud/docker/"
+scp apps/api/deploy/deploy-deadrot.sh "ec2-user@${HOST_IP}:~/cloud/docker/"
 ssh "ec2-user@${HOST_IP}" \
   "IMAGE_TAG=manual GHCR_USER=<you> GHCR_TOKEN=<gh-pat> AWS_REGION=us-east-1 \
    ~/cloud/docker/deploy-deadrot.sh"
