@@ -102,8 +102,8 @@ components:
     padding: "4px 8px"
 artDirection:
   medium: "clean comic-book / cel-shaded ink"
-  rendering: "bold black contours, graphic flat shadows, readable value blocks, controlled grime"
-  exclusions: "pixel grids, dithering, halftone, stipple, noisy speckles, smooth 3D, photorealism"
+  rendering: "bold black contours, graphic flat shadows, calm grouped colours, few deliberate wear marks"
+  exclusions: "pixel grids, dithering, halftone, stipple, noisy speckles, soft-shaded 3D, photorealism"
 gameArtDirection:
   camera: "first-person billboard sprites, front-facing full-body enemies and pickups"
   assetFraming: "enemy silhouettes readable at FPS combat distance; weapons and pickups centered and iconic"

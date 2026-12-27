@@ -19,9 +19,9 @@ inherits:
 
 ## 1. Philosophy — what we are making
 
-One parasite, many games, sixty-plus creatures, and a single world that has to read as one world from a billboard ten feet from a player's face down to a tower-defense unit the size of a thumbnail. We do not get coherence by hand-tuning each asset. We get it with two cheap, brutal levers — **one locked style-reference image per game** and **one DOOM color grade baked in post** — and a prompt skeleton frozen so hard that a noob with no taste can swap one line and get something amazing.
+One parasite, many games, sixty-plus creatures, and a single world that has to read as one world from a billboard ten feet from a player's face down to a tower-defense unit the size of a thumbnail. We do not get coherence by hand-tuning each asset. We get it with two cheap, brutal levers — **one locked style-reference image per game** and **one shared ink-and-colour treatment** — and a prompt skeleton frozen so hard that a noob with no taste can swap one line and get something amazing.
 
-That is the whole bet: **amazing by default from a single prompt, forgiving of variance across the roster, reproducible at scale across providers.** The void, the rim-light, and the grade homogenize everything else. Optimize for that. Resist the urge to fiddle.
+That is the whole bet: **amazing by default from a single prompt, forgiving of variance across the roster, reproducible at scale across providers.** The contours, the flat shadow steps, and the grouped colours homogenize everything else. Optimize for that. Resist the urge to fiddle.
 
 The tone is [[Scourge]]-canon: brutal, fast, gallows-humor, streamable. The naming is hard and short — DEADLANE, lanes, breaches, the Rot, Purgers, Perdition. The look matches: blood on gunmetal, lit by furnace fire. If an asset doesn't feel like that, burn it and reshoot.
 
@@ -31,17 +31,17 @@ The current shorthand is **DOOM x Berserk** for the Scourge and **Berserk x DOOM
 
 ## 2. The house look (locked)
 
-**Clean comic-book / cel-shaded ink game art.** Bold black contour lines, graphic flat shadow shapes, hard readable value blocks, controlled grime, and strong silhouette signatures. The target read is a violent playable comic page: DOOM x Berserk x Gears x God of War weight, but game-readable and not buried in texture. A single subject or deliberate sheet layout sits on a plain background, with crisp cutout-friendly edges and one hellfire rim-light from a low side so it pops.
+**Clean comic-book / cel-shaded ink game art.** Bold black contour lines, graphic flat shadow shapes, calm grouped colours, few and deliberate wear marks, and strong silhouette signatures. The target read is *XIII* (2003), drawn in Deadrot's own violent world. *XIII* sets **how** things are drawn; DOOM, Berserk, Gears, and God of War set **what** they are: weight, cruelty, armor, and gore. A single subject or deliberate sheet layout sits on a plain background, with crisp cutout-friendly edges and one hellfire rim-light from a low side so it pops.
 
-It **is** comic/cel ink. It is **not** pixel art, **not** halftone dots, **not** stipple, **not** a field of noisy speckles, **not** a smooth 3D render, and **not** photorealistic. Runtime assets still ship as `.webp`, but production sheets should be high enough resolution to survive close FPS views before they are scaled in game.
+It **is** comic/cel ink. It is **not** pixel art, **not** halftone dots, **not** stipple, **not** a field of noisy speckles, **not** a soft-shaded 3D render, and **not** photorealistic. Cel-shaded 3D models drawn with this ink are the preferred source for 3D games (§16). Runtime assets still ship as `.webp`, but production sheets should be high enough resolution to survive close FPS views before they are scaled in game.
 
-Silhouette-first is the law of this medium: in a charging horde the **shape** carries the read, not surface noise. Keep rank-and-file bold and simple; reserve fine line density for heroes and bosses. Coherence across the roster is pinned by the **fixed comic ink treatment + the one fixed DOOM palette family** — not by per-asset fiddling.
+Silhouette-first is the law of this medium: in a charging horde the **shape** carries the read, not surface noise. Keep rank-and-file bold and simple; reserve fine line density for heroes and bosses. Coherence across the roster is pinned by the **fixed comic ink treatment + the one fixed palette family** — not by per-asset fiddling.
 
 ### What DOOM actually means here
 
-DOOM is not "dark fantasy with a red filter." The founding brief was *Evil Dead II crossed with Aliens* — realistic, dirty, more dirty than pretty, nothing beautiful — then shoved through a **heavy-metal-album-cover, comic-book lens**: exaggerated, hero-scaled proportions wearing believable, weathered surface. That tension is the entire look. You must hit **both at once, never one without the other** — believable grime and anatomy wrapped in an exaggerated heroic silhouette.
+DOOM is not "dark fantasy with a red filter." The founding brief was *Evil Dead II crossed with Aliens* — realistic, dirty, more dirty than pretty, nothing beautiful — then shoved through a **heavy-metal-album-cover, comic-book lens**: exaggerated, hero-scaled proportions wearing believable, weathered surface. That tension is the entire subject. You must hit **both at once, never one without the other** — believable damage and anatomy wrapped in an exaggerated heroic silhouette. Draw it cleanly: the world is dirty, the drawing is not. Show dirt and damage as a few clear shapes, never as texture noise.
 
-- **Silhouette first.** The shape must read aggressive and legible in pure black before a single detail lands. Build the power triangle. Give each creature **one iconic shape-signature** and exaggerate that; let realistic grime do the rest.
+- **Silhouette first.** The shape must read aggressive and legible in pure black before a single detail lands. Build the power triangle. Give each creature **one iconic shape-signature** and exaggerate that; keep everything else simple.
 - **Anatomy as gore.** Bake a mid-damage state into the base design — torn skin, wet muscle, glimpsed bone, lipless maw. Gore is **structural and anatomical, never random splatter.**
 - **Three materials, always juxtaposed.** Charred veined flesh; cracked ivory bone worn as armor; rusted hell-metal grafted into living flesh at raw seared seams. The flesh-meets-cold-machine seam is the single most DOOM detail you can add.
 
@@ -83,24 +83,23 @@ Add slag, soot, dried blood, sinew bundles, cooling-lava cracks. Materials must 
 
 ---
 
-## 6. Lighting — the void + the hellfire rim
+## 6. Lighting — flat steps + the hellfire rim
 
-This is the lighting rig, and it does not change. Two ingredients, both always on for hero renders.
+- **Base:** one flat lit colour per material, then two hard shadow steps: a broad material shadow and a near-black contact shadow. No gradients. The exact values are in §16.
+- **Rim:** one **hard hellfire rim** from a low side angle, on **one side only**, as a thin flat band of `hellfire #ff6a00`. It separates a figure from the background; it does not light the scene.
+- **Shadow side:** dark but readable. Black is for contours, contact shadows, and deliberate solid shapes, never for hiding half the subject.
+- **Internal heat:** maws, wounds, eyes, and furnace seams can burn from inside, drawn as flat hot shapes with hard edges. No soft glow or bloom. Keep it to one or two places per subject. (Toxic-green is the Scourge-only variant; see §9.)
+- **Background:** a plain, mid-tone field that lets black contours show, for single subjects. Scenes and key art use the quiet world colours in §16. Near-black `void` is for UI and for deliberately dark story moments.
 
-- **Background:** flat `void` `#0a0a0a`. Empty. No scenery, no floor plane, no props, no second character.
-- **Key:** one **hard rim-light from a low side angle**, roughly 35–45° off frontal, on **one side only.** It runs `hellfire #ff6a00` at the hot edge falling to `bloodHot #ff2a18` as it wraps toward the body.
-- **Shadow side:** crushed to near-black, bleeding into the void. **No fill.** Depth is built from value contrast, not soft ambient bounce.
-- **Internal emissive — non-negotiable, this is the DOOM signature:** hot orange-red hellfire glowing from *inside* — the maw, throat, eyes, open wounds, cracks in charred skin, any sigil on the chest — plus subsurface glow lighting the muscle from within. A newly-summoned demon should look like it's lit from the inside by a furnace. (Toxic-green is the Scourge-only variant of this — see §9.)
-
-**Never:** soft diffuse light, bright daylight, cool blue/teal hero grade, glossy beauty render, clean white background.
+**Never:** soft diffuse light, airbrushed shading, chrome reflections, glossy beauty render, or a subject lost in black.
 
 ---
 
 ## 7. Color discipline
 
-The one rule: **red + fire + metal + bone as the grade.** The roster should not collapse into one unreadable red-green wall. Bodies stay desaturated — ash, charcoal, oxblood, rust, old bone — and then each host family or combat role gets a **muted material lane** under the same warm tint.
+The one rule for characters: **red + fire + metal + bone.** The world behind them stays quieter (§16). The roster should not collapse into one unreadable red-green wall. Bodies stay desaturated — ash, charcoal, oxblood, rust, old bone — and then each host family or combat role gets a **muted material lane** under the same warm tint.
 
-The saturated colors are still controlled: emissive hellfire is hot, and **the Scourge** alone gets `toxic #8bdc1f` in breach cores / organs. Additional lanes exist for readability, not prettiness: acid-ochre sacs, bruised-violet membranes, hazard-yellow stencils, verdigris corrosion. They must feel stained into the material after the DOOM grade, never painted on top.
+The saturated colors are still controlled: emissive hellfire is hot, and **the Scourge** alone gets `toxic #8bdc1f` in breach cores / organs. Additional lanes exist for readability, not prettiness: acid-ochre sacs, bruised-violet membranes, hazard-yellow stencils, verdigris corrosion. They must belong to the material, never feel painted on top.
 
 | Token | Hex | Use |
 |-------|-----|-----|
@@ -120,7 +119,7 @@ The saturated colors are still controlled: emissive hellfire is hot, and **the S
 | `bruisedViolet` | `#5a3a6f` | wing membranes / voidship shadow tissue, muted only |
 | `verdigris` | `#3f6b5d` | oxidized old metal, voidship corrosion, never clean teal |
 
-**Forbidden everywhere:** neon, magenta, cyan, cyberpunk glow, cool blue/teal grades, pastels, rainbow saturation. *If it doesn't feel like blood on gunmetal, it's wrong.*
+**Forbidden everywhere:** neon, magenta, cyan, cyberpunk glow, a cool blue/teal grade over the whole image, pastels, rainbow saturation. Muted navy and petrol cloth on human gear is allowed. *If it doesn't feel like blood on gunmetal, it's wrong.*
 
 ### Color lanes: same tint, clearer reads
 
@@ -137,9 +136,9 @@ The lane color must sit inside the material. A purple membrane is allowed; a pur
 
 ### Lock the palette in post, not in the model
 
-Models will not hit the DOOM palette reliably on their own, so **the palette is locked in post.** This is the cheapest coherence win after the style-ref. Apply one shared DOOM grade as the **last step on every asset**, identically across the whole roster:
+This applies to generated 2D art. Real-time 3D games set these colours directly in their materials. Image models will not hit the palette reliably on their own, so **the palette is locked in post.** Apply one shared grade as the **last step on every 2D asset**, identically across the whole roster. It must keep colours flat and must not crush the shadows or darken the whole picture:
 
-- **Soft cinematic (default):** one shared `.cube` DOOM LUT, batch-applied last. Targets value/temperature toward the palette while preserving sculpt detail and emissive hotspots.
+- **Soft cinematic (default):** one shared `.cube` LUT, batch-applied last. Moves values and temperature toward the palette while keeping flat areas flat.
 - **Hard exact lock (when you need an exact snap):** `magick in.png -dither None -remap doom_palette.png out.png`.
 
 That single deterministic step erases most inter-asset color variance for free.
@@ -227,8 +226,8 @@ For every Scourge batch, record both the **threat role** (Ripper, Spitter, elite
 ## 10. One look, many cameras — identity never changes
 
 The approved comic-ink master pins the **rendering style and grade;** per-game
-**camera framing** changes around it. Same sculpt, same materials, same rim,
-same DOOM grade — re-shot from the game's angle. The canonical framing map is
+**camera framing** changes around it. Same sculpt, same materials, same contours,
+same colours — re-shot from the game's angle. The canonical framing map is
 in [[DESIGN]]:
 
 | Game | Camera framing |
@@ -245,20 +244,16 @@ in [[DESIGN]]:
 
 ---
 
-## 11. Two-track background — pick one, never mix
-
-A subject is rendered for one of two jobs. **Never request a rim-lit void and a chroma-key in the same prompt** — they're incompatible jobs.
+## 11. Backgrounds — pick one, never mix
 
 | Track | Background | When |
 |---|---|---|
-| **HERO / VOID** (the locked look, default) | `void #0a0a0a` + hellfire rim-light | bestiary plates, marketing, the style-ref source, anything seen by a human. Cut out in post with **rembg** (anime/object model) — never chroma-key, because the subject's own dark shadows live against near-black. |
-| **GAME-CUTOUT** | flat solid `#00ff00` chroma-key, no shadow / gradient / reflection / floor | **only** when a clean billboard alpha is the explicit deliverable and rembg-on-void won't do, and only on a native-alpha path (gpt-image-1). Never put `#00ff00` anywhere in the subject. |
+| **CUTOUT** (default for game assets) | real transparency | sprites, portraits, weapons, pickups, icons, effects. Render models with alpha, or ask Codex image generation for a transparent background and keep the alpha it returns (checked 2026-12-25). |
+| **PLATE** | plain mid-tone field, or a scene in the quiet world colours (§16) | bestiary plates, key art, marketing, title screens, website portraits. In a 3D game, build the scene from the real arena and models. |
 
-**Comic-ink cutouts: ask for real transparency.** Black contours vanish into a near-black background, so keying near-black out also erases the ink. For sprites, weapons, pickups, icons, and effects, ask Codex image generation for a transparent background and keep the alpha it returns (checked 2026-12-25). Check the contours on a mid-grey background before promotion.
+Never key black or near-black out: it also erases the ink. Check contours on a mid-grey background before promotion. Near-black void plates made before 2026-12-27 are historical; do not make new ones except for a deliberately dark story moment.
 
-**HERO/VOID stays the default for art seen whole:** plates, key art, and marketing. Cut a void plate out with rembg only when no transparent version exists, and check the outline afterwards.
-
-**No separate "hi-fi" or website track.** Key art, marketing plates, and website character/bestiary portraits use the same locked comic/cel-ink medium (§1–2) on the HERO/VOID background — not generic concept renders. Any prompt asking for pixel art, halftone dots, stipple, noisy speckled lights, or dotted texture is off-canon unless explicitly marked as legacy scaffolding.
+**No separate "hi-fi" or website track.** Key art, marketing plates, and website portraits use the same ink medium (§1–2). Any prompt asking for pixel art, halftone dots, stipple, noisy speckled lights, or dotted texture is off-canon unless explicitly marked as legacy scaffolding.
 
 ---
 
@@ -267,13 +262,13 @@ A subject is rendered for one of two jobs. **Never request a rim-lit void and a 
 Style exclusions for isolated subjects and cutouts. For a UI board, drop the text and HUD entries; for a group plate, drop `multiple characters`; for key art and environments, drop the scenery and floor entries. On providers with a real negative prompt these map there; on providers without one, fold them into the positive suffix as `only / single / plain` constraints, or add them once as a closing `Avoid:` list (what `assetgen` does). Pixel art and dotted/noisy effects are exclusions for all new work:
 
 ```text
-photorealistic, photographic skin, shallow depth of field, lens bokeh, smooth 3D render,
-rendered 3D model, pixel art, visible square pixel grid, ordered dithering, halftone dots,
-stipple, dotted light artifacts, noisy speckles, airbrushed,
-flat 2D vector illustration, anime, cute, chibi, slender elegant
+photorealistic, photographic skin, shallow depth of field, lens bokeh, soft-shaded 3D render,
+painterly rendering, gradients, scattered scratches, heavy grime texture,
+subject lost in black shadow, chrome reflections, pixel art, visible square pixel grid, ordered dithering, halftone dots,
+stipple, dotted light artifacts, noisy speckles, airbrushed, anime, cute, chibi, slender elegant
 graceful proportions, symmetrical pretty anatomy, humanoid fantasy knight in clean
 plate armor, medieval robes capes or swords, clean minimal sci-fi, superhero
-proportions, soft diffuse even lighting, bright daylight, high-key flat lighting,
+proportions, soft diffuse lighting, soft glow or bloom,
 glossy beauty render, pastel colors, rainbow saturation, cool blue or teal grade,
 magenta cyan or any neon glow, clean white background, background scenery or
 landscape, floor plane or ground shadow, multiple characters, text watermark or
@@ -282,7 +277,8 @@ logo, UI frames or HUD, cropped or close-up framing that hides the silhouette
 
 ### Drift corrections (apply the matching exclusion when a batch slips)
 
-- **Too generic** → add faction-specific scorch / repair / breach / blood / rust.
+- **Too generic** → add one or two clear faction marks: scorch, repair weld, breach wound, blood, or rust.
+- **Too dark or dirty** → lift the shadows, remove scattered marks, group the colours into fewer, larger areas.
 - **Too neon** → strip magenta / cyan / cyberpunk glow.
 - **Too fantasy** → strip medieval armor / robes / capes / swords.
 - **Too human-for-Scourge** → push parasite takeover (tendrils, ruptured tissue, chitin over bone/metal, breach cores).
@@ -293,21 +289,23 @@ logo, UI frames or HUD, cropped or close-up framing that hides the silhouette
 
 ## 13. Active Comic Prompt Skeleton
 
-Every recipe inherits the same spine — the comic house look (§2), the DOOM grade (§7), and the Scourge parasite rule (§9). Build prompts from these blocks and change only the subject, camera, and deliverable:
+Every recipe inherits the same spine — the comic house look (§2), the colour rules (§7, §16), and the Scourge parasite rule (§9). For 3D games, use prompts for concepts only; the final art is modelled (§16). Build prompts from these blocks and change only the subject, camera, and deliverable:
 
 ```text
 [HOUSE LOOK]   clean comic-book / cel-shaded ink game asset, bold black contour
-               lines, graphic flat shadow shapes, readable silhouette-first design,
-               controlled grime, crisp cutout-friendly edges
+               lines, flat colours with two hard shadow steps, calm grouped colours,
+               readable silhouette-first design, a few deliberate chips and cracks,
+               clean surfaces, crisp cutout-friendly edges
 [SUBJECT]      {the variable block — creature, character, weapon, UI, arena}
 [FRAMING]      the target game's camera / asset job
-[LIGHTING]     one hard hellfire rim-light, orange-to-red, deep falloff into
-               crushed shadow, internal emissive glow from wounds, vents, eyes,
-               or toxic-green Scourge parasite cores
-[BACKGROUND]   plain background for runtime sheets, HERO/VOID for lore/marketing,
-               never wallpaper scenery for a sprite sheet
+[LIGHTING]     one flat lit side, one thin hard hellfire rim on the other, dark
+               but readable shadow side, flat hot shapes in wounds, vents and eyes,
+               toxic-green only in Scourge parasite cores
+[BACKGROUND]   transparent for runtime sheets, plain mid-tone plate for
+               lore/marketing (§11), never wallpaper scenery for a sprite sheet
 [NEGATIVES]    no pixel art, no halftone dots, no stipple, no dotted light artifacts,
-               no noisy speckles, no painterly sparkle, no text unless UI type is
+               no noisy speckles, no scattered scratches, no grime texture,
+               no painterly sparkle, no text unless UI type is
                the actual deliverable
 ```
 
@@ -322,8 +320,8 @@ silhouette readable at first-person combat distance.
 **FPS weapon sheet clause:**
 
 ```text
-first-person weapon viewmodel with visible armored hands and forearms, hands
-gripping correctly, muzzle pointing away from the player into screen space,
+first-person weapon viewmodel with readable hands, thumb and fingers wrapped
+around a natural grip, no side handle, muzzle pointing away from the player into screen space,
 not reversed, clean comic/cel ink, transparent-cutout friendly background.
 ```
 
@@ -337,7 +335,7 @@ RIP, BURN, HEADSHOT, RELOAD; no pixel font, no halftone, no noisy speckles.
 
 ## 14. Historical Pixel Recipes
 
-The pixel recipes below are retained for old asset archaeology and temporary scaffolding only. They are **not** the active target for new Deadrot masters.
+The pixel recipes below are retained for old asset archaeology and temporary scaffolding only. They are **not** the active target for new Deadrot masters. Their void background, grime, and grade wording also predates the current §6, §7, and §11.
 
 Every recipe below inherits the same spine — the house look (§2) and the DOOM grade (§7) — and changes only the **camera, scale/anchor, and background track.** Build each prompt from five frozen blocks plus one variable block; freeze everything except `{...}` fields:
 
@@ -592,7 +590,7 @@ Deadrot records the resulting original, master, and promotion provenance.
 
 ### Per provider
 
-- **gpt-image-2** (default — best amazing-from-one-prompt + prompt adherence): pass the ref via the edit/multi-image endpoint (up to 16 refs). **No seed exists — do not pass one. No transparent background — `opaque`/`auto` only,** so generate on void and cut out in post. No negative-prompt field — fold every exclusion into positive `only/single/plain` phrasing. Fix size across the roster (1024×1536 portrait full-body), quality `high`, format `png`.
+- **gpt-image-2** (default — best amazing-from-one-prompt + prompt adherence): pass the ref via the edit/multi-image endpoint (up to 16 refs). **No seed exists — do not pass one. No transparent background — `opaque`/`auto` only,** so generate on a plain mid-grey background and cut out in post. No negative-prompt field — fold every exclusion into positive `only/single/plain` phrasing. Fix size across the roster (1024×1536 portrait full-body), quality `high`, format `png`.
 - **FLUX / fal** (reproducible scriptable workhorse): anchor with **Redux or IP-Adapter at LOW `image_prompt_strength` (0.10–0.25)** so the ref pins *style, not silhouette* — push higher and every creature collapses toward the ref's shape. Real seeds and real `negative_prompt` here (`seed:42`, `guidance_scale ~3.5`, `num_inference_steps ~28`). For per-creature consistency edits use **FLUX Kontext** and restate the invariants. Seed reproducibility breaks once an image ref is attached — treat it as a tiebreaker, not a guarantee.
 - **codex / ChatGPT image path:** same gpt-image family underneath — a no-seed, conversational gpt-image-2. Good for the noob loop, not for deterministic batch.
 
@@ -602,7 +600,7 @@ Deadrot records the resulting original, master, and promotion provenance.
 2. generate 4 candidates
 3. eye-pick the best — do **not** tune parameters between picks
 4. **rembg** cutout (anime/object model variant for stylized subjects)
-5. apply the shared DOOM LUT / remap, last, identically
+5. apply the shared colour LUT / remap, last, identically
 
 ### Batch discipline — change one axis at a time
 
