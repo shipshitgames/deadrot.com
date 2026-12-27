@@ -20,7 +20,7 @@ Do not duplicate or extend the active art contract here.
 
 The visual target is the original **XIII (2003)**, in technique only. Deadrot is
 a violent playable comic page: **clean comic-book / cel-shaded ink**
-with bold black contour lines, flat readable value blocks, controlled grime, and
+with bold black contour lines, flat readable value blocks, few deliberate wear marks, and
 sharp silhouettes. The Scourge must read as parasite takeover — hosts worn and
 rewritten by chitin, tendrils, ruptured seams, and constrained toxic-green breach
 organs.

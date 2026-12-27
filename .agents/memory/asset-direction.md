@@ -10,8 +10,11 @@ assets are generated. Supersedes the 2026-06-09 HD-2D/pixel target after the
 comic/cel lock pass landed on 2026-06-17.
 
 ## Art direction = clean comic-book / cel-shaded ink
+The target is the original XIII (2003), in technique only (Vincent, 2026-12-27).
+It is settled. Rules: Style Bible §16.
+
 As of 2026-06-17, Deadrot targets a violent playable comic page: bold black
-contours, flat readable value blocks, graphic shadows, controlled grime, sharp
+contours, flat readable value blocks, graphic shadows, few wear marks, sharp
 silhouettes, and disciplined faction color. Pixel-art assets may remain as
 temporary runtime scaffolding while production comic sheets are generated and
 promoted, but new masters must not reinforce the old pixel target.

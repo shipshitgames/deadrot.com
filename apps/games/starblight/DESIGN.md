@@ -15,7 +15,7 @@ colors:
   toxic: "#8bdc1f"
 artDirection:
   medium: "clean comic-book / cel-shaded ink"
-  rendering: "bold black contours, flat shadow shapes, readable value blocks, controlled grime"
+  rendering: "bold black contours, flat shadow shapes, calm grouped colours, few deliberate wear marks"
   exclusions: "pixel art, halftone, stipple, noisy speckles, smooth 3D, photorealism"
 gameArtDirection:
   camera: "strict top-down orthographic; every player hull points along its travel heading"

@@ -46,8 +46,8 @@ spacing:
 gameArtDirection:
   shared:
     medium: "clean comic-book / cel-shaded ink game art"
-    renderRules: "bold ink contours, flat readable value blocks, controlled grime, transparent/cutout-ready runtime sheets"
-    paletteRules: "void/coal/gunmetal bodies, blood/rust grime, bone highlights, hellfire rim light; toxic-green only for Scourge parasite organs"
+    renderRules: "bold ink contours, flat readable value blocks, calm grouped colours, few deliberate wear marks, transparent/cutout-ready runtime sheets"
+    paletteRules: "void/coal/gunmetal bodies, blood/rust accents, bone highlights, thin hellfire rim, quiet world colours; toxic-green only for Scourge parasite organs"
     enemyRules: "silhouette first; parasites must visibly infest or rewrite a host"
   scourge-survivors:
     camera: "first-person billboard sprites, front-facing full-body enemies and pickups"
@@ -99,7 +99,7 @@ never its characters, logo, lettering or artwork. The working rules are in
 [[Style-Bible]] section 16.
 
 The house medium is **clean comic-book / cel-shaded ink**: bold black contours,
-graphic shadow shapes, readable value blocks, controlled grime, and sharp
+graphic shadow shapes, calm grouped colours, few wear marks, and sharp
 silhouettes. It is not pixel art, halftone, stipple, noisy speckle, soft-shaded
 3D, or photorealism. Cel-shaded 3D models are the preferred source for 3D games.
 
