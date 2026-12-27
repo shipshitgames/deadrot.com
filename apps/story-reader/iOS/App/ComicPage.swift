@@ -61,9 +61,18 @@ struct ComicPage: View {
         .accessibilityIdentifier("comic")
         .accessibilityAction(named: "Next panel") { advance() }
         .onChange(of: isOpen, initial: true) { _, open in
+            guard open else { return }
             touches = panels.map { _ in TouchState() }
             returning = reader.finished.contains(leaf)
-            opened = open ? Array(repeating: .now, count: returning ? panels.count : 1) : []
+            opened = Array(repeating: .now, count: returning ? panels.count : 1)
+        }
+        .task(id: isOpen) {
+            // A page starts over only once it has turned out of sight.
+            guard !isOpen, !opened.isEmpty else { return }
+            try? await Task.sleep(for: .seconds(1))
+            if Task.isCancelled { return }
+            touches = panels.map { _ in TouchState() }
+            opened = []
         }
         .task(id: finishedTouch) {
             // A finished touch carries the story on: the shot is fired, so show what it hit.
