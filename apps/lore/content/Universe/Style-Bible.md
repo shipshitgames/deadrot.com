@@ -612,7 +612,7 @@ Freeze the approved master, the prompt skeleton, the provider, the model version
 
 ## 16. Comic presentation grammar
 
-The house look (§2) says how a thing is drawn. This section says how the comic page behaves around it. *XIII* (2003) is a reference for the grammar only: never copy its assets, characters, layouts, or title treatment. The research is in [[Comic-Style-Exploration-v01]].
+The house look (§2) says how a thing is drawn. This section says how the comic page behaves around it. The original *XIII* (2003) is the target for the whole look, not only for panels: real 3D characters drawn as a playable comic. This is settled (Vincent, 2026-12-27); show finished work instead of asking for a style choice. Borrow the technique only: never copy its assets, characters, layouts, lettering, or title treatment. The research is in [[Comic-Style-Exploration-v01]].
 
 Every value marked † is a starting value to tune on a real iPhone build. All sizes are screen points (pt), so they hold on every iPhone display.
 
@@ -658,11 +658,29 @@ Every value marked † is a starting value to tune on a real iPhone build. All s
 
 Rules for the Unreal games, so 3D reads as the same comic:
 
-- Ink visible silhouettes and major overlaps: 2 pt† for close weapons and hands, 1.5 pt† for midrange figures, 1 pt† for distant threats. Interior lines are lighter. Drop them before they shimmer or fill the gaps between limbs.
+- Ink visible silhouettes and major overlaps with an unbroken black contour: 3 pt† for hands and held weapons, 2 pt† for near figures, 1.5 pt† for midrange figures, 1 pt† for distant threats and the world. Interior lines are lighter. Drop them before they shimmer or fill the gaps between limbs.
+- Draw the contour as geometry: a slightly larger black copy behind the model. Shading that only darkens faces turned away from the camera leaves flat-sided guns without an outline. Limit the copies to hands, weapons, and the nearest eight† figures.
 - Below the lit base, use two† hard shadow steps: one broad material shadow and one near-black contact shadow. No smooth falloff.
 - Keep the low hellfire rim on one side only.
-- Group wear into deliberate chips and welds. Suppress fine texture and normal-map noise with distance; far scenery becomes broad flat masses.
+- Group wear into deliberate chips, cracks, and welds. No scattered procedural nicks or hatching. Suppress fine texture and normal-map noise with distance; far scenery becomes broad flat masses.
 - No halftone, stipple, speckle, or dithering in textures, shaders, or effects.
+
+### Colour in the 3D world
+
+- The world stays quiet: dusty ochre, brown, ash, and grey-violet, grouped into broad masses. Hands, weapons, and enemies must stand out from it.
+- Each strong colour has one owner. Saturated red is Scourge flesh and blood. Toxic-green is Scourge organs and acid. Hellfire orange is Pyre heat and attacks. Pale tones are hands and bone.
+
+### Hands and held weapons
+
+- Hands come first. Thumb, knuckles, and fingers are readable and touch the weapon where a person would hold it. No side handle or bracket added only to give a hand a place.
+- Pistols take one hand. Long weapons take one hand on the grip and one under the barrel.
+- Build a weapon from one large shape and two smaller ones. It must be recognisable as a solid black shape 100 pt† wide. An upgrade changes a large shape, not the trim.
+- A single weapon takes at most a third† of the screen width, below the crosshair. Paired weapons enter from the two lower corners at slightly different heights, fire alternately, and leave the centre open.
+- The hands and sleeves identify the character; the weapon identifies its power. Each character differs in material, thickness, and cuff shape, readable in greyscale.
+
+### Models, not paintings
+
+- Portraits, title art, weapons, pickups, and upgrade items in a 3D game are cel-shaded models in the same ink as the game. Remove the painted or pixel version when its replacement ships.
 
 ### iPhone and accessibility checks
 

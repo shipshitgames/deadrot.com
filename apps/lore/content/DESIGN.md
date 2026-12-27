@@ -93,10 +93,15 @@ are in [[Style-Bible]].
 
 ## Active Direction
 
+The visual target is the original **XIII (2003)**: a playable comic with real 3D
+characters, black contours and flat colour. It is settled. Borrow the technique,
+never its characters, logo, lettering or artwork. The working rules are in
+[[Style-Bible]] section 16.
+
 The house medium is **clean comic-book / cel-shaded ink**: bold black contours,
 graphic shadow shapes, readable value blocks, controlled grime, and sharp
-silhouettes. It is not pixel art, halftone, stipple, noisy speckle, smooth 3D,
-or photorealism.
+silhouettes. It is not pixel art, halftone, stipple, noisy speckle, soft-shaded
+3D, or photorealism. Cel-shaded 3D models are the preferred source for 3D games.
 
 The Scourge is a parasite first. Every Scourge design must visibly wear or
 rewrite a host through ruptured tissue, tendrils, black chitin over stolen
