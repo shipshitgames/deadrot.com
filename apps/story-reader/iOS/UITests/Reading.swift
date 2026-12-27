@@ -74,6 +74,22 @@ import XCTest
         XCTAssertTrue(app.buttons["Start reading"].waitForExistence(timeout: 6))
     }
 
+    /// Words that answer a touch stay long enough to read before the page turns by itself.
+    func testTouchLeavesTimeToRead() throws {
+        open(1)
+        try XCTSkipUnless(app.otherElements["comic"].waitForExistence(timeout: 3), "Not a comic")
+        let label = app.buttons["pageNumber"].label
+        let count = try XCTUnwrap(label.split(separator: " ").last.flatMap { Int($0) })
+        let page = try XCTUnwrap((1...count).first { page in
+            open(page)
+            expectPage(page)
+            return app.buttons["touch"].exists
+        }, "This comic opens no page with a touch")
+        app.buttons["touch"].press(forDuration: 1)
+        sleep(3)
+        expectPage(page)
+    }
+
     /// Only a comic pack has panels: taps reveal them, then turn the page.
     func testTapsRevealPanelsThenTurnThePage() throws {
         open(1)

@@ -68,7 +68,7 @@ struct ComicPage: View {
         .task(id: finishedTouch) {
             // A finished touch carries the story on: the shot is fired, so show what it hit.
             guard let beat = finishedTouch, !returning else { return }
-            try? await Task.sleep(for: .seconds(1.3))
+            try? await Task.sleep(for: .seconds(max(1.3, beat == panels.count - 1 ? readingTime(beat) : 0)))
             if !Task.isCancelled, opened.count == beat + 1 { advance() }
         }
     }
@@ -80,6 +80,17 @@ struct ComicPage: View {
         guard let beat = opened.indices.last, let touch = panels[beat].shot.touch else { return nil }
         let state = touches[beat]
         return (touch.kind == .drag ? state.doneAt : state.releasedAt) == nil ? nil : beat
+    }
+
+    /// Seconds the reader still needs for the words of a panel, counted from its touch.
+    private func readingTime(_ beat: Int) -> Double {
+        let cards = panels[beat].letters.filter { $0.kind != .sound }
+        func needed(_ cards: [Letter]) -> Double {
+            let words = cards.reduce(0) { $0 + $1.text.split(whereSeparator: \.isWhitespace).count }
+            return cards.isEmpty ? 0 : (cards.compactMap(\.start.delay).max() ?? 0) + 1 + Double(words) / 3
+        }
+        let before = needed(cards.filter { $0.start.on == nil }) - Date.now.timeIntervalSince(opened[beat])
+        return max(before, 0) + needed(cards.filter { $0.start.on != nil })
     }
 
     private func advance() {
