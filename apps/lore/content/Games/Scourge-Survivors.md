@@ -27,7 +27,9 @@ This is the flagship implementation of the shared [[Survivors-Loop]].
 
 ## Player Kit
 
-- Firearms are the run's selectable gun slots; upgrades push their tier, heat, and feedback.
+- Each Pyre fighter brings their own firearm and keeps it for the whole run. It starts weak and
+  levels up: one small gun, then a pair, then a huge pair at the end. Every run starts again
+  from the first form.
 - [[Cautery-Cleaver]] is the always-carried Pyre melee fallback: a short no-ammo `F` / `V`
   swing for the bad seconds when the swarm is inside gun range.
 - Pyre auto-weapons such as Cautery Ring, Ember-Seeker Bolts, and Breachfire Nova orbit the
