@@ -7,7 +7,8 @@ const script = new URL("./deploy-changed-games.mjs", import.meta.url).pathname;
 function plan(...args) {
   const { status, stdout } = spawnSync("node", [script, "--dry-run", ...args], { encoding: "utf8" });
   const targets = [...stdout.matchAll(/^- (\S+) \(/gm)].map((match) => match[1]);
-  return { status, targets };
+  const buildOnly = [...stdout.matchAll(/^Build only, not deployed: (\S+)/gm)].map((match) => match[1]);
+  return { status, targets, buildOnly };
 }
 
 test("--only web deploys the website and nothing else", () => {
@@ -15,6 +16,13 @@ test("--only web deploys the website and nothing else", () => {
   expect(plan("--all", "--only", "web").targets).toEqual(["web"]);
   // Works in a shallow checkout too, where there is no branch to compare with.
   expect(plan("--only", "web", "--base", "no-such-ref").targets).toEqual(["web"]);
+});
+
+test("the game copied into the website is built first, but not deployed", () => {
+  expect(plan("--only", "web").buildOnly).toEqual(["scourge-survivors"]);
+  // A full release builds it anyway, and the lore site doesn't use it.
+  expect(plan("--all").buildOnly).toEqual([]);
+  expect(plan("--only", "lore").buildOnly).toEqual([]);
 });
 
 test("--all still deploys every game, the website and the lore site", () => {

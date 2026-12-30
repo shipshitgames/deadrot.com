@@ -99,12 +99,22 @@ for (const t of targets) {
   console.log(`- ${t.slug} (${t.dir}): ${reason}`);
 }
 
+// The website serves its own copy of some games, so their builds must exist before
+// it builds. A game that isn't deploying in this run is built but not deployed.
+const steps = targets.flatMap((t) =>
+  t.slug === "web" ? [...embeddedGames().map((game) => ({ ...game, buildOnly: true })), t] : [t],
+);
+for (const t of steps) {
+  if (t.buildOnly) console.log(`Build only, not deployed: ${t.slug} (copied into the website)`);
+}
+
 if (dryRun) process.exit(0);
 
 const target = preview ? "preview" : "production";
 const prodFlag = preview ? [] : ["--prod"];
 
-for (const t of targets) {
+for (const t of steps) {
+  if (t.buildOnly && noBuild) continue;
   const cwd = path.join(repoRoot, t.dir);
   // The target project is selected via env (VERCEL_PROJECT_ID/ORG_ID), NOT --cwd:
   // `vercel --cwd <app>` makes Vercel apply rootDirectory on top of the cwd
@@ -126,7 +136,7 @@ for (const t of targets) {
     // that actually ships — so injected debug IDs land in the deployed JS and maps
     // are stripped from what's served. Games only; best-effort: a Sentry hiccup
     // (missing project, CLI download blip) must never block a production release.
-    if (t.sentry) {
+    if (t.sentry && !t.buildOnly) {
       runBestEffort(
         "node",
         ["scripts/sentry-upload-vite-sourcemaps.mjs", `--app=${t.slug}`, "--dist-dir=.vercel/output/static"],
@@ -135,7 +145,18 @@ for (const t of targets) {
       );
     }
   }
+  if (t.buildOnly) continue;
   run("bunx", ["vercel", "deploy", "--prebuilt", ...prodFlag, "--yes"], repoRoot, deployEnv);
+}
+
+// turbo.json already lists the games the website build waits for.
+function embeddedGames() {
+  const turbo = JSON.parse(readFileSync(path.join(repoRoot, "turbo.json"), "utf8"));
+  return turbo.tasks["web#build"].dependsOn
+    .filter((task) => task.endsWith("#build"))
+    .map((task) => task.slice(0, -"#build".length))
+    .filter((slug) => gamePackages.has(slug) && !targets.some((t) => t.slug === slug))
+    .map((slug) => ({ slug, dir: `apps/games/${slug}`, sentry: true }));
 }
 
 function flagValue(name) {
