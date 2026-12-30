@@ -26,6 +26,20 @@ test("faction pages show new art only, and none for the Listeners", async ({ pag
   }
 });
 
+test("no world page shows the old sprites", async ({ page }) => {
+  const paths = ["/universe", "/codex", "/bestiary/scourge", "/bestiary/quaver", "/characters/ranger"];
+  for (const path of [...paths, "/characters/lane-gunner", "/builds", "/community", "/docs"]) {
+    await page.goto(path, { waitUntil: "domcontentloaded" });
+    const sources = await page
+      .locator("main img")
+      .evaluateAll((images) => images.map((image) => image.getAttribute("src")));
+    expect(
+      sources.filter((source) => !source?.includes("/assets/showcase/")),
+      path,
+    ).toEqual([]);
+  }
+});
+
 test("no page scrolls sideways on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   for (const path of [

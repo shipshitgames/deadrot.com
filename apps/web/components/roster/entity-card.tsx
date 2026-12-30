@@ -7,9 +7,8 @@ import type { Face } from "@/lib/games/faces";
 import { cn } from "@/lib/utils";
 
 /**
- * Tile for a character or creature. `face` is approved game art and fills the
- * tile; `sprite` is an older cut-out and stands in it. Without either, the tile
- * is text only.
+ * Tile for a character or creature. Without a `face`, approved game art, the
+ * tile is text only.
  */
 export function EntityCard({
   href,
@@ -18,7 +17,7 @@ export function EntityCard({
   text,
   accent,
   face,
-  sprite,
+  wide = false,
 }: {
   href: string;
   name: string;
@@ -26,7 +25,8 @@ export function EntityCard({
   text?: string;
   accent: Accent;
   face?: Face | null;
-  sprite?: string | null;
+  /** Lower crop, for a row of one or two. */
+  wide?: boolean;
 }) {
   return (
     <Link
@@ -35,18 +35,14 @@ export function EntityCard({
       className={cn(CARD_LINK, "group flex h-full flex-col overflow-hidden p-0 sm:p-0")}
     >
       {face ? (
-        <span className="relative block aspect-4/5 overflow-hidden">
+        <span className={cn("relative block overflow-hidden", wide ? "aspect-4/5 desk:aspect-16/10" : "aspect-4/5")}>
           <Image
             src={face.src}
             alt=""
             fill
-            sizes="(min-width: 821px) 24vw, 50vw"
+            sizes={wide ? "50vw" : "(min-width: 821px) 24vw, 50vw"}
             className="object-cover object-[50%_12%] transition-transform duration-350 group-hover:scale-105"
           />
-        </span>
-      ) : sprite ? (
-        <span className="relative block aspect-4/5 bg-background">
-          <Image src={sprite} alt="" fill unoptimized className="object-contain p-4" />
         </span>
       ) : null}
       <span className="block p-4 desk:p-5">

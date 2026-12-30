@@ -4253,8 +4253,8 @@
       "path": "showcase/scourge-survivors/fighters/bulwark-320.webp",
       "cdnPath": "showcase/scourge-survivors/fighters/bulwark-320.webp",
       "mediaType": "image/webp",
-      "bytes": 19208,
-      "sha256": "2986c02fe2118d49ec65ff0bc9b61c1018eede5c3a6caf6db478501d9439028e",
+      "bytes": 17576,
+      "sha256": "fddc45cae0b7a50cccac2bafecde1d627837a906152b36d218d577fb8ea31ecf",
       "width": 320,
       "height": 480
     },
@@ -4265,8 +4265,8 @@
       "path": "showcase/scourge-survivors/fighters/bulwark-640.webp",
       "cdnPath": "showcase/scourge-survivors/fighters/bulwark-640.webp",
       "mediaType": "image/webp",
-      "bytes": 43214,
-      "sha256": "282325c2f4c7c5ac580350d33f54661e31161a3a4fd27ed07ffd5e927dbd7c05",
+      "bytes": 38758,
+      "sha256": "063b9d5391b45c42e9a32a84e9709d1b757f01ae95fa26354e736ba2fa6ecec2",
       "width": 640,
       "height": 960
     },
@@ -4277,8 +4277,8 @@
       "path": "showcase/scourge-survivors/fighters/bulwark-poster.webp",
       "cdnPath": "showcase/scourge-survivors/fighters/bulwark-poster.webp",
       "mediaType": "image/webp",
-      "bytes": 31824,
-      "sha256": "9b04d7ee435d9ce67e864b9bb4c31491588f475be9db862c72de4ce16c6749a8",
+      "bytes": 31338,
+      "sha256": "f862d2fad2b19b79d3503c2ec533242c7ee576c97dbdc3b2f41e1e0f8dd2238f",
       "width": 480,
       "height": 384
     },
@@ -4289,8 +4289,8 @@
       "path": "showcase/scourge-survivors/fighters/bulwark.mp4",
       "cdnPath": "showcase/scourge-survivors/fighters/bulwark.mp4",
       "mediaType": "video/mp4",
-      "bytes": 590412,
-      "sha256": "bc3afbb97d3b156788780e864997144c8c3efd7dfd68062a9dfd6310600b1939"
+      "bytes": 589317,
+      "sha256": "e1993ab70f6eb5331f25fded9800b68fa79d1bf2440f344683468d2962a173d2"
     },
     {
       "id": "showcase/scourge-survivors/fighters/patch-320",
@@ -4437,10 +4437,10 @@
       "path": "showcase/scourge-survivors/footage-poster.webp",
       "cdnPath": "showcase/scourge-survivors/footage-poster.webp",
       "mediaType": "image/webp",
-      "bytes": 82324,
-      "sha256": "bae6d42bee6c526241bb36a07c6835498023e6473b97629fc1baed4c31b55e23",
+      "bytes": 57122,
+      "sha256": "1e77441e66cd6a55e618d7422e28a1bdeb616b0c5bdeee10ec318748c32c4f8e",
       "width": 1280,
-      "height": 590
+      "height": 720
     },
     {
       "id": "showcase/scourge-survivors/footage",
@@ -4449,8 +4449,8 @@
       "path": "showcase/scourge-survivors/footage.mp4",
       "cdnPath": "showcase/scourge-survivors/footage.mp4",
       "mediaType": "video/mp4",
-      "bytes": 2551599,
-      "sha256": "d8fbf529bfafac45d1d37898b369f545ed3c994abc37c02dae59e499e3ddf0c7"
+      "bytes": 1786231,
+      "sha256": "58f9cf1b679c8426f3f34d7477c8322e25c29ee35d1fffeda84ced07f7e467ba"
     },
     {
       "id": "showcase/scourge-survivors/hero-1280",

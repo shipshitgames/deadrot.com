@@ -2,9 +2,9 @@ import { describe, expect, test } from "bun:test";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { GAME_APPS } from "@deadrot/catalog";
-import { ACCENT_HEX, characters, factions } from "@/lib/content";
+import { ACCENT_HEX, bestiary, characters, factions } from "@/lib/content";
 import { ART_WIDTHS, fighterMedia, footageMedia, gameArt, shareImage, sizedArt, UNIVERSE } from "@/lib/games/art";
-import { factionFaces } from "@/lib/games/faces";
+import { characterPortrait, creaturePortrait, factionFaces } from "@/lib/games/faces";
 import { DEADROT_THEME, type GameTheme, SHOWCASE_GAMES, SHOWCASE_SLUGS, STATUS_LINES } from "@/lib/games/showcase";
 import { contrastRatio, themeCss } from "@/lib/games/theme-css";
 
@@ -69,6 +69,18 @@ describe("game showcase", () => {
       }
     }
     expect(factionFaces("the-listeners")).toEqual([]);
+  });
+
+  test("a character or creature stands on the cover of a game it appears in", () => {
+    for (const [entries, portrait] of [
+      [characters, characterPortrait],
+      [bestiary, creaturePortrait],
+    ] as const) {
+      for (const entry of entries) {
+        const game = /showcase\/([^/]+)\//.exec(portrait(entry.slug)?.src ?? "")?.[1];
+        if (game && game !== UNIVERSE) expect(entry.appearsIn).toContain(game);
+      }
+    }
   });
 });
 

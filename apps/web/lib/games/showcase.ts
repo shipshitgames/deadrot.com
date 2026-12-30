@@ -107,9 +107,9 @@ export const GAME_SHOWCASE: Record<GameSlug, GameShowcase> = {
     ],
     theme: DEADROT_THEME,
     titleSize: [1774, 887],
-    playHeading: "471 kills in. The Crown is awake.",
-    playBody: "Bulwark at wave seven, with the horde behind him and the boss in front.",
-    footage: { width: 1280, height: 590 },
+    playHeading: "400 kills in. The Crown falls.",
+    playBody: "Bulwark at wave seven, shotgun in hand, until the boss hits the floor.",
+    footage: { width: 1280, height: 720 },
     fighters: [
       { slug: "ranger", name: "Ranger", line: "Aim for the head, from any distance." },
       { slug: "bulwark", name: "Bulwark", line: "Get close and blast them back." },

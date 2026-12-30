@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { GameLinksWall } from "@/components/games/game-links-wall";
 import { DossierPlate } from "@/components/roster/dossier-plate";
 import { FactList, PageHero, PageSection, Prose } from "@/components/site/page-section";
-import { accentVars, bestiary, getCreature, spriteUrl } from "@/lib/content";
+import { accentVars, bestiary, getCreature } from "@/lib/content";
+import { creaturePortrait } from "@/lib/games/faces";
 import { createEntitySocialMetadata } from "@/lib/social";
 
 export function generateStaticParams() {
@@ -27,6 +28,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const { slug } = await params;
   const creature = getCreature(slug);
   if (!creature) notFound();
+  const face = creaturePortrait(creature.slug);
 
   return (
     <main style={accentVars(creature.accent)}>
@@ -35,7 +37,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         eyebrow={`Scourge · ${creature.tier}`}
         title={creature.name}
         lede={creature.tagline}
-        aside={<DossierPlate name={creature.name} sprite={spriteUrl(creature.spriteBase)} />}
+        aside={face ? <DossierPlate name={creature.name} face={face} /> : undefined}
       />
 
       <PageSection eyebrow="Threat Dossier">

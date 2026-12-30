@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { FaceRow } from "@/components/faction/faction-cards";
+import { ListenersCrest } from "@/components/faction/listeners-crest";
 import { GameLinksWall } from "@/components/games/game-links-wall";
-import { EntityCard } from "@/components/roster/entity-card";
+import { RosterGrid } from "@/components/roster/roster-grid";
 import { CARD, PageHero, PageSection, Prose } from "@/components/site/page-section";
 import { accentVars, charactersByFaction, factions, getFaction } from "@/lib/content";
 import { characterPortrait, factionFaces } from "@/lib/games/faces";
@@ -31,8 +32,6 @@ export default async function FactionPage({ params }: { params: Promise<{ slug: 
   if (!faction) notFound();
 
   const roster = charactersByFaction(faction.slug);
-  const pictured = roster.filter((character) => characterPortrait(character.slug));
-  const others = roster.filter((character) => !characterPortrait(character.slug));
   const faces = factionFaces(faction.slug);
   const notes = [
     { title: "Playstyle", text: faction.playstyle },
@@ -47,7 +46,13 @@ export default async function FactionPage({ params }: { params: Promise<{ slug: 
         eyebrow={faction.doctrine}
         title={faction.name}
         lede={faction.tagline}
-        aside={faces.length > 0 ? <FaceRow faces={faces} className="h-[420px]" /> : undefined}
+        aside={
+          faces.length > 0 ? (
+            <FaceRow faces={faces} className="h-[420px]" />
+          ) : (
+            <ListenersCrest className="mx-auto w-full max-w-[340px] text-(--page-accent)" />
+          )
+        }
       />
 
       <PageSection eyebrow="Dossier">
@@ -67,36 +72,17 @@ export default async function FactionPage({ params }: { params: Promise<{ slug: 
 
       {roster.length > 0 ? (
         <PageSection eyebrow="The Faithful" title={`Heroes of ${faction.name}`}>
-          {/* Only heroes with approved game art get a picture; the rest are text. */}
-          {pictured.length > 0 ? (
-            <ul className="mb-5 grid grid-cols-2 gap-4 desk:grid-cols-4 desk:gap-5">
-              {pictured.map((character) => (
-                <li key={character.slug}>
-                  <EntityCard
-                    href={`/characters/${character.slug}`}
-                    name={character.name}
-                    kicker={character.role}
-                    text={character.tagline}
-                    accent={character.accent}
-                    face={characterPortrait(character.slug)}
-                  />
-                </li>
-              ))}
-            </ul>
-          ) : null}
-          <ul className="grid gap-4 sm:grid-cols-2 desk:gap-5 wide:grid-cols-3">
-            {others.map((character) => (
-              <li key={character.slug}>
-                <EntityCard
-                  href={`/characters/${character.slug}`}
-                  name={character.name}
-                  kicker={character.role}
-                  text={character.tagline}
-                  accent={character.accent}
-                />
-              </li>
-            ))}
-          </ul>
+          <RosterGrid
+            entries={roster.map((character) => ({
+              slug: character.slug,
+              href: `/characters/${character.slug}`,
+              name: character.name,
+              kicker: character.role,
+              text: character.tagline,
+              accent: character.accent,
+              face: characterPortrait(character.slug),
+            }))}
+          />
         </PageSection>
       ) : null}
 

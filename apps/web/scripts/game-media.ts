@@ -16,7 +16,8 @@
  * `deadrot` in place of a game slug builds the art of the universe itself.
  *
  * To replace one file, run this again with a folder that holds only that file.
- * The poster is cut from the clip, so the two never disagree.
+ * The poster is cut from the clip a little past its middle. To pick another
+ * frame, put it next to the clip as `<clip name>-poster.png`.
  *
  * Needs `cwebp` and `ffmpeg` on the PATH.
  */
@@ -60,12 +61,14 @@ async function buildImages(source: string, output: string, kind: ArtKind, name: 
   );
 }
 
-/** The poster is the frame a little past the middle, when the action is on. */
-async function posterTime(source: string): Promise<string> {
+/** A frame picked by hand, or the one a little past the middle, when the action is on. */
+async function posterInput(source: string): Promise<string[]> {
+  const picked = source.replace(/\.mp4$/, "-poster.png");
+  if (existsSync(picked)) return ["-i", picked];
   const probe = ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", source];
   const duration = Number(await run(probe));
   if (!Number.isFinite(duration) || duration <= 0) throw new Error(`no duration in ${source}`);
-  return (duration * 0.57).toFixed(2);
+  return ["-ss", (duration * 0.57).toFixed(2), "-i", source];
 }
 
 /** The big clip is up to 1280 px wide, a fighter clip sits in a small card. */
@@ -108,10 +111,7 @@ async function buildClip(
     ]),
     run([
       ...ffmpeg,
-      "-ss",
-      await posterTime(source),
-      "-i",
-      source,
+      ...(await posterInput(source)),
       "-frames:v",
       "1",
       "-vf",

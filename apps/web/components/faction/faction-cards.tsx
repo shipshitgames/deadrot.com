@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { ListenersCrest } from "@/components/faction/listeners-crest";
 import { CARD_LINK } from "@/components/site/page-section";
 import { accentVars, bestiary, factions } from "@/lib/content";
 import { type Face, factionFaces } from "@/lib/games/faces";
@@ -36,7 +37,7 @@ const SIDES = [
   ...(scourge ? [{ ...scourge, kicker: "the enemy", href: "/bestiary/scourge" }] : []),
 ];
 
-/** The three factions and what they fight. A side without a face shows its creed large. */
+/** The three factions and what they fight. The Listeners have no face yet, so they show their crest. */
 export function FactionCards() {
   return (
     <ul className="grid gap-5 desk:grid-cols-2">
@@ -54,14 +55,14 @@ export function FactionCards() {
               {faces.length > 0 ? (
                 <FaceRow faces={faces} className="h-64 desk:h-80" />
               ) : (
-                <p className="flex h-64 desk:h-80 items-end bg-background p-5 font-display text-[28px] uppercase leading-[1.08] text-(--page-accent)">
-                  {side.tagline}
-                </p>
+                <div className="flex h-64 items-center justify-center bg-(--page-accent)/12 p-6 desk:h-80">
+                  <ListenersCrest className="h-full text-(--page-accent)" />
+                </div>
               )}
               <div className="p-5">
                 <h3 className="font-display text-3xl uppercase leading-none">{side.name}</h3>
                 <p className="mt-2 text-[15px] font-bold text-(--page-accent)">{side.kicker}</p>
-                {faces.length > 0 ? <p className="mt-3 leading-relaxed text-muted-foreground">{side.tagline}</p> : null}
+                <p className="mt-3 leading-relaxed text-muted-foreground">{side.tagline}</p>
               </div>
             </Link>
           </li>

@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 
 import { FACTIONS_HEADING, FACTIONS_TEXT, FactionCards } from "@/components/faction/faction-cards";
-import { EntityCard } from "@/components/roster/entity-card";
+import { RosterGrid } from "@/components/roster/roster-grid";
 import { Eyebrow } from "@/components/site/eyebrow";
 import { CARD, PageSection, Prose } from "@/components/site/page-section";
 import { SectionHeading } from "@/components/site/section-heading";
 import { WorldBanner } from "@/components/site/world-banner";
-import { accentVars, bestiary, characterArtUrl, characters, spriteUrl, universe } from "@/lib/content";
-import { characterPortrait } from "@/lib/games/faces";
+import { accentVars, bestiary, characters, universe } from "@/lib/content";
+import { characterPortrait, creaturePortrait } from "@/lib/games/faces";
 import { createSocialMetadata } from "@/lib/social";
 
 export const metadata: Metadata = createSocialMetadata({
@@ -18,7 +18,6 @@ export const metadata: Metadata = createSocialMetadata({
 });
 
 const [premiseLead, ...premiseRest] = universe.premise.split("\n\n");
-const ROSTER = "grid grid-cols-2 gap-4 desk:grid-cols-4 desk:gap-5";
 
 export default function UniversePage() {
   return (
@@ -67,20 +66,17 @@ export default function UniversePage() {
         title="The Heroes"
         lede="The ones who hold the lanes, and what it costs them."
       >
-        <ul className={ROSTER}>
-          {characters.map((character) => (
-            <li key={character.slug}>
-              <EntityCard
-                href={`/characters/${character.slug}`}
-                name={character.name}
-                kicker={character.role}
-                accent={character.accent}
-                face={characterPortrait(character.slug)}
-                sprite={characterArtUrl(character)}
-              />
-            </li>
-          ))}
-        </ul>
+        <RosterGrid
+          entries={characters.map((character) => ({
+            slug: character.slug,
+            href: `/characters/${character.slug}`,
+            name: character.name,
+            kicker: character.role,
+            text: character.tagline,
+            accent: character.accent,
+            face: characterPortrait(character.slug),
+          }))}
+        />
       </PageSection>
 
       <PageSection
@@ -90,19 +86,17 @@ export default function UniversePage() {
         title="The Scourge"
         lede="No shape of its own — it wears whatever it infects. Blind it, isolate it, win the night. You can never truly kill it."
       >
-        <ul className={ROSTER}>
-          {bestiary.map((creature) => (
-            <li key={creature.slug}>
-              <EntityCard
-                href={`/bestiary/${creature.slug}`}
-                name={creature.name}
-                kicker={creature.tier}
-                accent={creature.accent}
-                sprite={spriteUrl(creature.spriteBase)}
-              />
-            </li>
-          ))}
-        </ul>
+        <RosterGrid
+          entries={bestiary.map((creature) => ({
+            slug: creature.slug,
+            href: `/bestiary/${creature.slug}`,
+            name: creature.name,
+            kicker: creature.tier,
+            text: creature.tagline,
+            accent: creature.accent,
+            face: creaturePortrait(creature.slug),
+          }))}
+        />
       </PageSection>
     </main>
   );
