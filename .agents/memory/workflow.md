@@ -69,6 +69,8 @@ release time (see below) so merges stay quick.
 - Only if every gate is green do the deploy jobs run:
   - `deploy`: promotes the whole catalog (all games + web + lore) to Vercel
     production via `scripts/deploy-changed-games.mjs --all`.
+- To publish only the website, run `release.yml` by hand on `master` with
+  `site: web`. Every gate still runs; the games and the lore site stay as they are.
 - Pushing to `master` does **not** deploy on its own — a release is always a
   deliberate tag.
 - Do not cut a release tag without explicit confirmation.

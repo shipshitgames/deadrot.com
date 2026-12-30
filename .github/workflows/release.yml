@@ -11,6 +11,10 @@ name: Release
 # and secret scan). Only if every gate is green does the deploy job promote all
 # games to production.
 #
+# To publish only the website (deadrot.com), run this workflow by hand on master
+# with site = web. Every gate still runs; the games and the lore site stay as
+# they are in production.
+#
 # Day-to-day PRs into master run the fast gate only (ci.yml); the expensive E2E
 # lives here so merges stay quick while releases stay safe.
 
@@ -23,6 +27,13 @@ on:
       ref:
         description: "Ref (tag/sha) to release"
         required: false
+      site:
+        description: "What to publish"
+        type: choice
+        options:
+          - all
+          - web
+        default: all
 
 permissions:
   contents: read
@@ -204,7 +215,7 @@ jobs:
       - run: echo "All release checks passed for ${{ github.ref_name }}."
 
   deploy:
-    name: Deploy all Vercel apps to production
+    name: Deploy to production (${{ inputs.site || 'all' }})
     needs: release-gate
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -232,10 +243,14 @@ jobs:
           restore-keys: |
             bun-${{ runner.os }}-
       - run: bun install --frozen-lockfile
-      - name: Deploy all Vercel apps (production)
-        # A release deploys the whole catalog (8 games + web + lore) so prod
-        # always matches the tag.
+      - name: Deploy the whole catalog
+        # A tag deploys everything (8 games + web + lore) so prod always matches
+        # the tag.
+        if: inputs.site != 'web'
         run: node scripts/deploy-changed-games.mjs --all
+      - name: Deploy the website only
+        if: inputs.site == 'web'
+        run: node scripts/deploy-changed-games.mjs --only web
       - name: Verify the live sites respond
         run: |
           for url in https://deadrot.com/ https://lore.deadrot.com/; do
