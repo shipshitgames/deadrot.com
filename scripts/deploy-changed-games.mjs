@@ -13,6 +13,12 @@ const dryRun = args.includes("--dry-run");
 const all = args.includes("--all");
 const noBuild = args.includes("--no-build");
 const preview = args.includes("--preview");
+// `--only web` deploys that one app and nothing else, whatever changed.
+const only = flagValue("--only");
+if (args.some((arg) => arg.startsWith("--only")) && !only) {
+  console.error("--only needs an app name after a space, for example: --only web");
+  process.exit(1);
+}
 const base =
   flagValue("--base") ??
   process.env.VERCEL_GIT_PREVIOUS_SHA ??
@@ -42,7 +48,8 @@ const EXTRA_APPS = [
   { slug: "lore", dir: "apps/lore" },
 ];
 
-const changedFiles = all ? [] : unique([...gitChangedFiles(), ...gitLocalChangedFiles(), ...gitUntrackedFiles()]);
+const changedFiles =
+  all || only ? [] : unique([...gitChangedFiles(), ...gitLocalChangedFiles(), ...gitUntrackedFiles()]);
 const deployReasons = new Map(gameDirs.map((slug) => [slug, []]));
 
 if (all) {
@@ -62,6 +69,19 @@ for (const app of EXTRA_APPS) {
   }
 }
 
+if (only) {
+  const target =
+    EXTRA_APPS.find(({ slug }) => slug === only) ??
+    (gamePackages.has(only) ? { slug: only, dir: `apps/games/${only}` } : null);
+  if (!target) {
+    const known = [...gameDirs, ...EXTRA_APPS.map(({ slug }) => slug)].join(", ");
+    console.error(`--only ${only}: no such app. Known apps: ${known}`);
+    process.exit(1);
+  }
+  targets.length = 0;
+  targets.push({ ...target, sentry: gamePackages.has(only) });
+}
+
 if (!targets.length) {
   console.log(`No deployable changes detected between ${base} and ${head}; nothing to deploy.`);
   process.exit(0);
@@ -69,7 +89,13 @@ if (!targets.length) {
 
 console.log(`Deploy candidates (${preview ? "preview" : "production"}):`);
 for (const t of targets) {
-  const reason = t.sentry ? deployReasons.get(t.slug).slice(0, 4).join(", ") : all ? "--all" : "changed files";
+  const reason = only
+    ? "--only"
+    : t.sentry
+      ? deployReasons.get(t.slug).slice(0, 4).join(", ")
+      : all
+        ? "--all"
+        : "changed files";
   console.log(`- ${t.slug} (${t.dir}): ${reason}`);
 }
 
