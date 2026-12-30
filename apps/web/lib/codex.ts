@@ -61,7 +61,7 @@ export const publicCodexSections: PublicCodexSection[] = [
     kind: "game",
     label: "Games",
     title: "Playable Fronts",
-    summary: "Every shipped Deadrot game and prototype tied back to the same war.",
+    summary: "Every Deadrot game and prototype tied back to the same war.",
     entries: games.map((game) =>
       entry(
         "game",
