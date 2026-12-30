@@ -48,7 +48,7 @@ const EXTRA_APPS = [
   { slug: "lore", dir: "apps/lore" },
 ];
 
-const changedFiles = all ? [] : unique([...gitChangedFiles(), ...gitLocalChangedFiles(), ...gitUntrackedFiles()]);
+const changedFiles = all || only ? [] : unique([...gitChangedFiles(), ...gitLocalChangedFiles(), ...gitUntrackedFiles()]);
 const deployReasons = new Map(gameDirs.map((slug) => [slug, []]));
 
 if (all) {

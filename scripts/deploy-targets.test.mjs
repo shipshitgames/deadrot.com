@@ -13,6 +13,8 @@ function plan(...args) {
 test("--only web deploys the website and nothing else", () => {
   expect(plan("--only", "web").targets).toEqual(["web"]);
   expect(plan("--all", "--only", "web").targets).toEqual(["web"]);
+  // Works in a shallow checkout too, where there is no branch to compare with.
+  expect(plan("--only", "web", "--base", "no-such-ref").targets).toEqual(["web"]);
 });
 
 test("--all still deploys every game, the website and the lore site", () => {
