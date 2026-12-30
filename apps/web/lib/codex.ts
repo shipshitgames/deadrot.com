@@ -5,12 +5,13 @@ import {
   bestiary,
   characters,
   factions,
-  gameCoverUrl,
   games,
   locations,
   spriteUrl,
   timelineEvents,
 } from "@/lib/content";
+import { gameArt } from "@/lib/games/art";
+import { characterPortrait } from "@/lib/games/faces";
 
 export interface PublicCodexEntry {
   kind: PublicCodexKind;
@@ -70,7 +71,7 @@ export const publicCodexSections: PublicCodexSection[] = [
         game.tagline,
         game.accent,
         `/games/${game.slug}`,
-        gameCoverUrl(game.slug),
+        gameArt(game.slug, "cover"),
       ),
     ),
   },
@@ -107,7 +108,7 @@ export const publicCodexSections: PublicCodexSection[] = [
         character.tagline,
         character.accent,
         `/characters/${character.slug}`,
-        spriteUrl(character.spriteBase),
+        characterPortrait(character.slug)?.src ?? spriteUrl(character.spriteBase),
       ),
     ),
   },

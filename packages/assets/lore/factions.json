@@ -21,7 +21,7 @@
     "playstyle": "Defensive, economic, building. Place towers, fortify the chokepoints, and grind the swarm down through attrition before it ever reaches the line.",
     "rivalry": "We see the Pyre for what they are — reckless fanatics burning lives on suicide runs into breaches that reopen behind them. And we hold the line for them anyway, every time the Scourge surges. The grudge gets paid in the arena at Pactfall, not on the field. Whatever the feud, when a breach opens we stand together. That's the Pact.",
     "crestMotif": "a heavy interlocking gear-and-shield, three horizontal bars suggesting a layered wall, riveted gunmetal frame with corroded edges",
-    "gameSlugs": ["deadlane", "pactfall", "starblight", "redline"]
+    "gameSlugs": ["deadlane", "pactfall", "brawl", "starblight", "redline"]
   },
   {
     "slug": "the-listeners",

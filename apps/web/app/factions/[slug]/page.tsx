@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { FactionCrest } from "@/components/faction/faction-crest";
-import { GameCard } from "@/components/game/game-card";
+
+import { FaceRow } from "@/components/faction/faction-cards";
+import { GameLinksWall } from "@/components/games/game-links-wall";
 import { EntityCard } from "@/components/roster/entity-card";
-import { Backdrop } from "@/components/site/atmosphere";
-import { Eyebrow } from "@/components/site/eyebrow";
-import { accentVars, characterArtUrl, charactersByFaction, factionGames, factions, getFaction } from "@/lib/content";
+import { CARD, PageHero, PageSection, Prose } from "@/components/site/page-section";
+import { accentVars, charactersByFaction, factions, getFaction } from "@/lib/content";
+import { characterPortrait, factionFaces } from "@/lib/games/faces";
 import { createEntitySocialMetadata } from "@/lib/social";
 
 export function generateStaticParams() {
-  return factions.map((f) => ({ slug: f.slug }));
+  return factions.map((faction) => ({ slug: faction.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -31,112 +31,80 @@ export default async function FactionPage({ params }: { params: Promise<{ slug: 
   if (!faction) notFound();
 
   const roster = charactersByFaction(faction.slug);
-  const fgames = factionGames(faction);
+  const pictured = roster.filter((character) => characterPortrait(character.slug));
+  const others = roster.filter((character) => !characterPortrait(character.slug));
+  const faces = factionFaces(faction.slug);
+  const notes = [
+    { title: "Playstyle", text: faction.playstyle },
+    { title: "The Pact / Rivalry", text: faction.rivalry },
+    { title: "The crest", text: `${faction.crestMotif.charAt(0).toUpperCase()}${faction.crestMotif.slice(1)}.` },
+  ];
 
   return (
     <main style={accentVars(faction.accent)}>
-      {/* ── HERO ─────────────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden px-6 pt-32 pb-16">
-        <Backdrop />
-        <FactionCrest
-          accent={faction.accent}
-          className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 opacity-10"
-        />
-        <div className="relative z-10 mx-auto max-w-7xl">
-          <Link
-            href="/universe"
-            className="text-xs font-bold uppercase tracking-[0.3em] text-ash transition-colors hover:text-bone"
-          >
-            ← Universe
-          </Link>
-          <FactionCrest accent={faction.accent} className="mt-8 h-20 w-20" />
-          <Eyebrow className="mt-6">{faction.doctrine}</Eyebrow>
-          <h1 className="text-glow mt-3 font-display text-5xl font-bold uppercase tracking-tight text-bone sm:text-7xl">
-            {faction.name}
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ash">{faction.tagline}</p>
-        </div>
-      </section>
+      <PageHero
+        back={{ href: "/universe#factions", label: "All factions" }}
+        eyebrow={faction.doctrine}
+        title={faction.name}
+        lede={faction.tagline}
+        aside={faces.length > 0 ? <FaceRow faces={faces} className="h-[420px]" /> : undefined}
+      />
 
-      {/* ── OVERVIEW ─────────────────────────────────────────────────────── */}
-      <section className="relative border-t border-gunmetal/40 px-6 py-20 sm:py-24">
-        <div className="mx-auto max-w-3xl">
-          <Eyebrow>Dossier</Eyebrow>
-          <div className="mt-5 space-y-5">
-            {faction.overview.split("\n\n").map((p) => (
-              <p key={p} className="leading-relaxed text-ash">
-                {p}
-              </p>
-            ))}
-          </div>
-        </div>
-      </section>
+      <PageSection eyebrow="Dossier">
+        <Prose text={faction.overview} />
+      </PageSection>
 
-      {/* ── DOCTRINE ─────────────────────────────────────────────────────── */}
-      <section className="relative border-t border-gunmetal/40 px-6 py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl">
-          <Eyebrow>The Way of War</Eyebrow>
-          <h2 className="mt-3 font-display text-4xl font-bold uppercase tracking-tight text-bone sm:text-5xl">
-            Doctrine
-          </h2>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2">
-            <div className="rounded-md border border-gunmetal bg-coal p-6 transition-colors hover:border-[var(--page-accent)]">
-              <h3 className="font-display text-xl font-bold uppercase tracking-tight text-[var(--page-accent)]">
-                Playstyle
-              </h3>
-              <p className="mt-3 leading-relaxed text-ash">{faction.playstyle}</p>
+      <PageSection eyebrow="The Way of War" title="Doctrine">
+        <div className="grid gap-5 desk:grid-cols-3">
+          {notes.map((note) => (
+            <div key={note.title} className={CARD}>
+              <h3 className="font-display text-2xl uppercase">{note.title}</h3>
+              <p className="mt-3 leading-relaxed text-muted-foreground">{note.text}</p>
             </div>
-            <div className="rounded-md border border-gunmetal bg-coal p-6 transition-colors hover:border-[var(--page-accent)]">
-              <h3 className="font-display text-xl font-bold uppercase tracking-tight text-[var(--page-accent)]">
-                The Pact / Rivalry
-              </h3>
-              <p className="mt-3 leading-relaxed text-ash">{faction.rivalry}</p>
-            </div>
-          </div>
+          ))}
         </div>
-      </section>
+      </PageSection>
 
-      {/* ── ROSTER ───────────────────────────────────────────────────────── */}
-      {roster.length > 0 && (
-        <section className="relative border-t border-gunmetal/40 px-6 py-20 sm:py-24">
-          <div className="mx-auto max-w-7xl">
-            <Eyebrow>The Faithful</Eyebrow>
-            <h2 className="mt-3 font-display text-4xl font-bold uppercase tracking-tight text-bone sm:text-5xl">
-              Heroes of {faction.name}
-            </h2>
-            <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-              {roster.map((c) => (
+      {roster.length > 0 ? (
+        <PageSection eyebrow="The Faithful" title={`Heroes of ${faction.name}`}>
+          {/* Only heroes with approved game art get a picture; the rest are text. */}
+          {pictured.length > 0 ? (
+            <ul className="mb-5 grid grid-cols-2 gap-4 desk:grid-cols-4 desk:gap-5">
+              {pictured.map((character) => (
+                <li key={character.slug}>
+                  <EntityCard
+                    href={`/characters/${character.slug}`}
+                    name={character.name}
+                    kicker={character.role}
+                    text={character.tagline}
+                    accent={character.accent}
+                    face={characterPortrait(character.slug)}
+                  />
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          <ul className="grid gap-4 sm:grid-cols-2 desk:gap-5 wide:grid-cols-3">
+            {others.map((character) => (
+              <li key={character.slug}>
                 <EntityCard
-                  key={c.slug}
-                  href={`/characters/${c.slug}`}
-                  name={c.name}
-                  kicker={c.role}
-                  tag={c.factionName}
-                  accent={c.accent}
-                  imageUrl={characterArtUrl(c)}
+                  href={`/characters/${character.slug}`}
+                  name={character.name}
+                  kicker={character.role}
+                  text={character.tagline}
+                  accent={character.accent}
                 />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+              </li>
+            ))}
+          </ul>
+        </PageSection>
+      ) : null}
 
-      {/* ── GAMES ────────────────────────────────────────────────────────── */}
-      {fgames.length > 0 && (
-        <section className="relative border-t border-gunmetal/40 px-6 py-20 sm:py-24">
-          <div className="mx-auto max-w-7xl">
-            <Eyebrow>The Front Lines</Eyebrow>
-            <h2 className="mt-3 font-display text-4xl font-bold uppercase tracking-tight text-bone sm:text-5xl">
-              Where They Fight
-            </h2>
-            <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {fgames.map((g) => (
-                <GameCard key={g.slug} game={g} />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      {faction.gameSlugs.length > 0 ? (
+        <PageSection eyebrow="The Front Lines" title="Where They Fight">
+          <GameLinksWall slugs={faction.gameSlugs} />
+        </PageSection>
+      ) : null}
     </main>
   );
 }

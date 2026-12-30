@@ -1,64 +1,59 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { type Accent, accentVars, spriteUrl } from "@/lib/content";
+import { CARD_LINK } from "@/components/site/page-section";
+import { type Accent, accentVars } from "@/lib/content";
+import type { Face } from "@/lib/games/faces";
 import { cn } from "@/lib/utils";
 
-/** Shared tile for characters and creatures. */
+/**
+ * Tile for a character or creature. `face` is approved game art and fills the
+ * tile; `sprite` is an older cut-out and stands in it. Without either, the tile
+ * is text only.
+ */
 export function EntityCard({
   href,
   name,
   kicker,
-  tag,
+  text,
   accent,
-  imageUrl,
-  spriteBase,
-  className,
+  face,
+  sprite,
 }: {
   href: string;
   name: string;
-  kicker?: string;
-  tag?: string;
+  kicker: string;
+  text?: string;
   accent: Accent;
-  imageUrl?: string | null;
-  spriteBase?: string | null;
-  className?: string;
+  face?: Face | null;
+  sprite?: string | null;
 }) {
-  const sprite = imageUrl ?? spriteUrl(spriteBase ?? null);
   return (
     <Link
       href={href}
       style={accentVars(accent)}
-      className={cn(
-        "group relative flex h-56 flex-col justify-end overflow-hidden rounded-md border border-gunmetal bg-coal transition-all duration-300 hover:border-[var(--page-accent)] hover:shadow-[0_0_32px_-14px_var(--page-accent)]",
-        className,
-      )}
+      className={cn(CARD_LINK, "group flex h-full flex-col overflow-hidden p-0 sm:p-0")}
     >
-      <div aria-hidden className="absolute inset-0">
-        <div className="absolute inset-0 bg-[radial-gradient(75%_60%_at_50%_8%,color-mix(in_srgb,var(--page-accent)_20%,transparent),transparent_72%)]" />
-        {sprite ? (
+      {face ? (
+        <span className="relative block aspect-4/5 overflow-hidden">
           <Image
-            src={sprite}
-            alt={name}
-            width={320}
-            height={320}
-            className="absolute left-1/2 top-5 h-36 -translate-x-1/2 object-contain drop-shadow-[0_8px_24px_color-mix(in_srgb,var(--page-accent)_45%,transparent)] transition-transform duration-500 group-hover:scale-105"
+            src={face.src}
+            alt=""
+            fill
+            sizes="(min-width: 821px) 24vw, 50vw"
+            className="object-cover object-[50%_12%] transition-transform duration-350 group-hover:scale-105"
           />
-        ) : (
-          <span className="absolute inset-x-0 top-6 select-none text-center font-display text-7xl font-bold text-white/[0.04]">
-            {name.charAt(0)}
-          </span>
-        )}
-        <div className="vignette absolute inset-0" />
-      </div>
-
-      <div className="relative z-10 p-4">
-        {kicker ? (
-          <p className="text-[0.6rem] font-bold uppercase tracking-[0.2em] text-[var(--page-accent)]">{kicker}</p>
-        ) : null}
-        <h3 className="font-display text-lg font-bold uppercase leading-tight tracking-tight text-bone">{name}</h3>
-        {tag ? <p className="text-xs text-ash">{tag}</p> : null}
-      </div>
+        </span>
+      ) : sprite ? (
+        <span className="relative block aspect-4/5 bg-background">
+          <Image src={sprite} alt="" fill unoptimized className="object-contain p-4" />
+        </span>
+      ) : null}
+      <span className="block p-4 desk:p-5">
+        <span className="block font-display text-xl uppercase leading-tight desk:text-2xl">{name}</span>
+        <span className="mt-1.5 block text-[15px] font-bold text-(--page-accent)">{kicker}</span>
+        {text ? <span className="mt-3 block leading-relaxed text-muted-foreground">{text}</span> : null}
+      </span>
     </Link>
   );
 }

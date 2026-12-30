@@ -1,20 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { GameCard } from "@/components/game/game-card";
-import { Backdrop } from "@/components/site/atmosphere";
-import { Eyebrow } from "@/components/site/eyebrow";
-import {
-  accentVars,
-  characterArtUrl,
-  characterArtVariants,
-  characterGames,
-  characters,
-  getCharacter,
-  getFaction,
-} from "@/lib/content";
+
+import { GameLinksWall } from "@/components/games/game-links-wall";
+import { DossierPlate } from "@/components/roster/dossier-plate";
+import { CARD, FactList, PageHero, PageSection, Prose } from "@/components/site/page-section";
+import { accentVars, characterArtUrl, characterArtVariants, characters, getCharacter } from "@/lib/content";
+import { characterPortrait } from "@/lib/games/faces";
 import { createEntitySocialMetadata } from "@/lib/social";
+import { cn } from "@/lib/utils";
 
 export function generateStaticParams() {
   return characters.map((c) => ({ slug: c.slug }));
@@ -37,172 +31,69 @@ export default async function CharacterPage({ params }: { params: Promise<{ slug
   const character = getCharacter(slug);
   if (!character) notFound();
 
-  const sprite = characterArtUrl(character);
   const artVariants = characterArtVariants(character);
-  const faction = getFaction(character.factionSlug);
-  const cgames = characterGames(character);
 
   return (
     <main style={accentVars(character.accent)}>
-      {/* ── HERO ─────────────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden px-6 pt-32 pb-16">
-        <Backdrop />
-        <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2">
-          {/* LEFT — portrait */}
-          <div className="relative flex h-[420px] items-center justify-center overflow-hidden rounded-md border border-gunmetal bg-coal">
-            <div
-              aria-hidden
-              className="absolute inset-0 bg-[radial-gradient(70%_60%_at_50%_30%,color-mix(in_srgb,var(--page-accent)_24%,transparent),transparent_72%)]"
-            />
-            <div className="vignette absolute inset-0" aria-hidden />
-            {sprite ? (
-              <Image
-                src={sprite}
-                alt={character.name}
-                width={512}
-                height={512}
-                className="relative z-10 h-[360px] object-contain drop-shadow-[0_16px_48px_color-mix(in_srgb,var(--page-accent)_55%,transparent)]"
-              />
-            ) : (
-              <span className="relative z-10 select-none font-display text-[14rem] font-bold leading-none text-white/[0.06]">
-                {character.name.charAt(0)}
-              </span>
-            )}
-          </div>
+      <PageHero
+        back={{ href: `/factions/${character.factionSlug}`, label: character.factionName }}
+        eyebrow={character.role}
+        title={character.name}
+        lede={character.tagline}
+        aside={
+          <DossierPlate
+            name={character.name}
+            face={characterPortrait(character.slug)}
+            sprite={characterArtUrl(character)}
+          />
+        }
+      />
 
-          {/* RIGHT — identity */}
-          <div>
-            {faction ? (
-              <Link
-                href={`/factions/${faction.slug}`}
-                className="text-xs font-bold uppercase tracking-[0.25em] text-ash transition-colors hover:text-[var(--page-accent)]"
-              >
-                ← {character.factionName}
-              </Link>
-            ) : (
-              <Link
-                href="/"
-                className="text-xs font-bold uppercase tracking-[0.25em] text-ash transition-colors hover:text-[var(--page-accent)]"
-              >
-                ← Back
-              </Link>
-            )}
-            <Eyebrow className="mt-6">{character.role}</Eyebrow>
-            <h1 className="text-glow mt-4 font-display text-5xl font-bold uppercase tracking-tight text-bone sm:text-7xl">
-              {character.name}
-            </h1>
-            {faction ? (
-              <Link
-                href={`/factions/${faction.slug}`}
-                className="mt-5 inline-flex items-center gap-2 rounded-full border border-gunmetal bg-iron px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-bone transition-colors hover:border-[var(--page-accent)] hover:text-[var(--page-accent)]"
-              >
-                {character.factionName}
-              </Link>
-            ) : null}
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-ash">{character.tagline}</p>
-          </div>
+      <PageSection eyebrow="Dossier">
+        <Prose text={character.overview} />
+      </PageSection>
+
+      <PageSection>
+        <div className="grid gap-12 desk:grid-cols-2">
+          <FactList title="Gameplay Read" items={character.gameplayRead} />
+          <FactList title="Visual Design" items={character.visualMotifs} />
         </div>
-      </section>
+      </PageSection>
 
-      {/* ── OVERVIEW ─────────────────────────────────────────────────────── */}
-      <section className="relative border-t border-gunmetal/40 px-6 py-20 sm:py-24">
-        <div className="mx-auto max-w-3xl">
-          <Eyebrow>Dossier</Eyebrow>
-          <div className="mt-5 space-y-5">
-            {character.overview.split("\n\n").map((p) => (
-              <p key={p} className="leading-relaxed text-ash">
-                {p}
-              </p>
+      {artVariants.length ? (
+        <PageSection
+          eyebrow="Canonical Package Art"
+          title="Field Variants"
+          lede="One operator, re-framed for each front. Every plate resolves from the shared Deadrot asset catalog."
+        >
+          <div className="grid gap-5 sm:grid-cols-2 wide:grid-cols-3">
+            {artVariants.map((variant) => (
+              <figure key={variant.game} className={cn(CARD, "p-0 sm:p-0")}>
+                <div className="relative aspect-square bg-background">
+                  <Image
+                    src={variant.url}
+                    alt={`${character.name} — ${variant.gameTitle} field variant`}
+                    fill
+                    unoptimized
+                    className="object-contain p-6"
+                  />
+                </div>
+                <figcaption className="px-5 py-4">
+                  <strong className="block font-display text-xl font-normal uppercase">{variant.gameTitle}</strong>
+                  {variant.sourceGame !== variant.game ? (
+                    <span className="text-[15px] text-muted-foreground">Reuses {variant.sourceGameTitle} plate</span>
+                  ) : null}
+                </figcaption>
+              </figure>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* ── DETAIL ───────────────────────────────────────────────────────── */}
-      <section className="relative border-t border-gunmetal/40 px-6 py-20 sm:py-24">
-        <div className="mx-auto grid max-w-7xl gap-12 sm:grid-cols-2">
-          <div>
-            <h2 className="font-display text-2xl font-bold uppercase tracking-tight text-bone">Gameplay Read</h2>
-            <ul className="mt-6 space-y-2">
-              {character.gameplayRead.map((item) => (
-                <li key={item} className="border-l-2 border-[var(--page-accent)] pl-3 py-1 text-ash">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h2 className="font-display text-2xl font-bold uppercase tracking-tight text-bone">Visual Design</h2>
-            <ul className="mt-6 space-y-2">
-              {character.visualMotifs.map((item) => (
-                <li key={item} className="border-l-2 border-[var(--page-accent)] pl-3 py-1 text-ash">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* ── FIELD VARIANTS ──────────────────────────────────────────────── */}
-      {artVariants.length ? (
-        <section className="relative border-t border-gunmetal/40 px-6 py-20 sm:py-24">
-          <div className="mx-auto max-w-7xl">
-            <Eyebrow>Canonical Package Art</Eyebrow>
-            <h2 className="mt-3 font-display text-4xl font-bold uppercase tracking-tight text-bone sm:text-5xl">
-              Field Variants
-            </h2>
-            <p className="mt-4 max-w-2xl leading-relaxed text-ash">
-              One operator, re-framed for each front. Every plate resolves from the shared Deadrot asset catalog.
-            </p>
-            <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {artVariants.map((variant) => (
-                <figure
-                  key={variant.game}
-                  className="overflow-hidden rounded-md border border-gunmetal bg-coal transition-colors hover:border-[var(--page-accent)]"
-                >
-                  <div className="relative aspect-square bg-[radial-gradient(70%_60%_at_50%_25%,color-mix(in_srgb,var(--page-accent)_20%,transparent),transparent_72%)]">
-                    <Image
-                      src={variant.url}
-                      alt={`${character.name} — ${variant.gameTitle} field variant`}
-                      fill
-                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                      className="object-contain p-6 drop-shadow-[0_14px_40px_color-mix(in_srgb,var(--page-accent)_45%,transparent)]"
-                    />
-                    <div className="vignette absolute inset-0" aria-hidden />
-                  </div>
-                  <figcaption className="border-t border-gunmetal px-4 py-3">
-                    <strong className="block font-display text-lg uppercase tracking-tight text-bone">
-                      {variant.gameTitle}
-                    </strong>
-                    {variant.sourceGame !== variant.game ? (
-                      <span className="text-xs uppercase tracking-wider text-ash">
-                        Reuses {variant.sourceGameTitle} plate
-                      </span>
-                    ) : null}
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-        </section>
+        </PageSection>
       ) : null}
 
-      {/* ── APPEARS IN ───────────────────────────────────────────────────── */}
-      {cgames.length ? (
-        <section className="relative border-t border-gunmetal/40 px-6 py-20 sm:py-24">
-          <div className="mx-auto max-w-7xl">
-            <Eyebrow>Deployments</Eyebrow>
-            <h2 className="mt-3 font-display text-4xl font-bold uppercase tracking-tight text-bone sm:text-5xl">
-              Appears In
-            </h2>
-            <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {cgames.map((g) => (
-                <GameCard key={g.slug} game={g} />
-              ))}
-            </div>
-          </div>
-        </section>
+      {character.appearsIn.length ? (
+        <PageSection eyebrow="Deployments" title="Appears In">
+          <GameLinksWall slugs={character.appearsIn} />
+        </PageSection>
       ) : null}
     </main>
   );

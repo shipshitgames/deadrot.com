@@ -59,11 +59,12 @@ export const games: Game[] = gameLore.map((g) => ({
 export { bestiary, characters, factions, locations, timelineEvents, universe };
 
 // ── Accent system ────────────────────────────────────────────────────────────
-const ACCENT_HEX: Record<Accent, string> = {
-  blood: "#c1121f",
+/** The lore accents, light enough to read as text on the dark cards (4.5:1). */
+export const ACCENT_HEX: Record<Accent, string> = {
+  blood: "#f4604f",
   hellfire: "#ff6a00",
   toxic: "#8bdc1f",
-  rust: "#a35a33",
+  rust: "#d08558",
   bone: "#e9e3d6",
 };
 
@@ -87,18 +88,8 @@ const STATUS_RANK: Record<GameStatus, number> = {
 /** All games ordered playable-first, then in-dev, then concept. */
 export const gamesByStatus: Game[] = [...games].sort((a, b) => STATUS_RANK[a.status] - STATUS_RANK[b.status]);
 
-/** Resolve slugs through a lookup, dropping any that are unknown. */
-const resolve = <T>(slugs: string[], lookup: (s: string) => T | undefined): T[] =>
-  slugs.flatMap((s) => {
-    const v = lookup(s);
-    return v ? [v] : [];
-  });
-
-export const factionGames = (f: Faction) => resolve(f.gameSlugs, getGame);
-export const gameCharacters = (g: Game) => resolve(g.characterSlugs, getCharacter);
-export const gameCreatures = (g: Game) => resolve(g.enemySlugs, getCreature);
-export const characterGames = (c: Character) => resolve(c.appearsIn, getGame);
-export const creatureGames = (b: Creature) => resolve(b.appearsIn, getGame);
+/** Factions that fight in a game. */
+export const gameFactions = (slug: string) => factions.filter((f) => f.gameSlugs.includes(slug));
 
 const SPRITE_BASE_PATHS: Record<string, string> = {
   boss: "/games/scourge-survivors/enemies/scourge/breach-boss/front.webp",
@@ -131,13 +122,6 @@ const SPRITE_BASE_PATHS: Record<string, string> = {
   "portrait-warden-courier": "/entities/warden-courier/redline.webp",
   "portrait-warden-defense-pilot": "/entities/warden-defense-pilot/starblight.webp",
 };
-
-export const gameCoverUrl = (slug: string) =>
-  assetUrl(
-    slug === "scourge-survivors"
-      ? "/games/scourge-survivors/ui/cover/gameplay.webp"
-      : `/games/${slug}/ui/menu/title.webp`,
-  );
 
 export const spriteUrl = (base: string | null) => {
   if (!base) return null;

@@ -1,124 +1,98 @@
 "use client";
 
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { DeadrotBrand } from "@/components/site/deadrot-brand";
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { STUDIO_URL, WATCH_URL } from "@/lib/links";
 
-const WATCH = "https://youtube.com/@shipshitshow";
-// The full canon lives in the published Quartz vault (apps/lore -> lore.deadrot.com),
-// a separate static deploy from this Next hub.
-const CANON = "https://lore.deadrot.com";
-const STUDIO = "https://shipshit.games";
-
-interface NavItem {
-  label: string;
-  href: string;
-  /** Opens in a new tab with the ArrowUpRight icon (Canon, Watch, Studio). */
-  external?: boolean;
-  /** Accent color override for the link text. */
-  accent?: "toxic" | "hellfire";
-}
-
-const NAV: NavItem[] = [
-  { label: "Releases", href: "/#releases" },
+const NAV = [
+  { label: "Games", href: "/games" },
   { label: "Universe", href: "/universe" },
   { label: "Factions", href: "/universe#factions" },
   { label: "Bestiary", href: "/universe#bestiary" },
   { label: "Codex", href: "/codex" },
   { label: "Builds", href: "/builds" },
-  { label: "Canon", href: CANON, external: true },
-  { label: "Studio", href: STUDIO, external: true },
-  { label: "Watch", href: WATCH, external: true, accent: "hellfire" },
-];
+] as const;
 
-const DESKTOP_COLOR: Record<NonNullable<NavItem["accent"]> | "default", string> = {
-  default: "text-ash transition-colors hover:text-bone",
-  toxic: "text-toxic transition-colors hover:text-bone",
-  hellfire: "text-hellfire transition-colors hover:text-blood",
-};
-const MOBILE_COLOR: Record<NonNullable<NavItem["accent"]> | "default", string> = {
-  default: "text-ash hover:text-bone",
-  toxic: "text-toxic hover:text-bone",
-  hellfire: "text-hellfire",
-};
+const LINK = "text-[15px] font-bold underline-offset-6 hover:underline aria-[current=page]:underline";
 
-function NavLink({ item, mobile, onNavigate }: { item: NavItem; mobile?: boolean; onNavigate?: () => void }) {
-  const className = cn(
-    item.external && "inline-flex items-center gap-1",
-    mobile && "py-2",
-    "font-display text-sm font-bold uppercase tracking-widest",
-    (mobile ? MOBILE_COLOR : DESKTOP_COLOR)[item.accent ?? "default"],
-  );
-
-  const content = (
-    <>
-      {item.label}
-      {item.external ? <ArrowUpRight className="size-3.5" aria-hidden /> : null}
-    </>
-  );
-
-  if (item.external) {
-    return (
-      <a href={item.href} target="_blank" rel="noreferrer" onClick={onNavigate} className={className}>
-        {content}
-      </a>
-    );
-  }
+function NavLinks({
+  pathname,
+  onNavigate,
+  className = LINK,
+}: {
+  pathname: string;
+  onNavigate?: () => void;
+  className?: string;
+}) {
   return (
-    <Link href={item.href} onClick={onNavigate} className={className}>
-      {content}
-    </Link>
+    <>
+      {NAV.map(({ label, href }) => (
+        <Link
+          key={href}
+          href={href}
+          onClick={onNavigate}
+          aria-current={pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined}
+          className={className}
+        >
+          {label}
+        </Link>
+      ))}
+      <a href={STUDIO_URL} className={className}>
+        Studio
+      </a>
+    </>
   );
 }
 
+/** Sits on top of the page in the colours of its theme. */
 export function SiteHeader() {
-  const [scrolled, setScrolled] = useState(() => (typeof window === "undefined" ? false : window.scrollY > 24));
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    if (!open) return;
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [open]);
 
   return (
-    <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-40 transition-all duration-300",
-        scrolled
-          ? "border-b border-gunmetal/60 bg-void/85 backdrop-blur-md"
-          : "bg-gradient-to-b from-void/80 to-transparent",
-      )}
-    >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
-        <Link href="/" aria-label="DEADROT home" className="text-bone">
-          <DeadrotBrand variant="target" imageClassName="h-9 w-9 sm:h-10 sm:w-10" />
+    <header className="absolute inset-x-0 top-0 z-40 text-foreground">
+      <div className="page-gutter flex h-[72px] items-center gap-3 wide:gap-7">
+        <Link href="/" aria-label="Deadrot home" onClick={() => setOpen(false)} className="mr-auto">
+          <DeadrotBrand />
         </Link>
-
-        <nav className="hidden items-center gap-5 xl:flex">
-          {NAV.map((i) => (
-            <NavLink key={i.href} item={i} />
-          ))}
+        <nav aria-label="Main" className="hidden items-center gap-7 wide:flex">
+          <NavLinks pathname={pathname} />
         </nav>
-
+        <Button asChild size="sm">
+          <a href={WATCH_URL}>Watch</a>
+        </Button>
         <button
-          onClick={() => setOpen((o) => !o)}
-          className="text-bone xl:hidden"
-          aria-label="Toggle menu"
           type="button"
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          aria-controls="site-menu"
+          aria-label="Toggle menu"
+          className="-mr-2.5 grid size-11 cursor-pointer place-items-center wide:hidden"
         >
-          {open ? <X /> : <Menu />}
+          {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </button>
       </div>
-
       {open ? (
-        <nav className="flex flex-col gap-1 border-t border-gunmetal/60 bg-void/95 px-6 py-4 backdrop-blur-md xl:hidden">
-          {NAV.map((i) => (
-            <NavLink key={i.href} item={i} mobile onNavigate={() => setOpen(false)} />
-          ))}
+        <nav
+          id="site-menu"
+          aria-label="Menu"
+          className="page-gutter flex flex-col border-y border-foreground/20 bg-background py-3 wide:hidden"
+        >
+          <NavLinks pathname={pathname} onNavigate={() => setOpen(false)} className="py-3 text-lg font-bold" />
         </nav>
       ) : null}
     </header>
