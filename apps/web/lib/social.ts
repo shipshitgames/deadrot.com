@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import { assetUrl } from "@/lib/assets";
+import { shareImage, UNIVERSE } from "@/lib/games/art";
 
-export const SITE_NAME = "DEADROT";
+export const SITE_NAME = "Deadrot";
 export const SITE_URL = "https://deadrot.com";
+export const SITE_DESCRIPTION =
+  "Eight iPhone games set in one war against the Scourge, made in public by Ship Shit Games. Watch them played and read the story behind them.";
 
 export interface SocialImage {
   url: string;
@@ -12,10 +14,10 @@ export interface SocialImage {
 }
 
 export const DEFAULT_SOCIAL_IMAGE: SocialImage = {
-  url: assetUrl("/universe/hero.webp"),
-  width: 1600,
-  height: 759,
-  alt: "DEADROT social preview art",
+  url: shareImage(UNIVERSE),
+  width: 1200,
+  height: 630,
+  alt: "Deadrot: fighters from four of its games at a breach",
 } as const;
 
 export interface SocialMetadataInput {
@@ -68,6 +70,6 @@ export function createEntitySocialMetadata({
     title,
     description,
     path,
-    openGraphTitle: `${title} - DEADROT ${kind}`,
+    openGraphTitle: `${title} - Deadrot ${kind}`,
   });
 }

@@ -1,29 +1,27 @@
 import { ClerkProvider } from "@clerk/nextjs";
 import type { Metadata } from "next";
-import "./globals.css";
-
-import { Grain } from "@/components/site/atmosphere";
+import { fontVariables } from "@/app/fonts";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { authEnabled } from "@/lib/access";
-import { DEFAULT_SOCIAL_IMAGE, SITE_NAME, SITE_URL } from "@/lib/social";
-
-const siteDescription =
-  "One brutal, blood-soaked universe — DOOM's gore with Blizzard's cohesion. The Scourge eats worlds; you make it pay. Built live by Ship Shit Games.";
+import { DEADROT_THEME } from "@/lib/games/showcase";
+import { themeCss } from "@/lib/games/theme-css";
+import { DEFAULT_SOCIAL_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/social";
+import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "DEADROT — we lost the sky. Now we burn it back.",
-    template: "%s — DEADROT",
+    default: "Deadrot: eight iPhone games, one war",
+    template: "%s - Deadrot",
   },
-  description: siteDescription,
+  description: SITE_DESCRIPTION,
   alternates: {
     canonical: "/",
   },
   openGraph: {
     title: SITE_NAME,
-    description: "One blood-soaked universe. Eight games. The Scourge eats worlds — you make it pay.",
+    description: SITE_DESCRIPTION,
     url: "/",
     siteName: SITE_NAME,
     type: "website",
@@ -32,24 +30,20 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: SITE_NAME,
-    description: siteDescription,
+    description: SITE_DESCRIPTION,
     images: [DEFAULT_SOCIAL_IMAGE.url],
-  },
-  icons: {
-    icon: [
-      { url: "/favicon/favicon.svg", type: "image/svg+xml" },
-      { url: "/favicon/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-      { url: "/favicon/favicon-192x192.png", sizes: "192x192", type: "image/png" },
-    ],
-    apple: [{ url: "/favicon/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
 };
 
+const THEME_CSS = themeCss();
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const page = (
-    <html lang="en">
-      <body className="min-h-screen bg-void font-body text-ash">
-        <Grain />
+    <html lang="en" className={fontVariables}>
+      <head>
+        <style>{THEME_CSS}</style>
+      </head>
+      <body className="theme-fade min-h-screen">
         <SiteHeader />
         {children}
         <SiteFooter />
@@ -65,13 +59,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <ClerkProvider
       appearance={{
         variables: {
-          colorPrimary: "#c1121f",
-          colorBackground: "#16130f",
-          colorForeground: "#e9e3d6",
-          colorMutedForeground: "#a39e93",
-          colorInput: "#0c0a08",
-          colorInputForeground: "#e9e3d6",
-          borderRadius: "0.375rem",
+          colorPrimary: DEADROT_THEME.accent,
+          colorBackground: "#1b1b1d",
+          colorForeground: DEADROT_THEME.foreground,
+          colorMutedForeground: DEADROT_THEME.muted,
+          colorInput: DEADROT_THEME.background,
+          colorInputForeground: DEADROT_THEME.foreground,
+          borderRadius: "0.25rem",
         },
       }}
     >

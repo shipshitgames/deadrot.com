@@ -29,7 +29,8 @@ export default defineConfig({
     video: "retain-on-failure",
   },
   webServer: {
-    command: `bun run --cwd . next dev --hostname 127.0.0.1 --port ${PORT}`,
+    // The shared art is copied into public/ first, or every image is a 404.
+    command: `bun scripts/sync-public-assets.mjs && bun run --cwd . next dev --hostname 127.0.0.1 --port ${PORT}`,
     url: baseURL,
     reuseExistingServer: !CI,
     timeout: 120_000,

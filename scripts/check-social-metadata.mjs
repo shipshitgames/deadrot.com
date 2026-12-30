@@ -67,6 +67,10 @@ const webSourceChecks = [
     contains: ["DEFAULT_SOCIAL_IMAGE", "openGraph:", "twitter:", 'canonical: "/"'],
   },
   {
+    file: "apps/web/app/games/page.tsx",
+    contains: ["createSocialMetadata", 'path: "/games"'],
+  },
+  {
     file: "apps/web/app/docs/page.tsx",
     contains: ["createSocialMetadata", "DEADROT Docs", 'path: "/docs"'],
   },
@@ -88,7 +92,7 @@ const webSourceChecks = [
   },
   {
     file: "apps/web/app/games/[slug]/page.tsx",
-    contains: ["createSocialMetadata", "assets/games", "path: `/games/", "game.slug}`"],
+    contains: ["createSocialMetadata", "shareImage(game.slug)", "path: `/games/", "game.slug}`"],
   },
   {
     file: "apps/web/app/characters/[slug]/page.tsx",
@@ -248,7 +252,11 @@ async function checkWebSources() {
     }
   }
 
-  await assertReadableFile(path.join(repoRoot, "packages/assets/universe/hero.webp"), "default social image");
+  await assertReadableFile(path.join(repoRoot, "packages/assets/showcase/deadrot/share.jpg"), "default social image");
+  for (const { slug } of gameEntries) {
+    await assertReadableFile(path.join(repoRoot, "packages/assets/showcase", slug, "share.jpg"), `${slug} share image`);
+  }
+  await assertReadableFile(path.join(repoRoot, "apps/web/app/icon.png"), "web icon");
   await assertReadableFile(
     path.join(repoRoot, "packages/assets/masters/ui/brand/favicon/favicon.svg"),
     "canonical favicon",

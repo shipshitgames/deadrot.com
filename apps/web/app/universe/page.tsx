@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
-import { FactionCardGrid } from "@/components/faction/faction-card-grid";
-import { EntityCard } from "@/components/roster/entity-card";
-import { Backdrop } from "@/components/site/atmosphere";
+
+import { FACTIONS_HEADING, FACTIONS_TEXT, FactionCards } from "@/components/faction/faction-cards";
+import { RosterGrid } from "@/components/roster/roster-grid";
 import { Eyebrow } from "@/components/site/eyebrow";
-import { accentVars, bestiary, characterArtUrl, characters, universe } from "@/lib/content";
+import { CARD, PageSection, Prose } from "@/components/site/page-section";
+import { SectionHeading } from "@/components/site/section-heading";
+import { WorldBanner } from "@/components/site/world-banner";
+import { accentVars, bestiary, characters, universe } from "@/lib/content";
+import { characterPortrait, creaturePortrait } from "@/lib/games/faces";
 import { createSocialMetadata } from "@/lib/social";
 
 export const metadata: Metadata = createSocialMetadata({
@@ -13,139 +17,87 @@ export const metadata: Metadata = createSocialMetadata({
   openGraphTitle: "The DEADROT Universe",
 });
 
+const [premiseLead, ...premiseRest] = universe.premise.split("\n\n");
+
 export default function UniversePage() {
   return (
     <main>
-      {/* ── HERO ─────────────────────────────────────────────────────────── */}
-      <section style={accentVars("toxic")} className="relative overflow-hidden px-6 pt-32 pb-16">
-        <Backdrop />
-        <div className="relative z-10 mx-auto max-w-7xl">
-          <Eyebrow>The Canon</Eyebrow>
-          <h1 className="text-glow mt-5 font-display text-5xl font-bold uppercase tracking-tight text-bone sm:text-7xl">
-            The Scourge Universe
-          </h1>
-          <div className="mt-7 max-w-3xl space-y-5">
-            {universe.premise.split("\n\n").map((p) => (
-              <p key={p} className="text-lg leading-relaxed text-ash">
-                {p}
-              </p>
-            ))}
-          </div>
-        </div>
-      </section>
+      <WorldBanner top>
+        <Eyebrow>The Canon</Eyebrow>
+        <SectionHeading as="h1" className="mt-3">
+          The Scourge Universe
+        </SectionHeading>
+        <Prose text={premiseLead} className="mt-6" />
+      </WorldBanner>
 
-      {/* ── PILLARS ──────────────────────────────────────────────────────── */}
-      <section
-        id="pillars"
-        style={accentVars("toxic")}
-        className="relative scroll-mt-24 border-t border-gunmetal/40 px-6 py-20 sm:py-24"
+      <PageSection>
+        <Prose text={premiseRest.join("\n\n")} />
+      </PageSection>
+
+      <PageSection id="pillars" eyebrow="The Foundations" title="The Pillars">
+        <div className="grid gap-5 desk:grid-cols-2">
+          {universe.pillars.map((pillar) => (
+            <div key={pillar.title} className={CARD}>
+              <h3 className="font-display text-2xl uppercase">{pillar.title}</h3>
+              <p className="mt-3 leading-relaxed text-muted-foreground">{pillar.desc}</p>
+            </div>
+          ))}
+        </div>
+      </PageSection>
+
+      <PageSection id="timeline" eyebrow="The Chronicle" title="The War, In Order">
+        <ol className="max-w-3xl space-y-9 border-l-2 border-(--page-accent) pl-7">
+          {universe.eras.map((era) => (
+            <li key={era.name}>
+              <h3 className="font-display text-2xl uppercase">{era.name}</h3>
+              <p className="mt-2 leading-relaxed text-muted-foreground">{era.blurb}</p>
+            </li>
+          ))}
+        </ol>
+      </PageSection>
+
+      <PageSection id="factions" eyebrow="The Factions" title={FACTIONS_HEADING} lede={FACTIONS_TEXT}>
+        <FactionCards />
+      </PageSection>
+
+      <PageSection
+        id="heroes"
+        eyebrow="The Pact"
+        title="The Heroes"
+        lede="The ones who hold the lanes, and what it costs them."
       >
-        <div className="mx-auto max-w-7xl">
-          <Eyebrow>The Foundations</Eyebrow>
-          <h2 className="mt-3 font-display text-4xl font-bold uppercase tracking-tight text-bone sm:text-5xl">
-            The Pillars
-          </h2>
-          <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {universe.pillars.map((p) => (
-              <div
-                key={p.title}
-                className="rounded-md border border-gunmetal bg-coal/60 p-6 transition-colors hover:border-[var(--page-accent)]"
-              >
-                <h3 className="font-display text-lg font-bold uppercase tracking-tight text-[var(--page-accent)]">
-                  {p.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-ash">{p.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+        <RosterGrid
+          entries={characters.map((character) => ({
+            slug: character.slug,
+            href: `/characters/${character.slug}`,
+            name: character.name,
+            kicker: character.role,
+            text: character.tagline,
+            accent: character.accent,
+            face: characterPortrait(character.slug),
+          }))}
+        />
+      </PageSection>
 
-      {/* ── TIMELINE ─────────────────────────────────────────────────────── */}
-      <section
-        id="timeline"
-        style={accentVars("hellfire")}
-        className="relative scroll-mt-24 border-t border-gunmetal/40 px-6 py-20 sm:py-24"
-      >
-        <div className="mx-auto max-w-7xl">
-          <Eyebrow>The Chronicle</Eyebrow>
-          <h2 className="mt-3 font-display text-4xl font-bold uppercase tracking-tight text-bone sm:text-5xl">
-            The War, In Order
-          </h2>
-          <ol className="mt-12 max-w-3xl space-y-10 border-l border-gunmetal pl-8">
-            {universe.eras.map((era) => (
-              <li key={era.name} className="relative">
-                <span
-                  aria-hidden
-                  className="absolute -left-[2.4rem] top-1.5 h-3.5 w-3.5 -translate-x-1/2 rounded-full border-2 border-[var(--page-accent)] bg-void shadow-[0_0_16px_-2px_var(--page-accent)]"
-                />
-                <h3 className="font-display text-2xl font-bold uppercase tracking-tight text-bone">{era.name}</h3>
-                <p className="mt-2 leading-relaxed text-ash">{era.blurb}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* ── FACTIONS ─────────────────────────────────────────────────────── */}
-      <section id="factions" className="relative scroll-mt-24 border-t border-gunmetal/40 px-6 py-20 sm:py-24">
-        <FactionCardGrid />
-      </section>
-
-      {/* ── HEROES ───────────────────────────────────────────────────────── */}
-      <section id="heroes" className="relative scroll-mt-24 border-t border-gunmetal/40 px-6 py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl">
-          <Eyebrow className="text-bone">The Pact</Eyebrow>
-          <h2 className="mt-3 font-display text-4xl font-bold uppercase tracking-tight text-bone sm:text-5xl">
-            The Heroes
-          </h2>
-          <p className="mt-3 max-w-2xl text-ash">The ones who hold the lanes, and what it costs them.</p>
-          <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-            {characters.map((c) => (
-              <EntityCard
-                key={c.slug}
-                href={`/characters/${c.slug}`}
-                name={c.name}
-                kicker={c.role}
-                tag={c.factionName}
-                accent={c.accent}
-                imageUrl={characterArtUrl(c)}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── BESTIARY ─────────────────────────────────────────────────────── */}
-      <section
+      <PageSection
         id="bestiary"
         style={accentVars("toxic")}
-        className="relative scroll-mt-24 border-t border-gunmetal/40 px-6 py-20 sm:py-24"
+        eyebrow="The Through-Line Enemy"
+        title="The Scourge"
+        lede="No shape of its own — it wears whatever it infects. Blind it, isolate it, win the night. You can never truly kill it."
       >
-        <div className="mx-auto max-w-7xl">
-          <Eyebrow>The Through-Line Enemy</Eyebrow>
-          <h2 className="mt-3 font-display text-4xl font-bold uppercase tracking-tight text-bone sm:text-5xl">
-            The Scourge
-          </h2>
-          <p className="mt-3 max-w-2xl text-ash">
-            No shape of its own — it wears whatever it infects. Blind it, isolate it, win the night. You can never truly
-            kill it.
-          </p>
-          <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-            {bestiary.map((b) => (
-              <EntityCard
-                key={b.slug}
-                href={`/bestiary/${b.slug}`}
-                name={b.name}
-                kicker={b.tier}
-                tag="The Scourge"
-                accent={b.accent}
-                spriteBase={b.spriteBase}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
+        <RosterGrid
+          entries={bestiary.map((creature) => ({
+            slug: creature.slug,
+            href: `/bestiary/${creature.slug}`,
+            name: creature.name,
+            kicker: creature.tier,
+            text: creature.tagline,
+            accent: creature.accent,
+            face: creaturePortrait(creature.slug),
+          }))}
+        />
+      </PageSection>
     </main>
   );
 }

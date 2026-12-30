@@ -1,16 +1,8 @@
 import type { PublicCodexKind } from "@deadrot/game-kit/codex";
 import { publicCodexAnchor, publicCodexHref } from "@deadrot/game-kit/codex";
-import {
-  type Accent,
-  bestiary,
-  characters,
-  factions,
-  gameCoverUrl,
-  games,
-  locations,
-  spriteUrl,
-  timelineEvents,
-} from "@/lib/content";
+import { type Accent, bestiary, characters, factions, games, locations, timelineEvents } from "@/lib/content";
+import { gameArt } from "@/lib/games/art";
+import { characterPortrait, creaturePortrait } from "@/lib/games/faces";
 
 export interface PublicCodexEntry {
   kind: PublicCodexKind;
@@ -60,7 +52,7 @@ export const publicCodexSections: PublicCodexSection[] = [
     kind: "game",
     label: "Games",
     title: "Playable Fronts",
-    summary: "Every shipped Deadrot game and prototype tied back to the same war.",
+    summary: "Every Deadrot game and prototype tied back to the same war.",
     entries: games.map((game) =>
       entry(
         "game",
@@ -70,7 +62,7 @@ export const publicCodexSections: PublicCodexSection[] = [
         game.tagline,
         game.accent,
         `/games/${game.slug}`,
-        gameCoverUrl(game.slug),
+        gameArt(game.slug, "cover"),
       ),
     ),
   },
@@ -97,7 +89,7 @@ export const publicCodexSections: PublicCodexSection[] = [
     kind: "character",
     label: "Characters",
     title: "Operators And Heroes",
-    summary: "Playable or canon operators with asset-backed dossiers where portraits exist.",
+    summary: "The operators who hold the lanes and burn the breaches.",
     entries: characters.map((character) =>
       entry(
         "character",
@@ -107,7 +99,7 @@ export const publicCodexSections: PublicCodexSection[] = [
         character.tagline,
         character.accent,
         `/characters/${character.slug}`,
-        spriteUrl(character.spriteBase),
+        characterPortrait(character.slug)?.src,
       ),
     ),
   },
@@ -126,7 +118,7 @@ export const publicCodexSections: PublicCodexSection[] = [
         creature.tagline,
         creature.accent,
         `/bestiary/${creature.slug}`,
-        spriteUrl(creature.spriteBase),
+        creaturePortrait(creature.slug)?.src,
       ),
     ),
   },

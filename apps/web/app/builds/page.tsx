@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Backdrop } from "@/components/site/atmosphere";
-import { Eyebrow } from "@/components/site/eyebrow";
+
+import { CARD_LINK, PageHero, PageSection } from "@/components/site/page-section";
 import { buildNotes } from "@/lib/build-notes";
-import { accentVars } from "@/lib/content";
 import { createSocialMetadata } from "@/lib/social";
 
 export const metadata: Metadata = createSocialMetadata({
@@ -16,44 +15,24 @@ export const metadata: Metadata = createSocialMetadata({
 
 export default function BuildsPage() {
   return (
-    <main style={accentVars("hellfire")}>
-      <section className="relative overflow-hidden px-6 pt-32 pb-16">
-        <Backdrop />
-        <div className="relative z-10 mx-auto max-w-7xl">
-          <Eyebrow>News / Builds</Eyebrow>
-          <h1 className="text-glow mt-5 max-w-4xl font-display text-5xl font-bold uppercase leading-[0.9] tracking-tight text-bone sm:text-7xl">
-            Build Notes
-          </h1>
-          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-ash">
-            Player-facing updates for preview builds: what changed, what it affects, and which validation commands ran.
-          </p>
-        </div>
-      </section>
-
-      <section className="border-t border-gunmetal/40 px-6 py-20 sm:py-24">
-        <div className="mx-auto grid max-w-7xl gap-5">
+    <main>
+      <PageHero
+        eyebrow="News / Builds"
+        title="Build Notes"
+        lede="Player-facing updates for preview builds: what changed, what it affects, and which validation commands ran."
+      />
+      <PageSection>
+        <div className="grid gap-5">
           {buildNotes.map((note) => (
-            <Link
-              key={note.slug}
-              href={`/builds/${note.slug}`}
-              data-testid="build-note"
-              className="rounded-md border border-gunmetal bg-coal p-6 transition-colors hover:border-hellfire"
-            >
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                <div>
-                  <p className="font-display text-xs uppercase tracking-widest text-hellfire">{note.date}</p>
-                  <h2 className="mt-3 font-display text-3xl font-bold uppercase tracking-tight text-bone">
-                    {note.title}
-                  </h2>
-                </div>
-                <span className="font-display text-xs uppercase tracking-widest text-gunmetal">
-                  {note.validation.length} checks
-                </span>
-              </div>
-              <p className="mt-4 max-w-4xl leading-relaxed text-ash">{note.summary}</p>
-              <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+            <Link key={note.slug} href={`/builds/${note.slug}`} data-testid="build-note" className={CARD_LINK}>
+              <p className="font-bold text-(--page-accent)">
+                {note.date} · {note.validation.length} checks
+              </p>
+              <h2 className="mt-2 font-display text-3xl uppercase leading-tight">{note.title}</h2>
+              <p className="mt-4 max-w-[80ch] leading-relaxed text-muted-foreground">{note.summary}</p>
+              <ul className="mt-5 grid gap-3 desk:grid-cols-2">
                 {note.highlights.slice(0, 4).map((highlight) => (
-                  <li key={highlight} className="border-l-2 border-hellfire pl-3 text-sm leading-relaxed text-ash">
+                  <li key={highlight} className="border-l-2 border-(--page-accent) pl-3 leading-relaxed">
                     {highlight}
                   </li>
                 ))}
@@ -61,7 +40,7 @@ export default function BuildsPage() {
             </Link>
           ))}
         </div>
-      </section>
+      </PageSection>
     </main>
   );
 }

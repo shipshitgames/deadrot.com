@@ -1,13 +1,13 @@
-import { CODEX_ACCENT_HEX } from "@deadrot/game-kit/codex";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { FactionCrest } from "@/components/faction/faction-crest";
-import { Backdrop } from "@/components/site/atmosphere";
-import { Eyebrow } from "@/components/site/eyebrow";
+
+import { CARD, CARD_LINK, PageHero, PageSection } from "@/components/site/page-section";
 import { type PublicCodexEntry, publicCodexSections } from "@/lib/codex";
 import { accentVars } from "@/lib/content";
+import { sizedArt } from "@/lib/games/art";
 import { createSocialMetadata } from "@/lib/social";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = createSocialMetadata({
   title: "Deadrot Codex",
@@ -20,137 +20,81 @@ const totalEntries = publicCodexSections.reduce((total, section) => total + sect
 
 export default function CodexPage() {
   return (
-    <main style={accentVars("hellfire")}>
-      <section className="relative overflow-hidden px-6 pt-32 pb-16">
-        <Backdrop />
-        <div className="relative z-10 mx-auto max-w-7xl">
-          <Eyebrow>Public Canon</Eyebrow>
-          <h1 className="text-glow mt-5 font-display text-5xl font-bold uppercase tracking-tight text-bone sm:text-7xl">
-            Deadrot Codex
-          </h1>
-          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-ash">
-            Everyone still holding a lane, everything trying to take it, and the ground they are fighting over.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <span className="rounded-md border border-gunmetal bg-coal px-4 py-2 font-display text-sm uppercase tracking-widest text-bone">
-              {totalEntries} entries
-            </span>
-            {publicCodexSections.map((section) => (
-              <Link
-                key={section.id}
-                href={`#${section.id}`}
-                className="rounded-md border border-gunmetal bg-iron px-4 py-2 font-display text-sm uppercase tracking-widest text-ash transition-colors hover:border-hellfire hover:text-hellfire"
-              >
-                {section.label}
-              </Link>
-            ))}
-          </div>
+    <main>
+      <PageHero
+        eyebrow={`Public Canon · ${totalEntries} entries`}
+        title="Deadrot Codex"
+        lede="Everyone still holding a lane, everything trying to take it, and the ground they are fighting over."
+      >
+        <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-lg font-bold">
+          {publicCodexSections.map((section) => (
+            <Link key={section.id} href={`#${section.id}`} className="underline underline-offset-6">
+              {section.label}
+            </Link>
+          ))}
         </div>
-      </section>
+      </PageHero>
 
       {publicCodexSections.map((section) => (
-        <section
+        <PageSection
           key={section.id}
           id={section.id}
-          className="relative scroll-mt-24 border-t border-gunmetal/40 px-6 py-20 sm:py-24"
+          eyebrow={`${section.label} · ${section.entries.length} entries`}
+          title={section.title}
+          lede={section.summary}
         >
-          <div className="mx-auto max-w-7xl">
-            <Eyebrow>{section.label}</Eyebrow>
-            <div className="mt-3 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-              <div>
-                <h2 className="font-display text-4xl font-bold uppercase tracking-tight text-bone sm:text-5xl">
-                  {section.title}
-                </h2>
-                <p className="mt-3 max-w-2xl leading-relaxed text-ash">{section.summary}</p>
-              </div>
-              <span className="font-display text-sm uppercase tracking-widest text-gunmetal">
-                {section.entries.length} entries
-              </span>
-            </div>
-            <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {section.entries.map((entry) => (
-                <CodexCard key={`${entry.kind}:${entry.slug}`} entry={entry} />
-              ))}
-            </div>
+          <div className="grid gap-4 sm:grid-cols-2 wide:grid-cols-3">
+            {section.entries.map((entry) => (
+              <CodexCard key={`${entry.kind}:${entry.slug}`} entry={entry} />
+            ))}
           </div>
-        </section>
+        </PageSection>
       ))}
     </main>
   );
 }
 
 function CodexCard({ entry }: { entry: PublicCodexEntry }) {
-  const isSamePage = entry.href.startsWith("/codex#");
   const content = (
     <>
       <div className="flex min-w-0 items-start gap-4">
-        <CodexThumb entry={entry} />
+        {entry.imageUrl ? (
+          <Image
+            src={sizedArt(entry.imageUrl, 128)}
+            alt=""
+            width={64}
+            height={64}
+            unoptimized
+            className="size-16 shrink-0 bg-background object-cover object-[50%_12%]"
+          />
+        ) : null}
         <div className="min-w-0">
-          <p className="font-display text-xs uppercase tracking-widest text-[var(--entry-accent)]">{entry.kicker}</p>
-          <h3 className="mt-2 font-display text-2xl font-bold uppercase tracking-tight text-bone">{entry.title}</h3>
+          <h3 className="font-display text-2xl uppercase leading-tight">{entry.title}</h3>
+          <p className="mt-1 text-[15px] font-bold text-(--page-accent)">{entry.kicker}</p>
         </div>
       </div>
-      <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-ash">{entry.summary}</p>
+      <p className="mt-4 line-clamp-3 leading-relaxed text-muted-foreground">{entry.summary}</p>
     </>
   );
+  const shared = {
+    id: entry.anchor,
+    "data-testid": "codex-entry",
+    "data-kind": entry.kind,
+    "data-slug": entry.slug,
+    style: accentVars(entry.accent),
+  };
 
-  if (isSamePage) {
+  // Locations and events live on this page; the rest have pages of their own.
+  if (entry.href.startsWith("/codex#")) {
     return (
-      <article
-        id={entry.anchor}
-        data-testid="codex-entry"
-        data-kind={entry.kind}
-        data-slug={entry.slug}
-        style={{ ["--entry-accent" as string]: CODEX_ACCENT_HEX[entry.accent] }}
-        className="scroll-mt-24 rounded-md border border-gunmetal bg-coal p-5"
-      >
+      <article {...shared} className={cn(CARD, "scroll-mt-6")}>
         {content}
       </article>
     );
   }
-
   return (
-    <Link
-      id={entry.anchor}
-      data-testid="codex-entry"
-      data-kind={entry.kind}
-      data-slug={entry.slug}
-      href={entry.href}
-      style={{ ["--entry-accent" as string]: CODEX_ACCENT_HEX[entry.accent] }}
-      className="scroll-mt-24 rounded-md border border-gunmetal bg-coal p-5 transition-colors hover:border-[var(--entry-accent)]"
-    >
+    <Link {...shared} href={entry.href} className={cn(CARD_LINK, "scroll-mt-6")}>
       {content}
     </Link>
-  );
-}
-
-function CodexThumb({ entry }: { entry: PublicCodexEntry }) {
-  if (entry.kind === "faction") {
-    return (
-      <span className="flex size-16 shrink-0 items-center justify-center rounded-md border border-gunmetal bg-iron">
-        <FactionCrest accent={entry.accent} className="size-11" />
-      </span>
-    );
-  }
-
-  if (entry.imageUrl) {
-    return (
-      <span className="relative block size-16 shrink-0 overflow-hidden rounded-md border border-gunmetal bg-iron">
-        <Image
-          src={entry.imageUrl}
-          alt=""
-          fill
-          sizes="64px"
-          className="object-cover"
-          style={{ imageRendering: "pixelated" }}
-        />
-      </span>
-    );
-  }
-
-  return (
-    <span className="flex size-16 shrink-0 items-center justify-center rounded-md border border-gunmetal bg-iron font-display text-3xl font-bold uppercase text-white/15">
-      {entry.title.charAt(0)}
-    </span>
   );
 }

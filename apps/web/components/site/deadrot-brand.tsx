@@ -1,63 +1,19 @@
 import Image from "next/image";
-import { assetUrl } from "@/lib/assets";
+
+import { gameArt, UNIVERSE } from "@/lib/games/art";
 import { cn } from "@/lib/utils";
 
-type DeadrotBrandProps = {
-  className?: string;
-  imageClassName?: string;
-  markClassName?: string;
-  textClassName?: string;
-  variant?: "lockup" | "target" | "wordmark";
-};
-
-export function DeadrotBrand({
-  className,
-  imageClassName,
-  markClassName,
-  textClassName,
-  variant = "lockup",
-}: DeadrotBrandProps) {
-  if (variant === "target") {
-    return (
-      <span className={cn("inline-flex items-center", className)}>
-        <Image
-          src={assetUrl("/brand/mark.webp")}
-          alt="DEADROT"
-          width={500}
-          height={500}
-          className={cn("h-9 w-9", imageClassName)}
-        />
-      </span>
-    );
-  }
-
-  if (variant === "wordmark") {
-    return (
-      <span className={cn("inline-flex items-center", className)}>
-        <Image
-          src={assetUrl("/brand/wordmark.webp")}
-          alt="DEADROT"
-          width={1120}
-          height={450}
-          className={cn("h-8 w-auto", imageClassName)}
-        />
-      </span>
-    );
-  }
-
+/** The drawn Deadrot title. */
+export function DeadrotBrand({ className }: { className?: string }) {
   return (
-    <span className={cn("inline-flex items-center gap-2", className)}>
-      <Image
-        src={assetUrl("/brand/mark.webp")}
-        alt=""
-        aria-hidden="true"
-        width={500}
-        height={500}
-        className={cn("h-8 w-8 shrink-0", markClassName)}
-      />
-      <span className={cn("font-display font-bold uppercase leading-none tracking-normal text-bone", textClassName)}>
-        Dead<span className="text-blood">rot</span>
-      </span>
-    </span>
+    <Image
+      src={gameArt(UNIVERSE, "title")}
+      alt="Deadrot"
+      width={1946}
+      height={754}
+      sizes="150px"
+      loading="eager"
+      className={cn("h-auto w-[128px] desk:w-[150px]", className)}
+    />
   );
 }

@@ -26,7 +26,7 @@ export const DEFAULT_CDN_BASE = "https://assets.deadrot.com";
  * {@link isSourceTree}. `packages/assets/sites/**` is intentionally absent: the
  * `assets:check` boundary gate forbids tracking a site mirror in this package.
  */
-export const INDEXED_ROOTS = ["entities", "games", "shared", "brand", "universe", "concepts", "tokens"];
+export const INDEXED_ROOTS = ["entities", "games", "showcase", "shared", "brand", "universe", "concepts", "tokens"];
 
 /** Media extension → semantic kind. webm/mp4 are refined by path (see kindFor). */
 const KIND_BY_EXT = {

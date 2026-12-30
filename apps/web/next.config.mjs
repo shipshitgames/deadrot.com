@@ -38,8 +38,12 @@ const nextConfig = {
   // The lore data layer (@shipshitgames/assets/lore) ships as workspace TS source.
   transpilePackages: ["@shipshitgames/assets"],
   images: {
-    // Assets are already delivered by the configured CDN/origin.
-    unoptimized: true,
+    // The game art is prepared in a few widths, so no image service runs. The
+    // widths below are the ones on disk (lib/games/art.ts).
+    loader: "custom",
+    loaderFile: "./lib/games/image-loader.ts",
+    deviceSizes: [640, 1032, 1280, 1664],
+    imageSizes: [320, 480],
     remotePatterns: assetRemotePatterns,
   },
   async rewrites() {

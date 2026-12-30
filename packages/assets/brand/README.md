@@ -5,7 +5,7 @@ asset CDN.
 
 `../masters/ui/brand/favicon/` is the single source for favicon outputs. Vite
 copies that directory into each standalone game build through `publicDir`,
-while the web asset sync publishes it at `/favicon/`. App `public/` folders do
+while the web hub has its own icons in `apps/web/app`. App `public/` folders do
 not own tracked favicon copies, and the PNG favicon masters do not weaken the
 WebP runtime-art policy.
 
