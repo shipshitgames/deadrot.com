@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 
 const RUNTIME_RASTER_EXTENSIONS = new Set(["avif", "gif", "jpeg", "jpg", "png", "webp"]);
-const RUNTIME_ASSET_ROOTS = new Set(["brand", "concepts", "entities", "games", "lore", "models", "shared", "universe"]);
+const RUNTIME_ASSET_ROOTS = new Set(["concepts", "entities", "games", "lore", "models", "shared", "universe"]);
 const NON_RUNTIME_MANIFEST_SEGMENTS = new Set([
   "_archive",
   "archive",

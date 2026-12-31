@@ -4,44 +4,8 @@
   "generator": "scripts/generate-asset-index.mjs",
   "note": "Generated — do not edit by hand. Run `bun run --cwd packages/assets assets:index`.",
   "cdnBase": "https://assets.deadrot.com",
-  "assetCount": 399,
+  "assetCount": 395,
   "assets": [
-    {
-      "id": "brand/mark",
-      "kind": "image",
-      "game": null,
-      "path": "brand/mark.webp",
-      "cdnPath": "brand/mark.webp",
-      "mediaType": "image/webp",
-      "bytes": 58806,
-      "sha256": "e0dca9eadb68d1c1585f48aae3182823ed6b9262fac8341b8c1fdbf990dcd9fb",
-      "width": 500,
-      "height": 500
-    },
-    {
-      "id": "brand/title",
-      "kind": "image",
-      "game": null,
-      "path": "brand/title.webp",
-      "cdnPath": "brand/title.webp",
-      "mediaType": "image/webp",
-      "bytes": 131254,
-      "sha256": "a17623f96271313ec56942b31125eb4a4fb661ef18838b7b09f3f139ba4b1729",
-      "width": 1120,
-      "height": 450
-    },
-    {
-      "id": "brand/wordmark",
-      "kind": "image",
-      "game": null,
-      "path": "brand/wordmark.webp",
-      "cdnPath": "brand/wordmark.webp",
-      "mediaType": "image/webp",
-      "bytes": 131254,
-      "sha256": "a17623f96271313ec56942b31125eb4a4fb661ef18838b7b09f3f139ba4b1729",
-      "width": 1120,
-      "height": 450
-    },
     {
       "id": "concepts/zero-day/ui/social/og",
       "kind": "image",
@@ -3175,16 +3139,6 @@
       "sha256": "3d53144f2b9eba71e102f152ae3309ac80337929fefe748ea0cb8442fe405603",
       "width": 1200,
       "height": 630
-    },
-    {
-      "id": "games/warline/audio/music/doom-you-got-the-chainsaw",
-      "kind": "audio",
-      "game": "warline",
-      "path": "games/warline/audio/music/doom-you-got-the-chainsaw.webm",
-      "cdnPath": "games/warline/audio/music/doom-you-got-the-chainsaw.webm",
-      "mediaType": "video/webm",
-      "bytes": 1423269,
-      "sha256": "3e593fff10ac31fa1dd88b4cc2bf8b3f973ce8392cccd48436f0d1c9d04967b7"
     },
     {
       "id": "games/warline/props/portal-deck/bone-totem",

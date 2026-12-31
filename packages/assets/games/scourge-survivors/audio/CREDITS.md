@@ -6,8 +6,8 @@ Per the Ship Shit asset-pipeline convention, every asset records its source + li
 
 | File | Title | Length | Source | License |
 |---|---|---|---|---|
-| `music/blood-circuit-ascension.webm` | Blood Circuit Ascension | 2:02 | **Suno** (AI) | Per the Suno plan at generation time — confirm commercial rights. |
-| `music/ash-reactor.webm` | Ash Reactor | 3:55 | **Suno** (AI) | Per the Suno plan — confirm commercial rights. |
+| `music/blood-circuit-ascension.webm` | Blood Circuit Ascension | 2:02 | **Suno** (AI) | Made by the studio on a paid Suno plan (confirmed 2026-12-24). Also the Warline lobby music. |
+| `music/ash-reactor.webm` | Ash Reactor | 3:55 | **Suno** (AI) | Made by the studio on a paid Suno plan (confirmed 2026-12-24). |
 
 ## Weapon SFX (`sfx/`)
 
@@ -23,5 +23,5 @@ Per the Ship Shit asset-pipeline convention, every asset records its source + li
 Notes:
 - Weapon SFX are transcoded **→ WebM/Opus** (the studio audio format), cover art stripped. Masters not kept in-repo.
 - **SFX play as authored samples; the procedural synth stays the fallback** for any cue without a file or if a sample fails to decode. Pistol, sniper, SMG, shotgun, and cannon now have authored sample files; reload/hit/explosion/other one-offs stay procedural.
-- **Music license (Suno) warning:** the studio's `game-asset-pipeline` says avoid Udio/Suno for shipped in-game loops (license uncertainty) — these are **placeholders**; prefer Soundraw / Beatoven before public release.
+- **Music license (Suno):** both tracks were made on a paid plan, so they stay in the games.
 - **SFX license (ElevenLabs) warning:** paid plans grant commercial use, but generated SFX **may not be resold/distributed as standalone files or sample packs** — they must stay embedded in the game (fine here). SFX may be sublicensed to other ElevenLabs users by default — flip the **"Disable"** toggle on the Sound Effects page. Confirm the generating account's plan covers commercial use.

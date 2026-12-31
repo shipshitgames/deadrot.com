@@ -12,7 +12,7 @@ import { dimensionsFromBuffer, dimensionsFromFile } from "../scripts/lib/image-s
 const pkg = (rel: string) => fileURLToPath(new URL(`../${rel}`, import.meta.url));
 
 test("WebP VP8X (extended) — real asset", () => {
-  assert.deepEqual(dimensionsFromFile(pkg("brand/mark.webp")), { width: 500, height: 500 });
+  assert.deepEqual(dimensionsFromFile(pkg("showcase/deadrot/title-480.webp")), { width: 480, height: 186 });
 });
 
 test("WebP VP8L (lossless) — real asset", () => {

@@ -394,8 +394,7 @@
   `pickups/ammo/bone-cache.webp`, and
   `pickups/bonus/damage-boost.webp`.
 - Tooling: deterministic local re-encode with `dwebp` and
-  `cwebp -lossless -exact` through
-  `packages/assets/scripts/fix-brand-alpha-fringe.mjs`.
+  `cwebp -lossless -exact`.
 - Notes: no new raster art was generated. This keeps the three issue-mentioned
   pickup sprites on explicit lossless WebP alongside the brand alpha cleanup.
 
