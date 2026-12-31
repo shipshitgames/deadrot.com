@@ -92,7 +92,7 @@ single oversized toxic-green Choir node fused into a humped carapace on its back
 membranes pulsing along the flanks, short tendrils lashing out into nearby host bodies as it
 scuttles, cracked alien carapace rebuilt by parasite tissue, black chitin and rupture seams, legs
 intact and back consumed, broadcasting a tight resonance pulse, blood and rust and gunmetal,
-DOOM-like heavy shadows, no neon.
+heavy shadows, no neon.
 
 ## Appears In
 

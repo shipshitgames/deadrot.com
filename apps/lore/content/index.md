@@ -4,7 +4,7 @@ title: DEADROT — The Lore Vault
 
 > *We lost the sky. Now we burn it back.*
 
-One bloody universe — **DOOM's gore with Blizzard's cohesion**. The **Scourge** eats worlds;
+One bloody universe, one war. The **Scourge** eats worlds;
 humanity claws back a war it has already mostly lost. This is the living canon: the rules, the
 factions, the monsters, the places, and every game set in them.
 

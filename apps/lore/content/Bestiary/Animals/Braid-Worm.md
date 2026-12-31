@@ -55,7 +55,7 @@ The Braid-Worm does not understand victory. It does not understand repair. It on
 
 ## Prompt Seed
 
-Scourge carrier-weaver creature, mycelial spore host shaped like a long pale gut-worm and cable spool, blunt eyeless boring head, black chitin clamps and wet root-hooks, trailing braided carrier-tissue made of mucus cable fibrous root and host-tendon wrapped around stolen wire and bone, small toxic-green test pulses crawling along the braid but no crown node, swollen mid-body full of spore-thread slurry exposed as weak point, fire-scarred cauterized strand ends, blood and rust and gunmetal, DOOM-like heavy shadows, no neon.
+Scourge carrier-weaver creature, mycelial spore host shaped like a long pale gut-worm and cable spool, blunt eyeless boring head, black chitin clamps and wet root-hooks, trailing braided carrier-tissue made of mucus cable fibrous root and host-tendon wrapped around stolen wire and bone, small toxic-green test pulses crawling along the braid but no crown node, swollen mid-body full of spore-thread slurry exposed as weak point, fire-scarred cauterized strand ends, blood and rust and gunmetal, heavy shadows, no neon.
 
 ## Appears In
 

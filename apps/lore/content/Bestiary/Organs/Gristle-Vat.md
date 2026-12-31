@@ -52,7 +52,7 @@ That is why the [[The-Pyre|Pyre]] burn them even when the repeater is still sing
 
 ## Prompt Seed
 
-Scourge biomass reservoir creature, mycelial spore host grown into a huge rooted digestion organ, swollen translucent belly-sac packed with half-rendered bodies and bone fragments in toxic-green slurry, black chitin hoops and scavenged bone ribs protecting a bright buried weak core, corpse-dragging tendrils spread across the floor like roots, rupture seams leaking green-black sludge, stationary stomach-monster behind a breach wave, blood and rust and gunmetal, DOOM-like heavy shadows, no neon.
+Scourge biomass reservoir creature, mycelial spore host grown into a huge rooted digestion organ, swollen translucent belly-sac packed with half-rendered bodies and bone fragments in toxic-green slurry, black chitin hoops and scavenged bone ribs protecting a bright buried weak core, corpse-dragging tendrils spread across the floor like roots, rupture seams leaking green-black sludge, stationary stomach-monster behind a breach wave, blood and rust and gunmetal, heavy shadows, no neon.
 
 ## Appears In
 

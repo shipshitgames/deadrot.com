@@ -9,6 +9,8 @@
 import { gameDeploys as GAME_DEPLOYS, gameDevPorts as GAME_DEV_PORTS } from "@deadrot/catalog";
 import { withSentryConfig } from "@sentry/nextjs";
 
+import { reportSentryUploadFailure } from "../../scripts/lib/sentry-upload-report.mjs";
+
 // In `next dev` we send /<slug>/ to the local Vite dev servers so the hub reflects
 // your working tree instead of the stale prod deploy. We REDIRECT (302) rather than
 // rewrite/proxy: Vite's dev server emits absolute asset paths (/@vite/client,
@@ -81,4 +83,6 @@ export default withSentryConfig(nextConfig, {
   silent: !process.env.CI,
   telemetry: false,
   widenClientFileUpload: true,
+  // A failed upload doesn't stop the build, so show it in the run summary.
+  errorHandler: (error) => reportSentryUploadFailure("web", error.message),
 });

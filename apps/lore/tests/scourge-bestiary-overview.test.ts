@@ -103,10 +103,10 @@ describe("Scourge bestiary overview (#133)", () => {
     assert.match(content, /supersedes/i, "Expected an explicit canon-lock superseding the fungal-rot framing");
   });
 
-  test("keeps the zerg-like, no-general and limited-radius framing", () => {
+  test("keeps the swarming hive, no-general and limited-radius framing", () => {
     const content = readContent(scourgePath);
 
-    assert.match(content, /zerg/i, "Expected the zerg-like analogue framing to survive");
+    assert.match(content, /swarming, adapting hive-thing/i, "Expected the swarming hive framing to survive");
     assert.match(content, /no single general|no general/i, "Expected the 'no general' framing");
     assert.match(content, /limited radius/i, "Expected the Choir limited-radius weakness");
     assert.match(content, /\bferal\b/i, "Expected the goes-feral-on-isolation weakness to survive");

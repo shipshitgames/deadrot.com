@@ -1,5 +1,5 @@
 ---
-genre: top-down arcade-pilot survivors (Vampire Survivors × twin-stick flight)
+genre: top-down arcade-pilot survivors (momentum flight)
 repo: shipshitgames/starblight
 faction: Pyre / Wardens
 status: playable prototype — pivoting to a momentum-flight pilot build (style lock first)
@@ -23,13 +23,13 @@ You move; the guns aim themselves.
 
 ## Design Direction (decided 2026-06-04)
 
-The first build was a fixed Galaga-style formation shooter; it was rebuilt into a playable
+The first build was a fixed formation shooter; it was rebuilt into a playable
 top-down mouse-flight survivors and is live as a prototype. The next move is to make Starblight
 clearly its **own** game rather than the FPS ([[Scourge-Survivors]]) seen from above:
 
-- **Fantasy = the pilot, not the foot-soldier.** Lean into a [Nova Drift]-style dogfighter:
+- **Fantasy = the pilot, not the foot-soldier.** Lean into a dogfighter:
   **momentum / inertia flight** (thrust + drift) and an **afterburner dash**, so flying well is
-  the skill — not steering a cursor (the current build reads a little like agar.io-with-guns).
+  the skill — not steering a cursor.
 - **Buildcraft = flight, not generic survivors.** Retire the shared orbit/bolt/nova trio.
   Starblight's drafts are **pilot** systems: run-start hull **bodies**, weapon **families**,
   shields, escort **wingmen**, called-down **orbital strikes**, flares/chaff, ramming — combos

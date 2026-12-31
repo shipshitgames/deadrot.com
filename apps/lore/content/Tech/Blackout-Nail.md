@@ -85,7 +85,7 @@ Choir forever, but to make one node stop screaming long enough to be taken alive
 
 ## Prompt Seed
 
-DOOM-grim sacrificial severance spike, squat riveted gunmetal wedge wrapped in black grounding
+grim sacrificial severance spike, squat riveted gunmetal wedge wrapped in black grounding
 braid, cracked host-bone conductor exposed along one edge, one-use cauterizer core glowing
 blood-hot inside scorched casing, toxic-green signal bleed flaring only at the biting point,
 field-demolition hardware with Warden hazard stencils and Pyre scorch tape variants, blood and

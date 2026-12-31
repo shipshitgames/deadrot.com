@@ -53,7 +53,7 @@ Character design: Pyre human Purger, medium armor, athletic build, scorched blac
 Role read: tank, heavy weapon, breach-front survivor.
 
 ```text
-Character design: Pyre human Purger in heavy slab armor, broad shoulders, reinforced boots, thick forearm shields, furnace-orange vents, scorched ceramic chest plates, heavy rotary shotgun or cannon held low. The silhouette must be wide, grounded, and protective without looking like Warden engineering gear.
+Character design: Pyre human Purger in heavy slab armor, broad shoulders, reinforced boots, thick forearm shields, furnace-orange vents, scorched ceramic chest plates, heavy shotgun held low. The silhouette must be wide, grounded, and protective without looking like Warden engineering gear.
 ```
 
 ### Vector / Scout Purger

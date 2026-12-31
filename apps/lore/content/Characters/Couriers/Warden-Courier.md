@@ -33,7 +33,7 @@ A Warden who carries a hold order through the rot and intends to deliver it inta
 ## Prompt Seed
 Warden human courier running, gunmetal road armor, industrial yellow hazard stripes,
 armored message case, reinforced harness, ember rangefinder lamps, worn steel and weld
-scars, boxy modular silhouette, DOOM-like blood/rust/gunmetal, no neon.
+scars, boxy modular silhouette, blood/rust/gunmetal, no neon.
 
 ## Appears In
 - [[Redline]]

@@ -132,7 +132,7 @@ forward silhouette built entirely around a charge, blade forearms of fused bone 
 only clean lines on the body, ribs visible through ruptured skin where the conversion ran fast, small
 dim toxic-green breach cores at the sternum, black chitin erupting along the spine and arms, host
 muscle and anatomy barely legible beneath the parasite conversion, wet exposed sinew at every joint,
-blood and rust and gunmetal, DOOM-like heavy shadows, no neon, no readable original anatomy at the
+blood and rust and gunmetal, heavy shadows, no neon, no readable original anatomy at the
 arms.
 
 ## Appears In

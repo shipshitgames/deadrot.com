@@ -5,8 +5,8 @@ status: draft
 
 **At a glance:** the one-paragraph pitch for the shared universe · one war against [[Scourge|the Scourge]] — a host-dependent parasite from the void — fought from every angle by the [[The-Pyre|Pyre]] (offense) and [[The-Wardens|Wardens]] (defense) under [[The-Pact|the Pact]] · maps each shipped game to a different scale of that one war · keystones are locked in [[CANON]].
 
-> DRAFT — Vincent owns the canon; rewrite freely. The frame: **one bloody universe** —
-> DOOM's gore with Blizzard's cohesion. Every game is an entry, not a one-off.
+> DRAFT — Vincent owns the canon; rewrite freely. The frame: **one bloody universe**.
+> Every game is an entry, not a one-off.
 
 ## The Scourge
 It came **from the void**, and our first contact — a battle in the sky — we **lost**
@@ -38,7 +38,7 @@ the Scourge is the only true enemy. Their rivalry plays out in sanctioned arenas
 ## Scales of one war
 - **[[Deadlane]]** — *hold the lane*: stop the Scourge pouring from a breach. Macro, defensive.
 - **[[Scourge-Survivors]]** — *survive the swarm*: a lone Purger, drowning in the Scourge,
-  pushing deeper room by room. Micro, offensive, DOOM-fast and bloody.
+  pushing deeper room by room. Micro, offensive, fast and bloody.
 - **[[Starblight]]** — *burn the orbital infection*: pilots intercept Scourge spores,
   infected wreckage, and breach-ships before they fall into the surface war. It also carries
   **[[Zero-Day]]** as the first-contact last stand: the sky battle humanity loses before every
@@ -57,7 +57,7 @@ the Scourge is the only true enemy. Their rivalry plays out in sanctioned arenas
 
 When a lane **falls** in Deadlane, the Pyre send a Purger into that breach in
 Scourge-Survivors — the games hand off to each other. Shared [[Scourge|horde]],
-[[Cosmology|rules]], [[Timeline]], and the DOOM-like blood, rust, gunmetal, and hellfire gore of the [[Style-Bible]].
+[[Cosmology|rules]], [[Timeline]], and the blood, rust, gunmetal, and hellfire gore of the [[Style-Bible]].
 
 The main world can stay unnamed for now: Earth-like enough for ruins, cities, foundries,
 orbit, moons, and fleets to read instantly, but not locked to real Earth geography.
