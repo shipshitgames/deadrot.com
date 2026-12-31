@@ -17,9 +17,5 @@
 
 ## Lobby Music
 
-- File: `audio/music/doom-you-got-the-chainsaw.webm`
-- Title: DOOM / YOU GOT THE CHAINSAW
-- Date added: 2026-06-07
-- Source: user-provided local MP3 file
-- Post-processing: transcoded to WebM/Opus at 64 kbps for runtime loading
-- Scope: Warline runtime lobby/front map
+The lobby plays "Blood Circuit Ascension" from Scourge Survivors. Its license is
+recorded in `../scourge-survivors/audio/CREDITS.md`.

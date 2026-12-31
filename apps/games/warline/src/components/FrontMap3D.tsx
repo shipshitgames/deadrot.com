@@ -1,4 +1,4 @@
-import lobbyMusicUrl from "@shipshitgames/assets/games/warline/audio/music/doom-you-got-the-chainsaw.webm";
+import lobbyMusicUrl from "@shipshitgames/assets/games/scourge-survivors/audio/music/blood-circuit-ascension.webm";
 import menuHero from "@shipshitgames/assets/games/warline/ui/menu/title.webp";
 import {
   clearMoveIntent,
@@ -47,7 +47,7 @@ const PORTAL_TRIGGER_RADIUS = 4.75;
 const TABLE_TRIGGER_RADIUS = 8;
 const LOBBY_MUSIC = {
   id: "warline-lobby",
-  tracks: [{ id: "chainsaw", url: lobbyMusicUrl }],
+  tracks: [{ id: "blood-circuit-ascension", url: lobbyMusicUrl }],
   loop: true,
 };
 

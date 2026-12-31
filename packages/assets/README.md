@@ -23,7 +23,6 @@ assets every game shares identically.
   - `shared` — truly game-agnostic assets used **identically** by every game:
     FX (blood / ember / muzzle / breach-glow), UI icons (Pyre / Warden / Scourge
     / breach / lane), fonts (Press Start 2P / SSG Press Start), and audio.
-- **`brand/`** — Deadrot marks and title/wordmark art used by apps.
 - **`universe/`** — global Deadrot hero/social art.
 - **`lore/`** — machine-readable canon data plus lore-facing art masters,
   status previews, and other assets that lore pages embed through `/assets/...`.

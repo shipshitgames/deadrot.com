@@ -82,6 +82,9 @@ test("the old logo and hero are gone from every page's frame", async ({ page }) 
   for (const path of ["/", "/lore", "/docs"]) {
     await page.goto(path, { waitUntil: "domcontentloaded" });
     await expect(page.locator('img[src*="/assets/brand/"], img[src*="/universe/hero"]')).toHaveCount(0);
-    await expect(page.locator('link[rel="icon"]')).toHaveAttribute("href", /\/icon\.png/);
+    await expect(page.locator('link[rel="icon"][href*="/icon.png"]')).toHaveCount(1);
   }
+  // Some browsers and crawlers ask for this address without reading the page.
+  const favicon = await page.request.get("/favicon.ico");
+  expect(favicon.status()).toBe(200);
 });

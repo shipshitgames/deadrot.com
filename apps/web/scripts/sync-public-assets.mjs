@@ -8,7 +8,6 @@ const ASSET_ROOT = path.join(REPO_ROOT, "packages/assets");
 const PUBLIC_ASSET_ROOT = path.join(WEB_ROOT, "public/assets");
 
 const PUBLIC_ASSET_DIRS = [
-  "brand",
   "concepts",
   "entities",
   "games",
