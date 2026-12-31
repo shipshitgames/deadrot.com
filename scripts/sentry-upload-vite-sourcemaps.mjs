@@ -1,8 +1,10 @@
 #!/usr/bin/env node
-import { execFileSync, spawnSync } from "node:child_process";
+import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+
+import { commitRelease } from "./lib/sentry-release.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -140,12 +142,7 @@ function resolveRelease() {
   if (explicit) return explicit;
 
   try {
-    const sha = execFileSync("git", ["rev-parse", "--short=12", "HEAD"], {
-      cwd: root,
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "ignore"],
-    }).trim();
-    if (sha) return `deadrot@${sha}`;
+    return commitRelease(root);
   } catch {
     // Fall through to package version fallback.
   }

@@ -11,3 +11,14 @@ export function dropSensitivePlaceholders(source) {
   });
   return { source: kept.join("\n"), dropped };
 }
+
+// Replaces variables in a pulled env file, so a value stored in Vercel can't win over
+// the one this release sets.
+export function setVariables(source, values) {
+  const kept = source.split("\n").filter((line) => {
+    const name = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=/)?.[1];
+    return !name || !Object.hasOwn(values, name);
+  });
+  while (kept.at(-1) === "") kept.pop();
+  return `${[...kept, ...Object.entries(values).map(([name, value]) => `${name}="${value}"`)].join("\n")}\n`;
+}
