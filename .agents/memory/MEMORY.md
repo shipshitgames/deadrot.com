@@ -23,7 +23,8 @@ This repo owns the player-facing Deadrot products and every runtime package or
 asset that ships with them:
 
 - `apps/web` - Deadrot web hub at `deadrot.com`.
-- `apps/lore` - lore/canon app. Its Obsidian vault root is
+- `apps/lore` - the canon vault, no longer a site (`lore.deadrot.com` redirects
+  to `deadrot.com`). Its Obsidian vault root is
   `apps/lore/content` because that folder contains `.obsidian/`.
 - `apps/games/*` - frozen browser previews of the Deadrot games.
 - `packages/assets` - shared asset catalog, game runtime packs, audio,

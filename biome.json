@@ -19,9 +19,7 @@
       "!**/assets.generated.ts",
       "!**/.claude/worktrees",
       "!**/.claude/settings.local.json",
-      "!apps/lore/quartz",
       "!apps/lore/content",
-      "!apps/lore/docs",
       "!packages/assets/games",
       "!packages/assets/sources",
       "!packages/assets/lore/art-map.json"

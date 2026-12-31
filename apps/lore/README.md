@@ -1,17 +1,10 @@
-# Quartz v4
+# Lore
 
-> “[One] who works with the door open gets all kinds of interruptions, but [they] also occasionally gets clues as to what the world is and what might be important.” — Richard Hamming
+`content/` is the canon of Deadrot: an Obsidian vault and the source of truth for
+every game and for the story on <https://deadrot.com/lore/>. The tests in `tests/`
+keep it consistent (`bun run test:unit`).
 
-Quartz is a set of tools that helps you publish your [digital garden](https://jzhao.xyz/posts/networked-thought) and notes as a website for free.
-
-🔗 Read the documentation and get started: https://quartz.jzhao.xyz/
-
-[Join the Discord Community](https://discord.gg/cRFFHYye7t)
-
-## Sponsors
-
-<p align="center">
-  <a href="https://github.com/sponsors/jackyzha0">
-    <img src="https://cdn.jsdelivr.net/gh/jackyzha0/jackyzha0/sponsorkit/sponsors.svg" />
-  </a>
-</p>
+There is no lore site any more. `vercel.json` sends every address of
+`lore.deadrot.com` to its page on deadrot.com, or to `/lore/` when it has none.
+Vercel needs a page to deploy, so `index.html` is there, but the redirects come
+first and nobody sees it. Publish changes with the Release workflow, `site: web+lore`.

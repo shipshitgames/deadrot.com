@@ -284,35 +284,6 @@ async function checkNoWebSocialMirrors() {
   }
 }
 
-async function checkQuartzSocialImages() {
-  const configPath = path.join(repoRoot, "apps/lore/quartz.config.ts");
-  const headPath = path.join(repoRoot, "apps/lore/quartz/components/Head.tsx");
-  const emitterPath = path.join(repoRoot, "apps/lore/quartz/plugins/emitters/ogImage.tsx");
-  const [config, head, emitter] = await Promise.all([
-    readFile(configPath, "utf8"),
-    readFile(headPath, "utf8"),
-    readFile(emitterPath, "utf8"),
-  ]);
-
-  for (const token of ['baseUrl: "lore.deadrot.com"', "Plugin.CustomOgImages()"]) {
-    if (!config.includes(token)) {
-      fail(`${rel(configPath)} is missing "${token}"`);
-    }
-  }
-
-  for (const token of ["twitter:card", "og:url", "twitter:url"]) {
-    if (!head.includes(token)) {
-      fail(`${rel(headPath)} is missing "${token}"`);
-    }
-  }
-
-  for (const token of ['property="og:image"', 'name="twitter:image"', "og:image:width", "og:image:height"]) {
-    if (!emitter.includes(token)) {
-      fail(`${rel(emitterPath)} is missing "${token}"`);
-    }
-  }
-}
-
 const sharedConfig = await readFile(path.join(repoRoot, "apps/games/vite.config.ts"), "utf8");
 if (
   !sharedConfig.includes(
@@ -326,7 +297,6 @@ await checkNoUnlistedGameEntries();
 await Promise.all(gameEntries.map(checkGameEntry));
 await checkWebSources();
 await checkNoWebSocialMirrors();
-await checkQuartzSocialImages();
 
 if (failures.length > 0) {
   console.error("Social metadata check failed:");
@@ -337,5 +307,5 @@ if (failures.length > 0) {
 }
 
 console.log(
-  `Social metadata check passed: ${gameEntries.length} game apps, ${webSourceChecks.length} web route files, Quartz OG image output.`,
+  `Social metadata check passed: ${gameEntries.length} game apps, ${webSourceChecks.length} web route files.`,
 );
