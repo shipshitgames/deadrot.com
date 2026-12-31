@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
+import { reportSentryUploadFailure } from "./lib/sentry-upload-report.mjs";
 import { dropSensitivePlaceholders } from "./lib/vercel-env.mjs";
 
 const repoRoot = path.resolve(new URL("..", import.meta.url).pathname);
@@ -139,12 +140,16 @@ for (const t of steps) {
     // that actually ships — so injected debug IDs land in the deployed JS and maps
     // are stripped from what's served. Games only; best-effort: a Sentry hiccup
     // (missing project, CLI download blip) must never block a production release.
+    if (t.slug === "web" && !process.env.SENTRY_AUTH_TOKEN) {
+      // The website uploads during its own build, which skips the upload without a token.
+      reportSentryUploadFailure("web", "SENTRY_AUTH_TOKEN is not set");
+    }
     if (t.sentry && !t.buildOnly) {
       runBestEffort(
         "node",
         ["scripts/sentry-upload-vite-sourcemaps.mjs", `--app=${t.slug}`, "--dist-dir=.vercel/output/static"],
         repoRoot,
-        `${t.slug}: Sentry sourcemap upload`,
+        (reason) => reportSentryUploadFailure(t.slug, reason),
       );
     }
   }
@@ -208,15 +213,11 @@ function cleanPulledEnv(slug) {
   console.log(`${slug}: not readable at build time, left to the job or runtime: ${dropped.join(", ")}`);
 }
 
-// Like run(), but never aborts the deploy — used for the best-effort Sentry
-// sourcemap upload. Surfaces a GitHub-annotated warning so failures stay visible.
-function runBestEffort(command, commandArgs, cwd, label) {
+// Like run(), but never aborts the deploy: used for the best-effort Sentry
+// sourcemap upload. The caller decides how a failure is made visible.
+function runBestEffort(command, commandArgs, cwd, onFailure) {
   const result = spawnSync(command, commandArgs, { cwd, stdio: "inherit", shell: false });
-  if (result.status !== 0) {
-    console.warn(
-      `::warning::${label} failed (status ${result.status ?? "unknown"}); continuing without blocking the deploy.`,
-    );
-  }
+  if (result.status !== 0) onFailure(`the upload exited with status ${result.status ?? "unknown"}, see the log`);
 }
 
 // Read a game's committed Vercel link (projectId/orgId). The deploy selects the

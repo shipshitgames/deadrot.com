@@ -24,6 +24,7 @@
         "masterPath": "sources/generated/2026-06-12/shared/audio/elevenlabs-examples/breach-collapse.mp3"
       },
       "replacementStatus": "promoted",
+      "licenseNote": "Made by the studio on a paid ElevenLabs plan, active in June 2026 (confirmed 2026-12-31).",
       "elevenLabsPrompt": "A heavy non-musical sci-fi horror breach collapse: low metallic implosion, wet stone cracking, distant pressure-wave thump, toxic energy fizzling out. Designed for a dark pixel-art shooter when a monster portal seals. No melody, no vocals, one-shot, 1.5 to 2 seconds."
     },
     {
@@ -41,6 +42,7 @@
         "masterPath": "sources/generated/2026-06-12/shared/audio/elevenlabs-examples/choir-whisper-loop.mp3"
       },
       "replacementStatus": "promoted",
+      "licenseNote": "Made by the studio on a paid ElevenLabs plan, active in June 2026 (confirmed 2026-12-31).",
       "elevenLabsPrompt": "Loopable alien hive-mind ambience for a dark pixel-art shooter: layered organic whispers with no words, sub-bass biotech hum, faint chitin clicks, toxic electrical shimmer. Seamless loop, eerie and quiet, 4 seconds."
     },
     {
@@ -58,6 +60,7 @@
         "masterPath": "sources/generated/2026-06-12/shared/audio/elevenlabs-examples/hellfire-pulse.mp3"
       },
       "replacementStatus": "promoted",
+      "licenseNote": "Made by the studio on a paid ElevenLabs plan, active in June 2026 (confirmed 2026-12-31).",
       "elevenLabsPrompt": "Short Pyre hellfire power pulse for a dark pixel-art shooter: compressed flame whoomp, ember crackle, hot mechanical ignition, small bass kick. Aggressive but clean UI/gameplay cue, no vocals, no melody, under 1 second."
     },
     {
@@ -75,6 +78,7 @@
         "masterPath": "sources/generated/2026-06-12/shared/audio/elevenlabs-examples/hit-impact.mp3"
       },
       "replacementStatus": "promoted",
+      "licenseNote": "Made by the studio on a paid ElevenLabs plan, active in June 2026 (confirmed 2026-12-31).",
       "elevenLabsPrompt": "Short meaty alien bullet impact for a dark pixel-art shooter: wet chitin slap, tiny bone crack, soft blood spurt, no tonal beep, one-shot, 0.25 seconds."
     },
     {
@@ -95,8 +99,8 @@
           "sunoId": "c01be85a-797a-4804-879b-bec79f76bae3"
         }
       },
-      "replacementStatus": "ready-pending-license-confirmation",
-      "licenseNote": "Confirm the Suno account was Pro or Premier at generation time before shipping commercially."
+      "replacementStatus": "promoted",
+      "licenseNote": "Made by the studio on a paid Suno plan, active in June 2026 (confirmed 2026-12-31)."
     }
   ],
   "proceduralFallbackCues": [
