@@ -3,8 +3,9 @@ import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
+import { commitRelease, releaseVariables } from "./lib/sentry-release.mjs";
 import { reportSentryUploadFailure } from "./lib/sentry-upload-report.mjs";
-import { dropSensitivePlaceholders } from "./lib/vercel-env.mjs";
+import { dropSensitivePlaceholders, setVariables } from "./lib/vercel-env.mjs";
 
 const repoRoot = path.resolve(new URL("..", import.meta.url).pathname);
 const gamesRoot = path.join(repoRoot, "apps/games");
@@ -117,6 +118,10 @@ if (dryRun) process.exit(0);
 const target = preview ? "preview" : "production";
 const prodFlag = preview ? [] : ["--prod"];
 
+// Sentry files errors under the commit being released, whatever Vercel has stored.
+const releaseEnv = releaseVariables(commitRelease(repoRoot));
+Object.assign(process.env, releaseEnv);
+
 for (const t of steps) {
   if (t.buildOnly && noBuild) continue;
   const cwd = path.join(repoRoot, t.dir);
@@ -208,8 +213,8 @@ function cleanPulledEnv(slug) {
   const envPath = path.join(repoRoot, ".vercel", `.env.${target}.local`);
   if (!existsSync(envPath)) return;
   const { source, dropped } = dropSensitivePlaceholders(readFileSync(envPath, "utf8"));
+  writeFileSync(envPath, setVariables(source, releaseEnv));
   if (!dropped.length) return;
-  writeFileSync(envPath, source);
   console.log(`${slug}: not readable at build time, left to the job or runtime: ${dropped.join(", ")}`);
 }
 
