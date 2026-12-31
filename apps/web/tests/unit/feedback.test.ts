@@ -2,7 +2,6 @@ import { describe, expect, test } from "bun:test";
 
 import {
   buildFeedbackUrl,
-  FEEDBACK_LABEL,
   FEEDBACK_REPO,
   type FeedbackTarget,
   feedbackKindPrefix,
@@ -56,11 +55,10 @@ describe("buildFeedbackUrl", () => {
     expect(body).toContain("Steps to reproduce");
   });
 
-  test("labels param (comma-joined) carries umbrella + scope + kind default", () => {
+  test("labels param (comma-joined) carries the game label + kind default", () => {
     const params = new URL(buildFeedbackUrl(GAME_TARGET)).searchParams;
     const labels = params.get("labels")?.split(",") ?? [];
-    expect(labels).toContain(FEEDBACK_LABEL); // "community-feedback"
-    expect(labels).toContain(GAME_TARGET.scope); // scope slug
+    expect(labels).toContain("game:scourge-survivors");
     expect(labels).toContain("bug"); // default kind label
   });
 
@@ -93,35 +91,25 @@ describe("buildFeedbackUrl", () => {
 });
 
 describe("feedbackLabels", () => {
-  test("returns umbrella + scope + kind default for a bare game target", () => {
-    expect(feedbackLabels(GAME_TARGET)).toEqual([FEEDBACK_LABEL, "scourge-survivors", "bug"]);
+  test("returns the game label + kind default for a bare game target", () => {
+    expect(feedbackLabels(GAME_TARGET)).toEqual(["game:scourge-survivors", "bug"]);
   });
 
-  test("the site scope still includes the community-feedback umbrella", () => {
-    const labels = feedbackLabels({ scope: "site", scopeLabel: "the deadrot.com site" });
-    expect(labels).toContain(FEEDBACK_LABEL);
-    expect(labels).toContain("site");
+  test("the site scope has no label of its own", () => {
+    expect(feedbackLabels({ scope: "site", scopeLabel: "the deadrot.com site" })).toEqual(["bug"]);
   });
 
   test("appends extra labels after the defaults", () => {
     const labels = feedbackLabels({ ...GAME_TARGET, labels: ["regression", "p1"] });
     expect(labels).toContain("regression");
     expect(labels).toContain("p1");
-    // Extras come after the base trio.
+    // Extras come after the defaults.
     expect(labels.indexOf("regression")).toBeGreaterThan(labels.indexOf("bug"));
   });
 
   test("dedupes labels that collide with the defaults", () => {
-    // scope === FEEDBACK_LABEL would otherwise appear twice; a duplicate extra too.
-    const labels = feedbackLabels({
-      scope: FEEDBACK_LABEL,
-      scopeLabel: "Community",
-      labels: ["bug", FEEDBACK_LABEL],
-    });
-    expect(labels.filter((l) => l === FEEDBACK_LABEL)).toHaveLength(1);
-    expect(labels.filter((l) => l === "bug")).toHaveLength(1);
-    // Set semantics preserve all distinct values exactly once.
-    expect(new Set(labels).size).toBe(labels.length);
+    const labels = feedbackLabels({ ...GAME_TARGET, labels: ["bug", "game:scourge-survivors"] });
+    expect(labels).toEqual(["game:scourge-survivors", "bug"]);
   });
 
   test("trims whitespace and drops blank/whitespace-only labels", () => {
@@ -156,24 +144,20 @@ describe("knownIssuesUrl", () => {
     expect(url.pathname).toBe(`/${FEEDBACK_REPO}/issues`);
   });
 
-  test("a game scope filters by that scope's own label", () => {
+  test("a game scope filters by the repository's game label", () => {
     const query = decodedQuery(knownIssuesUrl("scourge-survivors"));
-    expect(query).toContain('label:"scourge-survivors"');
+    expect(query).toContain('label:"game:scourge-survivors"');
     // Still an open-issue search.
     expect(query).toContain("is:issue");
     expect(query).toContain("is:open");
   });
 
-  test("undefined scope falls back to the community-feedback umbrella label", () => {
-    const query = decodedQuery(knownIssuesUrl());
-    expect(query).toContain(`label:"${FEEDBACK_LABEL}"`);
-    expect(query).not.toContain('label:"site"');
+  test("no scope lists every open issue", () => {
+    expect(decodedQuery(knownIssuesUrl())).toBe("is:issue is:open");
   });
 
-  test('the "site" scope also falls back to the umbrella label', () => {
-    const query = decodedQuery(knownIssuesUrl("site"));
-    expect(query).toContain(`label:"${FEEDBACK_LABEL}"`);
-    expect(query).not.toContain('label:"site"');
+  test('the "site" scope also lists every open issue', () => {
+    expect(decodedQuery(knownIssuesUrl("site"))).toBe("is:issue is:open");
   });
 
   test("the q param is URL-encoded (no raw spaces or quotes leak into the query string)", () => {
@@ -182,7 +166,7 @@ describe("knownIssuesUrl", () => {
     expect(rawQ).not.toContain(" ");
     expect(rawQ).not.toContain('"');
     // But decodes back to a well-formed search.
-    expect(decodedQuery(raw)).toBe('is:issue is:open label:"scourge-survivors"');
+    expect(decodedQuery(raw)).toBe('is:issue is:open label:"game:scourge-survivors"');
   });
 
   test("respects a custom repo arg", () => {

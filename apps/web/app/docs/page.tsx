@@ -1,27 +1,26 @@
 import { BookOpen, Boxes, ExternalLink, Gamepad2, GitBranch, ScrollText, Terminal } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { StatusBadge } from "@/components/game/status-badge";
 import { Eyebrow } from "@/components/site/eyebrow";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   accentVars,
   bestiary,
   characters,
   factions,
-  games,
-  gamesByStatus,
   getCharacter,
   getCreature,
-  playableGames,
+  getGame,
   universe,
 } from "@/lib/content";
+import { SHOWCASE_GAMES, STATUS_LINES } from "@/lib/games/showcase";
 import { createSocialMetadata } from "@/lib/social";
 import {
   appSurfaces,
+  canonRoles,
   commands,
   contents,
-  getGameDocState,
   hostFamilies,
   nextDocs,
   packages,
@@ -50,8 +49,8 @@ export default function DocsPage() {
                 Everything We Ship
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-                The public map for Deadrot: browser previews, Scourge canon, Warline, shared packages, asset custody,
-                and the runtime workflow behind the work.
+                How Deadrot fits together: the eight iPhone games, their early browser previews, the lore, and the
+                packages in this repository.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Button asChild>
@@ -89,8 +88,8 @@ export default function DocsPage() {
 
       <section className="border-t border-border page-gutter py-12">
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-          <Stat label="Playable Now" value={String(playableGames.length)} />
-          <Stat label="Game Records" value={String(games.length)} />
+          <Stat label="iPhone Games In The Works" value={String(SHOWCASE_GAMES.length)} />
+          <Stat label="Browser Previews" value={String(SHOWCASE_GAMES.length)} />
           <Stat label="Factions" value={String(factions.length)} />
           <Stat label="Roster Entries" value={String(characters.length + bestiary.length)} />
         </div>
@@ -103,8 +102,8 @@ export default function DocsPage() {
             <div>
               <h2 className="font-display text-4xl uppercase sm:text-5xl">App Surfaces</h2>
               <p className="mt-4 leading-relaxed text-muted-foreground">
-                The repo is the player-facing Deadrot product. These are the shipped surfaces that currently exist in
-                the workspace.
+                This repository holds the website, the lore and the browser previews. Each Unreal iPhone game has its
+                own repository.
               </p>
             </div>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -149,53 +148,40 @@ export default function DocsPage() {
           <Eyebrow>The Arsenal</Eyebrow>
           <div className="mt-3 grid gap-6 lg:grid-cols-[24rem_minmax(0,1fr)]">
             <div>
-              <h2 className="font-display text-4xl uppercase sm:text-5xl">Current Game State</h2>
+              <h2 className="font-display text-4xl uppercase sm:text-5xl">The Eight Games</h2>
               <p className="mt-4 leading-relaxed text-muted-foreground">
-                Build status comes from this site. Canon and development notes come from the lore vault, so prototypes
-                can be playable while their deeper pillar design is still marked concept.
+                None is on the App Store yet. The browser previews are the early versions and are still free to play.
               </p>
             </div>
             <div className="grid gap-5">
-              {gamesByStatus.map((game) => {
-                const state = getGameDocState(game.slug);
-                if (!state) return null;
-                const humanRoster = game.characterSlugs.flatMap((slug) => {
-                  const character = getCharacter(slug);
-                  return character ? [character.name] : [];
-                });
-                const scourgeRoster = game.enemySlugs.flatMap((slug) => {
-                  const creature = getCreature(slug);
-                  return creature ? [creature.name] : [];
-                });
+              {SHOWCASE_GAMES.map((game) => {
+                const lore = getGame(game.slug);
+                const humanRoster = (lore?.characterSlugs ?? []).flatMap((slug) => getCharacter(slug)?.name ?? []);
+                const scourgeRoster = (lore?.enemySlugs ?? []).flatMap((slug) => getCreature(slug)?.name ?? []);
 
                 return (
                   <article
                     key={game.slug}
-                    style={accentVars(game.accent)}
+                    data-testid="docs-game"
+                    style={lore ? accentVars(lore.accent) : undefined}
                     className="rounded-md border border-border bg-card p-5 transition-all hover:border-(--page-accent)"
                   >
                     <div className="flex flex-wrap items-center gap-2">
-                      <StatusBadge status={game.status} />
+                      <Badge variant="outline">{STATUS_LINES[game.status]}</Badge>
                       <span className="text-sm text-muted-foreground">{game.genre}</span>
                     </div>
 
                     <div className="mt-4 grid gap-5 xl:grid-cols-[minmax(0,1fr)_18rem]">
                       <div>
                         <h3 className="font-display text-3xl uppercase leading-none text-foreground">{game.title}</h3>
-                        <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{game.tagline}</p>
+                        <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{game.summary}</p>
                         <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
-                          <span className="font-bold text-(--page-accent)">State:</span> {state.state}
-                        </p>
-                        <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
-                          <span className="font-bold text-(--page-accent)">Canon:</span> {state.canonRole}
-                        </p>
-                        <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
-                          <span className="font-bold text-(--page-accent)">Warline:</span> {state.warline}
+                          <span className="font-bold text-(--page-accent)">In the story:</span> {canonRoles[game.slug]}
                         </p>
                       </div>
 
                       <div className="rounded-sm border border-border bg-background p-4">
-                        <p className="font-display text-sm uppercase text-foreground">First Read</p>
+                        <p className="font-display text-sm uppercase text-foreground">Browser preview</p>
                         <RosterLine
                           label="Humans"
                           value={humanRoster.length ? humanRoster.join(", ") : "No fixed character roster"}
@@ -211,17 +197,15 @@ export default function DocsPage() {
                               Page
                             </Link>
                           </Button>
-                          {game.demo ? (
-                            <Button asChild size="sm">
-                              <a href={game.demo}>
-                                <Gamepad2 aria-hidden />
-                                Demo
-                              </a>
-                            </Button>
-                          ) : null}
-                          {game.repo ? (
+                          <Button asChild size="sm">
+                            <a href={game.browserPath}>
+                              <Gamepad2 aria-hidden />
+                              Play preview
+                            </a>
+                          </Button>
+                          {lore?.repo ? (
                             <Button asChild size="sm" variant="inverse">
-                              <a href={game.repo} target="_blank" rel="noreferrer">
+                              <a href={lore.repo} target="_blank" rel="noreferrer">
                                 <GitBranch aria-hidden />
                                 Source
                               </a>
@@ -229,15 +213,6 @@ export default function DocsPage() {
                           ) : null}
                         </div>
                       </div>
-                    </div>
-
-                    <div className="mt-5 grid gap-3 md:grid-cols-3">
-                      {game.features.map((feature) => (
-                        <div key={feature.title} className="rounded-sm border border-border bg-background p-4">
-                          <p className="font-display text-sm uppercase text-(--page-accent)">{feature.title}</p>
-                          <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{feature.desc}</p>
-                        </div>
-                      ))}
                     </div>
                   </article>
                 );

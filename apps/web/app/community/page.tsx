@@ -1,17 +1,17 @@
 import { Bug, GitBranch, Lightbulb, ListChecks, MessageSquarePlus, Rocket } from "lucide-react";
 import Link from "next/link";
 
-import { CommunityBuildCard } from "@/components/community/community-build-card";
+import { CommunityGameCard } from "@/components/community/community-game-card";
 import { CARD, PageHero, PageSection } from "@/components/site/page-section";
 import { Button } from "@/components/ui/button";
 import {
-  CONTRIBUTOR_PRINCIPLES,
-  communityBuilds,
+  communityGames,
+  FEEDBACK_FACTS,
   RELEASE_NOTES_URL,
   SITE_FEEDBACK_URL,
   SITE_KNOWN_ISSUES_URL,
 } from "@/lib/community";
-import { builds, hero, metadata as pageMetadata, principles } from "./content";
+import { facts, games, hero, metadata as pageMetadata } from "./content";
 
 export const metadata = pageMetadata;
 
@@ -41,24 +41,20 @@ export default function CommunityPage() {
         </div>
       </PageHero>
 
-      <PageSection id="builds" eyebrow={builds.eyebrow} title={builds.title} lede={builds.lede}>
+      <PageSection id="games" eyebrow={games.eyebrow} title={games.title} lede={games.lede}>
         <div className="grid gap-5 sm:grid-cols-2 wide:grid-cols-3">
-          {communityBuilds.map((build) => (
-            <CommunityBuildCard key={build.slug} build={build} />
+          {communityGames.map((game) => (
+            <CommunityGameCard key={game.slug} game={game} />
           ))}
         </div>
       </PageSection>
 
-      <PageSection
-        eyebrow={principles.eyebrow}
-        title={principles.title}
-        lede="A short, honest contract for working in the open. No NDAs, no roadmaps set in stone — just builds you can shape while they are still soft."
-      >
+      <PageSection eyebrow={facts.eyebrow} title={facts.title}>
         <ol className="grid gap-4 desk:grid-cols-4">
-          {CONTRIBUTOR_PRINCIPLES.map((principle, index) => (
-            <li key={principle} className={CARD}>
+          {FEEDBACK_FACTS.map((fact, index) => (
+            <li key={fact} className={CARD}>
               <span className="font-display text-3xl text-(--page-accent)">{index + 1}</span>
-              <p className="mt-2 leading-relaxed">{principle}</p>
+              <p className="mt-2 leading-relaxed">{fact}</p>
             </li>
           ))}
         </ol>
@@ -79,9 +75,8 @@ export default function CommunityPage() {
         <p className="mt-10 flex max-w-[70ch] gap-3 leading-relaxed text-muted-foreground">
           <Bug aria-hidden className="mt-1 size-5 shrink-0" />
           <span>
-            Found something broken in a specific game? Use that build's{" "}
-            <strong className="text-foreground">Report a bug</strong> button above — it tags the right build so we can
-            triage fast.
+            Found something broken in one game? Use its <strong className="text-foreground">Report a bug</strong> button
+            above, so we know which game you mean.
           </span>
         </p>
       </PageSection>

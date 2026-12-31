@@ -12,7 +12,6 @@ import { STUDIO_URL, WATCH_URL } from "@/lib/links";
 const NAV = [
   { label: "Games", href: "/games" },
   { label: "Lore", href: "/lore" },
-  { label: "Builds", href: "/builds" },
 ] as const;
 
 const LINK = "text-[15px] font-bold underline-offset-6 hover:underline aria-[current=page]:underline";
