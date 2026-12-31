@@ -49,7 +49,8 @@ First-pass shared placeholders added 2026-06-05 so
   from prompts tracked in `audio/audio-catalog.json`.
 - Source archive:
   `sources/generated/2026-06-12/shared/audio/elevenlabs-examples/`
-- License: per ElevenLabs account terms at generation time.
+- License: made by the studio on a paid ElevenLabs plan, active in June 2026
+  (confirmed 2026-12-31). Commercial use inside the games is covered.
 - Notes: promoted over the previous deterministic local-synthesis/procedural
   placeholders.
 
@@ -62,5 +63,5 @@ First-pass shared placeholders added 2026-06-05 so
   `sources/generated/2026-06-12/shared/audio/verdict-thunder.mp3`
 - Metadata: `created=2026-06-11T22:10:18.930345Z`,
   `id=c01be85a-797a-4804-879b-bec79f76bae3`.
-- License note: confirm the Suno account was Pro/Premier at generation time
-  before treating this as shippable commercial in-game music.
+- License: made by the studio on a paid Suno plan, active in June 2026
+  (confirmed 2026-12-31).
