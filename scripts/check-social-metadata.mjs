@@ -87,8 +87,8 @@ const webSourceChecks = [
     contains: ["createSocialMetadata", "Deadrot Codex", 'path: "/codex"'],
   },
   {
-    file: "apps/web/app/universe/page.tsx",
-    contains: ["createSocialMetadata", "The DEADROT Universe", 'path: "/universe"'],
+    file: "apps/web/app/lore/page.tsx",
+    contains: ["createSocialMetadata", "Deadrot Lore", 'path: "/lore"'],
   },
   {
     file: "apps/web/app/games/[slug]/page.tsx",

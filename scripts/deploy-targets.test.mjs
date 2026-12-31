@@ -18,6 +18,10 @@ test("--only web deploys the website and nothing else", () => {
   expect(plan("--only", "web", "--base", "no-such-ref").targets).toEqual(["web"]);
 });
 
+test("--only web,lore deploys the website first, then the lore site, and no game", () => {
+  expect(plan("--only", "web,lore").targets).toEqual(["web", "lore"]);
+});
+
 test("the game copied into the website is built first, but not deployed", () => {
   expect(plan("--only", "web").buildOnly).toEqual(["scourge-survivors"]);
   // A full release builds it anyway, and the lore site doesn't use it.
@@ -34,7 +38,7 @@ test("--all still deploys every game, the website and the lore site", () => {
 });
 
 test("a wrong or missing name stops the run instead of deploying something else", () => {
-  for (const args of [["--only", "website"], ["--only"], ["--only=web"]]) {
+  for (const args of [["--only", "website"], ["--only", "web,lor"], ["--only", "web,"], ["--only"], ["--only=web"]]) {
     const { status, targets } = plan(...args);
     expect(status, args.join(" ")).toBe(1);
     expect(targets).toEqual([]);

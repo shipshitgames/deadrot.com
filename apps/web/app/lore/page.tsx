@@ -1,33 +1,51 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { FACTIONS_HEADING, FACTIONS_TEXT, FactionCards } from "@/components/faction/faction-cards";
 import { RosterGrid } from "@/components/roster/roster-grid";
 import { Eyebrow } from "@/components/site/eyebrow";
 import { CARD, PageSection, Prose } from "@/components/site/page-section";
 import { SectionHeading } from "@/components/site/section-heading";
+import { StoriesApp } from "@/components/site/stories-app";
 import { WorldBanner } from "@/components/site/world-banner";
 import { accentVars, bestiary, characters, universe } from "@/lib/content";
 import { characterPortrait, creaturePortrait } from "@/lib/games/faces";
 import { createSocialMetadata } from "@/lib/social";
 
 export const metadata: Metadata = createSocialMetadata({
-  title: "The Universe",
+  title: "Lore",
   description: "One blood-soaked canon — the Scourge, the Pact, the Choir, and the war for the lanes.",
-  path: "/universe",
-  openGraphTitle: "The DEADROT Universe",
+  path: "/lore",
+  openGraphTitle: "Deadrot Lore",
 });
+
+const CONTENTS = [
+  { label: "The war", href: "#timeline" },
+  { label: "Factions", href: "#factions" },
+  { label: "Heroes", href: "#heroes" },
+  { label: "The Scourge", href: "#bestiary" },
+  { label: "iPhone app", href: "#stories" },
+  { label: "Codex", href: "/codex" },
+] as const;
 
 const [premiseLead, ...premiseRest] = universe.premise.split("\n\n");
 
-export default function UniversePage() {
+export default function LorePage() {
   return (
     <main>
       <WorldBanner top>
-        <Eyebrow>The Canon</Eyebrow>
+        <Eyebrow>Lore</Eyebrow>
         <SectionHeading as="h1" className="mt-3">
-          The Scourge Universe
+          The story of Deadrot
         </SectionHeading>
         <Prose text={premiseLead} className="mt-6" />
+        <nav aria-label="On this page" className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-lg font-bold">
+          {CONTENTS.map(({ label, href }) => (
+            <Link key={href} href={href} className="underline underline-offset-6">
+              {label}
+            </Link>
+          ))}
+        </nav>
       </WorldBanner>
 
       <PageSection>
@@ -98,6 +116,8 @@ export default function UniversePage() {
           }))}
         />
       </PageSection>
+
+      <StoriesApp />
     </main>
   );
 }

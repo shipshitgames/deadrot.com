@@ -121,8 +121,8 @@ export const appSurfaces: {
     icon: BookOpen,
     path: "apps/lore",
     title: "Lore Vault",
-    href: "https://lore.deadrot.com",
-    description: "The Quartz application and Obsidian-rooted canon vault at apps/lore/content.",
+    href: "/lore/",
+    description: "The Obsidian-rooted canon vault at apps/lore/content. The public story is on the lore page.",
   },
   {
     icon: Swords,

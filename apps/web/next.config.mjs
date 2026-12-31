@@ -56,7 +56,11 @@ const nextConfig = {
   },
   async redirects() {
     // The store is gone; old purchase links land on the home page.
-    const retired = [{ source: "/unlock/:path*", destination: "/", permanent: true }];
+    const retired = [
+      { source: "/unlock/:path*", destination: "/", permanent: true },
+      // Browsers keep the #factions and #bestiary part. Temporary while /lore/ is new.
+      { source: "/universe", destination: "/lore/", permanent: false },
+    ];
     if (!useLocalGames) return retired;
     const localGames = Object.keys(GAME_DEPLOYS).flatMap((slug) => {
       const url = `http://localhost:${GAME_DEV_PORTS[slug]}`;

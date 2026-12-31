@@ -6,5 +6,347 @@
     "deploymentEnabled": {
       "master": false
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/Factions",
+      "destination": "https://deadrot.com/lore/#factions",
+      "permanent": false
+    },
+    {
+      "source": "/Characters",
+      "destination": "https://deadrot.com/lore/#heroes",
+      "permanent": false
+    },
+    {
+      "source": "/Bestiary",
+      "destination": "https://deadrot.com/lore/#bestiary",
+      "permanent": false
+    },
+    {
+      "source": "/Games",
+      "destination": "https://deadrot.com/games/",
+      "permanent": false
+    },
+    {
+      "source": "/Locations",
+      "destination": "https://deadrot.com/codex/#locations",
+      "permanent": false
+    },
+    {
+      "source": "/Maps",
+      "destination": "https://deadrot.com/codex/#locations",
+      "permanent": false
+    },
+    {
+      "source": "/Universe/Timeline",
+      "destination": "https://deadrot.com/lore/#timeline",
+      "permanent": false
+    },
+    {
+      "source": "/Bestiary/Aircraft/Orbital-Breach-Carrier",
+      "destination": "https://deadrot.com/bestiary/orbital-breach-carrier/",
+      "permanent": false
+    },
+    {
+      "source": "/Bestiary/Aircraft/Scourge-Fighter",
+      "destination": "https://deadrot.com/bestiary/scourge-fighter/",
+      "permanent": false
+    },
+    {
+      "source": "/Bestiary/Animals/Wound-Hound",
+      "destination": "https://deadrot.com/bestiary/wound-hound/",
+      "permanent": false
+    },
+    {
+      "source": "/Bestiary/Bosses/Breach-Boss",
+      "destination": "https://deadrot.com/bestiary/breach-boss/",
+      "permanent": false
+    },
+    {
+      "source": "/Bestiary/Bosses/Trucebreaker",
+      "destination": "https://deadrot.com/bestiary/trucebreaker/",
+      "permanent": false
+    },
+    {
+      "source": "/Bestiary/Overview/Scourge-Host-Families",
+      "destination": "https://deadrot.com/bestiary/scourge-host-families/",
+      "permanent": false
+    },
+    {
+      "source": "/Bestiary/Overview/Scourge",
+      "destination": "https://deadrot.com/bestiary/scourge/",
+      "permanent": false
+    },
+    {
+      "source": "/Bestiary/Relays/Quaver",
+      "destination": "https://deadrot.com/bestiary/quaver/",
+      "permanent": false
+    },
+    {
+      "source": "/Bestiary/Soldiers/Render",
+      "destination": "https://deadrot.com/bestiary/render/",
+      "permanent": false
+    },
+    {
+      "source": "/Bestiary/Soldiers/Swarm-Ripper",
+      "destination": "https://deadrot.com/bestiary/swarm-ripper/",
+      "permanent": false
+    },
+    {
+      "source": "/Bestiary/Soldiers/Swarm-Spitter",
+      "destination": "https://deadrot.com/bestiary/swarm-spitter/",
+      "permanent": false
+    },
+    {
+      "source": "/Bestiary/Vehicles/Graft-Breacher",
+      "destination": "https://deadrot.com/bestiary/graft-breacher/",
+      "permanent": false
+    },
+    {
+      "source": "/Bestiary/Vehicles/Rot-Engine",
+      "destination": "https://deadrot.com/bestiary/rot-engine/",
+      "permanent": false
+    },
+    {
+      "source": "/Characters/Couriers/Pyre-Courier",
+      "destination": "https://deadrot.com/characters/pyre-courier/",
+      "permanent": false
+    },
+    {
+      "source": "/Characters/Couriers/Warden-Courier",
+      "destination": "https://deadrot.com/characters/warden-courier/",
+      "permanent": false
+    },
+    {
+      "source": "/Characters/Pilots/Pyre-Interceptor-Pilot",
+      "destination": "https://deadrot.com/characters/pyre-interceptor-pilot/",
+      "permanent": false
+    },
+    {
+      "source": "/Characters/Pilots/Warden-Defense-Pilot",
+      "destination": "https://deadrot.com/characters/warden-defense-pilot/",
+      "permanent": false
+    },
+    {
+      "source": "/Characters/Pyre/Bulwark",
+      "destination": "https://deadrot.com/characters/bulwark/",
+      "permanent": false
+    },
+    {
+      "source": "/Characters/Pyre/Patch",
+      "destination": "https://deadrot.com/characters/patch/",
+      "permanent": false
+    },
+    {
+      "source": "/Characters/Pyre/Pyre-Cauterizer",
+      "destination": "https://deadrot.com/characters/pyre-cauterizer/",
+      "permanent": false
+    },
+    {
+      "source": "/Characters/Pyre/Pyre-Duelist",
+      "destination": "https://deadrot.com/characters/pyre-duelist/",
+      "permanent": false
+    },
+    {
+      "source": "/Characters/Pyre/Pyre-Saboteur",
+      "destination": "https://deadrot.com/characters/pyre-saboteur/",
+      "permanent": false
+    },
+    {
+      "source": "/Characters/Pyre/Ranger",
+      "destination": "https://deadrot.com/characters/ranger/",
+      "permanent": false
+    },
+    {
+      "source": "/Characters/Pyre/Vector",
+      "destination": "https://deadrot.com/characters/vector/",
+      "permanent": false
+    },
+    {
+      "source": "/Characters/Wardens/Ditch",
+      "destination": "https://deadrot.com/games/brawl/",
+      "permanent": false
+    },
+    {
+      "source": "/Characters/Wardens/Lane-Gunner",
+      "destination": "https://deadrot.com/characters/lane-gunner/",
+      "permanent": false
+    },
+    {
+      "source": "/Characters/Wardens/Warden-Artillerist",
+      "destination": "https://deadrot.com/characters/warden-artillerist/",
+      "permanent": false
+    },
+    {
+      "source": "/Characters/Wardens/Warden-Bastion",
+      "destination": "https://deadrot.com/characters/warden-bastion/",
+      "permanent": false
+    },
+    {
+      "source": "/Factions/The-Listeners",
+      "destination": "https://deadrot.com/factions/the-listeners/",
+      "permanent": false
+    },
+    {
+      "source": "/Factions/The-Pyre",
+      "destination": "https://deadrot.com/factions/the-pyre/",
+      "permanent": false
+    },
+    {
+      "source": "/Factions/The-Wardens",
+      "destination": "https://deadrot.com/factions/the-wardens/",
+      "permanent": false
+    },
+    {
+      "source": "/Games/Bloodlane",
+      "destination": "https://deadrot.com/games/pactfall/",
+      "permanent": false
+    },
+    {
+      "source": "/Games/Brawl",
+      "destination": "https://deadrot.com/games/brawl/",
+      "permanent": false
+    },
+    {
+      "source": "/Games/Deadlane",
+      "destination": "https://deadrot.com/games/deadlane/",
+      "permanent": false
+    },
+    {
+      "source": "/Games/Pactfall",
+      "destination": "https://deadrot.com/games/pactfall/",
+      "permanent": false
+    },
+    {
+      "source": "/Games/Redline",
+      "destination": "https://deadrot.com/games/redline/",
+      "permanent": false
+    },
+    {
+      "source": "/Games/Rothulk",
+      "destination": "https://deadrot.com/games/rothulk/",
+      "permanent": false
+    },
+    {
+      "source": "/Games/Scourge-Survivors",
+      "destination": "https://deadrot.com/games/scourge-survivors/",
+      "permanent": false
+    },
+    {
+      "source": "/Games/Starblight",
+      "destination": "https://deadrot.com/games/starblight/",
+      "permanent": false
+    },
+    {
+      "source": "/Games/Warline",
+      "destination": "https://deadrot.com/games/warline/",
+      "permanent": false
+    },
+    {
+      "source": "/Games/Zero-Day",
+      "destination": "https://deadrot.com/games/starblight/",
+      "permanent": false
+    },
+    {
+      "source": "/Locations/Ash-Reach",
+      "destination": "https://deadrot.com/codex/#codex-location-ash-reach",
+      "permanent": false
+    },
+    {
+      "source": "/Locations/Ashgate",
+      "destination": "https://deadrot.com/codex/#codex-location-ashgate",
+      "permanent": false
+    },
+    {
+      "source": "/Locations/Cinder-Flats",
+      "destination": "https://deadrot.com/codex/#codex-location-cinder-flats",
+      "permanent": false
+    },
+    {
+      "source": "/Locations/Cradle-Field",
+      "destination": "https://deadrot.com/codex/#codex-location-cradle-field",
+      "permanent": false
+    },
+    {
+      "source": "/Locations/Holdout-Nine",
+      "destination": "https://deadrot.com/codex/#codex-location-holdout-nine",
+      "permanent": false
+    },
+    {
+      "source": "/Locations/Perdition",
+      "destination": "https://deadrot.com/codex/#codex-location-perdition",
+      "permanent": false
+    },
+    {
+      "source": "/Locations/Rustmarch",
+      "destination": "https://deadrot.com/codex/#codex-location-rustmarch",
+      "permanent": false
+    },
+    {
+      "source": "/Locations/The-Cinder-Wells",
+      "destination": "https://deadrot.com/codex/#codex-location-the-cinder-wells",
+      "permanent": false
+    },
+    {
+      "source": "/Locations/The-Hollow-Lanes",
+      "destination": "https://deadrot.com/codex/#codex-location-the-hollow-lanes",
+      "permanent": false
+    },
+    {
+      "source": "/Locations/The-Hush",
+      "destination": "https://deadrot.com/codex/#codex-location-the-hush",
+      "permanent": false
+    },
+    {
+      "source": "/Locations/The-Lantern",
+      "destination": "https://deadrot.com/codex/#codex-location-the-lantern",
+      "permanent": false
+    },
+    {
+      "source": "/Locations/The-Maw",
+      "destination": "https://deadrot.com/codex/#codex-location-the-maw",
+      "permanent": false
+    },
+    {
+      "source": "/Locations/The-Pyre-Gate",
+      "destination": "https://deadrot.com/codex/#codex-location-the-pyre-gate",
+      "permanent": false
+    },
+    {
+      "source": "/Locations/The-Rothulk",
+      "destination": "https://deadrot.com/codex/#codex-location-the-rothulk",
+      "permanent": false
+    },
+    {
+      "source": "/Locations/The-Skyhook",
+      "destination": "https://deadrot.com/codex/#codex-location-the-skyhook",
+      "permanent": false
+    },
+    {
+      "source": "/Locations/The-Spire-Causeway",
+      "destination": "https://deadrot.com/codex/#codex-location-the-spire-causeway",
+      "permanent": false
+    },
+    {
+      "source": "/Locations/The-Spire",
+      "destination": "https://deadrot.com/codex/#codex-location-the-spire",
+      "permanent": false
+    },
+    {
+      "source": "/Locations/The-Sunder",
+      "destination": "https://deadrot.com/codex/#codex-location-the-sunder",
+      "permanent": false
+    },
+    {
+      "source": "/Locations/The-Switchback",
+      "destination": "https://deadrot.com/codex/#codex-location-the-switchback",
+      "permanent": false
+    },
+    {
+      "source": "/(.*)",
+      "destination": "https://deadrot.com/lore/",
+      "permanent": false
+    }
+  ]
 }

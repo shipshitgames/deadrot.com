@@ -13,7 +13,8 @@ name: Release
 #
 # To publish only the website (deadrot.com), run this workflow by hand on master
 # with site = web. Every gate still runs; the games and the lore site stay as
-# they are in production.
+# they are in production. site = web+lore also publishes the lore project, after
+# the website, because its addresses redirect there.
 #
 # Day-to-day PRs into master run the fast gate only (ci.yml); the expensive E2E
 # lives here so merges stay quick while releases stay safe.
@@ -33,6 +34,7 @@ on:
         options:
           - all
           - web
+          - web+lore
         default: all
 
 permissions:
@@ -246,11 +248,14 @@ jobs:
       - name: Deploy the whole catalog
         # A tag deploys everything (8 games + web + lore) so prod always matches
         # the tag.
-        if: inputs.site != 'web'
+        if: inputs.site != 'web' && inputs.site != 'web+lore'
         run: node scripts/deploy-changed-games.mjs --all
       - name: Deploy the website only
         if: inputs.site == 'web'
         run: node scripts/deploy-changed-games.mjs --only web
+      - name: Deploy the website, then the lore redirects
+        if: inputs.site == 'web+lore'
+        run: node scripts/deploy-changed-games.mjs --only web,lore
       - name: Verify the live sites respond
         run: |
           for url in https://deadrot.com/ https://lore.deadrot.com/; do
@@ -259,3 +264,6 @@ jobs:
             echo "$url OK"
           done
           bun scripts/check-live-games.mjs
+      - name: Verify the lore addresses redirect
+        if: inputs.site != 'web'
+        run: node scripts/check-lore-redirects.mjs

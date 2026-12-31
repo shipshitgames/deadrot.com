@@ -33,7 +33,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   return (
     <main style={accentVars(creature.accent)}>
       <PageHero
-        back={{ href: "/universe#bestiary", label: "Bestiary" }}
+        back={{ href: "/lore#bestiary", label: "Bestiary" }}
         eyebrow={`Scourge · ${creature.tier}`}
         title={creature.name}
         lede={creature.tagline}

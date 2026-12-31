@@ -43,14 +43,16 @@ test.describe("/codex", () => {
     ).toContainText("Skywatch");
   });
 
-  test("site header navigates to the public codex", async ({ page }) => {
+  test("site header leads to the lore page and from there to the codex", async ({ page }) => {
     await page.goto("/");
 
-    const codexLink = page.getByRole("link", { name: "Codex" });
-    if ((await codexLink.count()) === 0 || !(await codexLink.first().isVisible())) {
+    const loreLink = page.getByRole("banner").getByRole("link", { name: "Lore" });
+    if ((await loreLink.count()) === 0 || !(await loreLink.first().isVisible())) {
       await page.getByRole("button", { name: "Toggle menu" }).click();
     }
-    await page.getByRole("link", { name: "Codex" }).first().click();
+    await loreLink.first().click();
+    await expect(page).toHaveURL(/\/lore\/?$/);
+    await page.getByRole("main").getByRole("link", { name: "Codex", exact: true }).click();
 
     await expect(page).toHaveURL(/\/codex\/?$/);
     await expect(page.getByRole("heading", { level: 1, name: "Deadrot Codex" })).toBeVisible();

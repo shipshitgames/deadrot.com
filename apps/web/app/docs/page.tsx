@@ -122,14 +122,17 @@ export default function DocsPage() {
                   </>
                 );
 
+                // A game is a separate app, so Next must not preload it like a page of this one.
+                const SurfaceLink = surface.path.startsWith("apps/games/") ? "a" : Link;
+
                 return surface.href ? (
-                  <Link
+                  <SurfaceLink
                     key={surface.path}
                     href={surface.href}
                     className="group rounded-md border border-border bg-card p-5 transition-all hover:border-accent"
                   >
                     {body}
-                  </Link>
+                  </SurfaceLink>
                 ) : (
                   <div key={surface.path} className="rounded-md border border-border bg-card p-5">
                     {body}
@@ -279,10 +282,10 @@ export default function DocsPage() {
               <h2 className="font-display text-4xl uppercase sm:text-5xl">Lore Primer</h2>
               <p className="mt-4 leading-relaxed text-muted-foreground">{universe.premise.split("\n\n")[0]}</p>
               <Button asChild variant="inverse">
-                <a href="https://lore.deadrot.com" target="_blank" rel="noreferrer">
+                <Link href="/lore">
                   <ScrollText aria-hidden />
-                  Lore Vault
-                </a>
+                  Read The Lore
+                </Link>
               </Button>
             </div>
             <div className="grid gap-4 md:grid-cols-2">

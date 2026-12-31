@@ -13,7 +13,6 @@ import { WorldBanner } from "@/components/site/world-banner";
 import { Button } from "@/components/ui/button";
 import { universe } from "@/lib/content";
 import { DEFAULT_GAME, SHOWCASE_GAMES, type ShowcaseGame } from "@/lib/games/showcase";
-import { LORE_URL } from "@/lib/links";
 import { createSocialMetadata, SITE_DESCRIPTION } from "@/lib/social";
 
 const TITLE = "Deadrot: eight iPhone games, one war";
@@ -72,10 +71,7 @@ export default function Home() {
         <p className="mt-5 text-[19px] leading-[1.6]">{universe.premise.split("\n\n")[0]}</p>
         <div className="mt-7 flex flex-wrap gap-2.5">
           <Button asChild>
-            <Link href="/universe">Read the story</Link>
-          </Button>
-          <Button asChild variant="inverse">
-            <a href={LORE_URL}>Open the lore vault</a>
+            <Link href="/lore">Read the story</Link>
           </Button>
         </div>
       </WorldBanner>
