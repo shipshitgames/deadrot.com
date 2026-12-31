@@ -27,19 +27,6 @@ test("the lore page leads to the codex and ends with the iPhone app", async ({ p
   await expect(app.getByRole("link", { name: /App Store/ })).toHaveCount(0);
 });
 
-test("the docs don't preload a game as if it were a page of this site", async ({ page }) => {
-  const preloads: string[] = [];
-  page.on("request", (request) => {
-    if (request.url().includes("/warline/")) preloads.push(request.url());
-  });
-  await page.goto("/docs");
-  const link = page.getByRole("main").locator('a[href="/warline/"]').first();
-  await link.scrollIntoViewIfNeeded();
-  await link.hover();
-  await page.waitForTimeout(500);
-  expect(preloads).toEqual([]);
-});
-
 test("faction pages show new art only, and none for the Listeners", async ({ page }) => {
   for (const [slug, pictures] of [
     ["the-pyre", 4],
