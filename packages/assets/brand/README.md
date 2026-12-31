@@ -19,3 +19,13 @@ WebP runtime-art policy.
 - Notes: no new raster art was generated. Dark lossy-alpha matte pixels on
   transparent edges were rematted from nearby opaque subject colors, then the
   marks were re-encoded as high-quality alpha WebP.
+
+## 2026-12-31 - new mark in the favicon set
+
+- Files: `../masters/ui/brand/favicon/*`, and the Deadrot Stories app icon.
+- Source: the approved Deadrot mark (512 x 512), the same one as
+  `../showcase/deadrot/mark.webp` and the web hub's icons.
+- Tooling: each flat color traced to vector shapes, then rendered at every size.
+- Notes: no new raster art was generated. The opaque icons use the site's
+  near-black, `#0d0d0f`. `mark.webp` and `wordmark.webp` here still show the old
+  emblem; no app uses them.
