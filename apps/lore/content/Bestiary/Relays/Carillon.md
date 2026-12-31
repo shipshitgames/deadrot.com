@@ -49,7 +49,7 @@ The Choir cannot mass densely enough to bridge a whole ruined city on its own, a
 
 ## Prompt Seed
 
-Scourge grid-borne Choir-repeater, machine-graft host grown up a captured rusted comms relay mast, snapped dish antennas and a transformer husk overwritten by black chitin and parasite tissue, power and comms cables trailing off as live tendrils toward the next pylon, salvaged dishes re-grown into faceless clanging resonator bell-mouths, toxic-green Choir nodes laddered up the mast brightest at a fused crown, oxblood rust and rupture seams bleeding green down the steel, ringing a metallic resonance peal, dead-city skyline, blood and rust and gunmetal, DOOM-like heavy shadows, no neon.
+Scourge grid-borne Choir-repeater, machine-graft host grown up a captured rusted comms relay mast, snapped dish antennas and a transformer husk overwritten by black chitin and parasite tissue, power and comms cables trailing off as live tendrils toward the next pylon, salvaged dishes re-grown into faceless clanging resonator bell-mouths, toxic-green Choir nodes laddered up the mast brightest at a fused crown, oxblood rust and rupture seams bleeding green down the steel, ringing a metallic resonance peal, dead-city skyline, blood and rust and gunmetal, heavy shadows, no neon.
 
 ## Appears In
 

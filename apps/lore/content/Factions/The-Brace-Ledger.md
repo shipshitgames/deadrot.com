@@ -48,7 +48,7 @@ Both sides are right about something, and both are wrong about something. The Wa
 
 ## Prompt Seed
 
-DOOM-grim bolted gunmetal wall ledger with bone-white ceramic inserts and a clipped scorched Pyre run sheet, grease-pencil lane grid, red break-line mark, hellfire wax cautery seal, Warden lane-clock stamp, blood-red closing marks, ash grime and dried blood across reserve counts, bolted beside a heavy gate winch, heavy shadows, no neon, no readable real-world text.
+grim bolted gunmetal wall ledger with bone-white ceramic inserts and a clipped scorched Pyre run sheet, grease-pencil lane grid, red break-line mark, hellfire wax cautery seal, Warden lane-clock stamp, blood-red closing marks, ash grime and dried blood across reserve counts, bolted beside a heavy gate winch, heavy shadows, no neon, no readable real-world text.
 
 ## Appears In
 

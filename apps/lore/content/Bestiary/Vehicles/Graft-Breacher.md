@@ -70,7 +70,7 @@ walks up and *shears it apart*.
 Scourge elite machine-graft, industrial walker frame overtaken by parasite, black chitin
 threading through riveted metal joints and piston rods, one massive demolition-claw fused
 with bone-sinew, toxic-green breach cores where control panels were, asymmetric wet tendril
-mass on opposite side, old warning-stripe paint barely visible under growth, DOOM-like blood
+mass on opposite side, old warning-stripe paint barely visible under growth, blood
 and rust and gunmetal, no neon.
 
 ## Appears In

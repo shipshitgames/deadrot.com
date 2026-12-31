@@ -97,7 +97,7 @@ buys the breach window, the Beacon goes down.
 
 ## Prompt Seed
 
-DOOM-grim deployable dead-air beacon, squat collapsible gunmetal tripod with cracked
+grim deployable dead-air beacon, squat collapsible gunmetal tripod with cracked
 host-bone conductor feet driven into ash, scorched ceramic cautery cells around a black ash
 core, forked marker vane trembling toward signal, blood-hot burn ring eating toxic-green
 signal bleed at the ground edge, Warden hazard stencils and Pyre scorch tape variants, blood

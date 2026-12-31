@@ -32,12 +32,12 @@ Every Purger carries a blade because ammo is a promise the breach likes to break
 - Oversized industrial cleaver silhouette: short grip, forward-heavy rectangular blade, clipped point, thick gunmetal spine.
 - Bone-white ceramic cutting face cracked with heat lines; blood-hot / hellfire glow along one cautery seam.
 - Pyre scorch tape, dried blood, ash tally marks, and one small heat canister at the hilt.
-- Reads as Doom x Berserk through mass and brutality, but stays post-fall field hardware: no medieval crossguard, no fantasy runes, no elegant sword profile.
+- Reads as brutal through sheer mass, but stays post-fall field hardware: no medieval crossguard, no fantasy runes, no elegant sword profile.
 - Color lane: gunmetal, coal, bone, rust, bloodHot, and hellfire. Toxic-green appears only if the blade is biting Scourge tissue in an action frame.
 
 ## Prompt Seed
 
-DOOM-grim Pyre cautery cleaver, oversized industrial breach blade with short grip and forward-heavy rectangular silhouette, black gunmetal spine, cracked bone-white ceramic cutting edge, blood-hot hellfire cautery seam glowing along one side, scorch tape and dried blood and ash tally marks, one small heat canister at the hilt, brutal post-fall field tool, single object on near-black background, comic-book ink, cel-shaded, bold outlines, no medieval sword, no fantasy runes, no clean chrome, no neon, no pixel art.
+grim Pyre cautery cleaver, oversized industrial breach blade with short grip and forward-heavy rectangular silhouette, black gunmetal spine, cracked bone-white ceramic cutting edge, blood-hot hellfire cautery seam glowing along one side, scorch tape and dried blood and ash tally marks, one small heat canister at the hilt, brutal post-fall field tool, single object on near-black background, comic-book ink, cel-shaded, bold outlines, no medieval sword, no fantasy runes, no clean chrome, no neon, no pixel art.
 
 ## Appears in
 

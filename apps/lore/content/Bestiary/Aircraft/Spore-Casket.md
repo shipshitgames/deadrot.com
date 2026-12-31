@@ -59,7 +59,7 @@ The [[The-Pyre|Pyre]] burn them on sight. The [[The-Wardens|Wardens]] mark field
 
 ## Prompt Seed
 
-Scourge orbital spore mine, voidship host grown from a rusted escape pod and missile casing, coffin-long tumbling pod with cracked hull plates, black chitin and wet mycelial seams splitting the metal, frozen corpse shapes and bone-white ribs inside, toxic-green seed core and spore slurry visible through cracks, petal-shard burst state with tendons holding open ship-skin plates, frost ash scorch severed cables, blood rust gunmetal and bone, DOOM-like heavy shadows, no neon, no clean sci-fi blue.
+Scourge orbital spore mine, voidship host grown from a rusted escape pod and missile casing, coffin-long tumbling pod with cracked hull plates, black chitin and wet mycelial seams splitting the metal, frozen corpse shapes and bone-white ribs inside, toxic-green seed core and spore slurry visible through cracks, petal-shard burst state with tendons holding open ship-skin plates, frost ash scorch severed cables, blood rust gunmetal and bone, heavy shadows, no neon, no clean sci-fi blue.
 
 ## Appears In
 

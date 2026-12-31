@@ -33,7 +33,7 @@ A Purger who runs a burn order down the dead roads faster than the Choir can clo
 ## Prompt Seed
 Pyre human courier mid-sprint, light scorched armor, ash cloth streamers, furnace visor,
 sealed message canister, blood-hot and hellfire orange heat lines, rust and gunmetal road
-grime, aggressive forward lean, DOOM-like blood/rust/gunmetal, no neon.
+grime, aggressive forward lean, blood/rust/gunmetal, no neon.
 
 ## Appears In
 - [[Redline]]

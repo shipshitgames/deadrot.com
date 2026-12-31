@@ -49,7 +49,7 @@ This is the horror [[CANON]] keeps sharpest made into a behaviour: **you cannot 
 
 ## Prompt Seed
 
-Scourge infester elite, hunched hands-first rot-infested flesh host, humanoid stock split open by parasite growth with a half-recognisable ruined face, long hollow bone seed-quill ovipositor grown from one forearm wet at the tip, opposite hand a cluster of grasping tendrils, swollen semi-transparent toxic-green brood-sac slung at the belly draining down the quill arm, crouched over a fresh body driving the quill home, rupture seams weeping seed-fluid, half-turned corpses glowing at the quill-wound nearby, blood and rust and gunmetal, DOOM-like heavy shadows, no neon.
+Scourge infester elite, hunched hands-first rot-infested flesh host, humanoid stock split open by parasite growth with a half-recognisable ruined face, long hollow bone seed-quill ovipositor grown from one forearm wet at the tip, opposite hand a cluster of grasping tendrils, swollen semi-transparent toxic-green brood-sac slung at the belly draining down the quill arm, crouched over a fresh body driving the quill home, rupture seams weeping seed-fluid, half-turned corpses glowing at the quill-wound nearby, blood and rust and gunmetal, heavy shadows, no neon.
 
 ## Appears In
 

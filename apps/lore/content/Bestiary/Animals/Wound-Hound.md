@@ -62,7 +62,7 @@ It does not make the Scourge smarter. It makes dumb hunger point in one directio
 
 ## Prompt Seed
 
-Scourge low tracker creature, chitin warhost hound built low to the ground with a long split rib-snout instead of a face, no eyes, wet toxic-green scent membranes and heat pits packed along the muzzle, black chitin over stolen bone, hooked forelimbs and splayed claws, throat sacs under the jaw pulsing before a tearing bark, whisker-tendrils dragging through ash, spitting sticky parasite musk marker, blood and rust and gunmetal, DOOM-like heavy shadows, no neon.
+Scourge low tracker creature, chitin warhost hound built low to the ground with a long split rib-snout instead of a face, no eyes, wet toxic-green scent membranes and heat pits packed along the muzzle, black chitin over stolen bone, hooked forelimbs and splayed claws, throat sacs under the jaw pulsing before a tearing bark, whisker-tendrils dragging through ash, spitting sticky parasite musk marker, blood and rust and gunmetal, heavy shadows, no neon.
 
 ## Appears In
 

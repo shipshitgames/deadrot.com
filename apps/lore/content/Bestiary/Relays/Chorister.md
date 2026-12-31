@@ -75,7 +75,7 @@ Scourge Choir-repeater relay organism, rooted mycelial-spore host grown into a t
 of bone and black chitin, clustered wet singing throat-sacs and resonator membranes with no
 faces, toxic-green Choir nodes laddered up the spine brightest at the crown, mycelial tendrils
 webbing across the ground into nearby host bodies, anchored into a breach core by a knot of
-roots, broadcasting a resonance pulse, blood and rust and gunmetal, DOOM-like heavy shadows,
+roots, broadcasting a resonance pulse, blood and rust and gunmetal, heavy shadows,
 no neon.
 
 ## Appears In

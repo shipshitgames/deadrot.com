@@ -40,7 +40,7 @@ Monstrous Scourge expression grown around a breach heart.
 
 ## Prompt Seed
 Scourge breach-boss, huge non-human war body, toxic-green chest core, shield-organ ring,
-fused rusted metal and wet chitin, massive arms, projectile vents, DOOM-like gore, no neon.
+fused rusted metal and wet chitin, massive arms, projectile vents, gore, no neon.
 
 ## Appears In
 - [[Scourge-Survivors]]
