@@ -12,9 +12,10 @@ packages.**
 ## Current Stage
 
 DEADROT is the shipped game-universe repo. The Next.js hub is the front door for
-the IP, the lore vault carries canon, the Bun API supports player-facing
-services, and the Vite game apps live together under `apps/games/*`. Seven
-playable fronts report into Warline, the shared operation front.
+the IP, the lore vault carries canon, and the native iPhone apps `last-signal`
+and `story-reader` live here too. The eight games are being made for iPhone, and
+each Unreal game has its own repository. The Vite apps under `apps/games/*` are
+their early browser versions: free, frozen previews that get no new features.
 
 Studio tooling for generating assets and operating the build-in-public product
 surface lives next door in
@@ -23,15 +24,16 @@ Generated game assets and runtime packs ship from this repo.
 
 ## Apps
 
-- `apps/web` - live Next 16 hub for the universe front, game gallery, factions,
-  and game loader.
+- `apps/web` - live Next 16 hub for the games, lore, factions and browser
+  previews.
 - `apps/lore` - lore and canon vault for the DEADROT universe. The public story is
   `deadrot.com/lore/`.
-- `apps/games/scourge-survivors` - playable React/Vite/Three.js FPS survivor
-  slice with PartyKit support, unit tests, and Playwright E2E.
+- `apps/last-signal` - native SwiftUI app for Last Signal.
+- `apps/story-reader` - native SwiftUI reader for the illustrated stories.
+- `apps/games/scourge-survivors` - frozen React/Vite/Three.js browser preview with PartyKit support, unit tests, and Playwright E2E.
 - `apps/games/{scourge-survivors,deadlane,pactfall,brawl,starblight,redline,rothulk}` -
-  the seven playable front games.
-- `apps/games/warline` - the persistent War for the Lanes operation front,
+  frozen browser previews of seven games.
+- `apps/games/warline` - frozen browser preview of the shared war map,
   backed by `@shipshitgames/warline` and optional PartyKit live mode.
 
 ## Packages
@@ -56,13 +58,14 @@ is no `packages/engine` in this repository. The studio generator package
 
 ```txt
 apps/
-  api/                  # player-facing Bun API
   web/                  # deadrot.com
   lore/                 # canon vault
+  last-signal/          # native iPhone app
+  story-reader/         # native iPhone app
   games/
     {scourge-survivors,deadlane,pactfall,brawl,starblight,redline,rothulk}/
-                         # seven playable fronts
-    warline/            # persistent operation front
+                         # seven frozen browser previews
+    warline/            # frozen browser preview
 packages/
   assets/
   catalog/

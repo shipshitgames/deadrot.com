@@ -1,93 +1,33 @@
-import { type Accent, type GameStatus, gamesByStatus } from "@/lib/content";
 import { buildFeedbackUrl, knownIssuesUrl } from "@/lib/feedback";
+import { SHOWCASE_GAMES, type ShowcaseGame, STATUS_LINES } from "@/lib/games/showcase";
 
-// The community page treats every game as an open build the player can shape.
-// Data here is derived from the catalog-backed roster (gamesByStatus) so it can
-// never drift from what's actually shipped; the page is a pure render of it.
+// The games, their status and their pitch come from the same list as the homepage,
+// so this page cannot tell a different story.
 
-export type CommunityPhase = "preview" | "development" | "concept";
-
-export interface CommunityPhaseMeta {
-  id: CommunityPhase;
-  label: string;
-  blurb: string;
-  /** Whether this phase actively wants bug reports (vs. only ideas). */
-  feedbackOpen: boolean;
-}
-
-export const COMMUNITY_PHASES: Record<CommunityPhase, CommunityPhaseMeta> = {
-  preview: {
-    id: "preview",
-    label: "Open Preview",
-    blurb: "Playable right now. Bugs, balance, and feel are all fair game.",
-    feedbackOpen: true,
-  },
-  development: {
-    id: "development",
-    label: "In Development",
-    blurb: "Coming together in the open. Shape it before it sets.",
-    feedbackOpen: true,
-  },
-  concept: {
-    id: "concept",
-    label: "Concept",
-    blurb: "Still on the drawing board. Pitch us what it should become.",
-    feedbackOpen: false,
-  },
-};
-
-const STATUS_TO_PHASE: Record<GameStatus, CommunityPhase> = {
-  PLAYABLE: "preview",
-  "IN DEV": "development",
-  CONCEPT: "concept",
-};
-
-export function phaseForStatus(status: GameStatus): CommunityPhaseMeta {
-  return COMMUNITY_PHASES[STATUS_TO_PHASE[status]];
-}
-
-// What feedback is most useful for each build right now. Falls back to the
-// game's tagline for any roster entry not called out here.
-const FOCUS: Record<string, string> = {
-  "scourge-survivors": "Run pacing — how the breach difficulty curve feels deep in a run.",
-  deadlane: "Lane economy, and whether tower placement reads clearly under pressure.",
-  pactfall: "Lane balance, and whether objectives create real comeback moments.",
-  brawl: "Matchup fairness and the input feel on one-on-one exchanges.",
-  starblight: "Flight handling, and how readable enemy fire stays at speed.",
-  redline: "Movement flow — where the level rhythm breaks your momentum.",
-  rothulk: "Stealth tells, and whether climbing routes feel discoverable.",
-  warline: "Campaign clarity — does the war console make your next run obvious?",
-};
-
-export interface CommunityBuild {
-  slug: string;
-  title: string;
-  genre: string;
-  accent: Accent;
-  phase: CommunityPhaseMeta;
-  focus: string;
+export interface CommunityGame extends Pick<ShowcaseGame, "slug" | "title" | "genre" | "blurb" | "browserPath"> {
+  statusLine: string;
   bugUrl: string;
   ideaUrl: string;
   knownIssuesUrl: string;
 }
 
-export const communityBuilds: CommunityBuild[] = gamesByStatus.map((game) => ({
+export const communityGames: CommunityGame[] = SHOWCASE_GAMES.map((game) => ({
   slug: game.slug,
   title: game.title,
   genre: game.genre,
-  accent: game.accent,
-  phase: phaseForStatus(game.status),
-  focus: FOCUS[game.slug] ?? game.tagline,
+  blurb: game.blurb,
+  browserPath: game.browserPath,
+  statusLine: STATUS_LINES[game.status],
   bugUrl: buildFeedbackUrl({ scope: game.slug, scopeLabel: game.title, kind: "bug" }),
   ideaUrl: buildFeedbackUrl({ scope: game.slug, scopeLabel: game.title, kind: "idea" }),
   knownIssuesUrl: knownIssuesUrl(game.slug),
 }));
 
-export const CONTRIBUTOR_PRINCIPLES: readonly string[] = [
-  "These are previews, not finished games — rough edges are the point.",
-  "Everything is built in the open. What you report steers what we fix next.",
-  "Every report becomes a labelled issue you can follow all the way to the fix.",
-  "What's playable today can change tomorrow — your feedback is part of why.",
+export const FEEDBACK_FACTS: readonly string[] = [
+  "The iPhone games are where the work happens. None is on the App Store yet.",
+  "The browser versions are early previews. They stay free, but get no new features.",
+  "We fix a browser preview when something stops it from working.",
+  "Ideas for the iPhone games are welcome. Every report is a public GitHub issue you can follow.",
 ];
 
 export const SITE_FEEDBACK_URL = buildFeedbackUrl({

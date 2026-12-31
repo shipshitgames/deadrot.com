@@ -2,86 +2,37 @@
 // page.tsx is pure layout over these records.
 import { BookOpen, type LucideIcon, RadioTower, Swords } from "lucide-react";
 
+import type { GameSlug } from "@/lib/games/showcase";
+
 export const contents = [
   { label: "Start", href: "#start" },
   { label: "Apps", href: "#apps" },
-  { label: "Game State", href: "#games" },
+  { label: "Games", href: "#games" },
   { label: "Packages", href: "#packages" },
   { label: "Lore", href: "#canon" },
   { label: "Workflow", href: "#workflow" },
 ];
 
-export interface GameDocState {
-  state: string;
-  canonRole: string;
-  warline: string;
-}
-
-const gameState = {
-  "scourge-survivors": {
-    state:
-      "Flagship Pyre horde-survivors FPS. Public build is playable; canon frames it as the offensive breach-descent front.",
-    canonRole:
-      "A lone Purger goes where the Wardens can only hold the line: down into the breach, room by room, to burn source nodes.",
-    warline: "Reports purge-breach operations: seal or weaken breaches and lower local Scourge pressure.",
-  },
-  deadlane: {
-    state: "Warden 3D tower defense. Public build is playable; canon frames it as the defensive lane-holding front.",
-    canonRole:
-      "Each level is a named chokepoint where engineers, gunners, and wall-builders fragment the horde before it reaches holdouts.",
-    warline: "Reports hold-lane operations: reduce lane flow, raise defenses, and keep regions from falling.",
-  },
-  pactfall: {
-    state:
-      "Playable prototype. Current build tests the arena/minion/neutral-Scourge loop first; the full PvP hero pillar is still the design target.",
-    canonRole:
-      "The Pyre and Wardens settle doctrine grudges in sanctioned arenas. The Pact bends, but it must not break.",
-    warline: "Maps to contest-territory operations: arena victories help claim or stabilize contested ground.",
-  },
-  starblight: {
-    state:
-      "Playable orbital prototype. Zero Day is folded into it as the first-contact prologue; the main pillar is still momentum-flight pilot buildcraft.",
-    canonRole:
-      "Pilots burn Scourge spores, infected wreckage, and living carrier-ships out of orbit before they fall into the surface war. Its Zero Day mode shows the night that sky first fell.",
-    warline: "Reports orbital-intercept operations: weaken active breaches from above and cut incoming infection.",
-  },
-  redline: {
-    state:
-      "Playable prototype. Current build focuses on a Pyre courier first; Warden courier expression remains part of the design target.",
-    canonRole:
-      "Speed beats omniscience: couriers outrun the Choir's prediction tempo to keep severed holdouts talking.",
-    warline:
-      "Reports run-logistics operations: move orders, fuel, scrap, and people through lanes the Scourge is trying to close.",
-  },
-  rothulk: {
-    state:
-      "Playable prototype. Current build tests the Pyre saboteur climb and breach-core ignition loop before the full enemy ecology is locked.",
-    canonRole:
-      "A saboteur climbs a beached Scourge breach-ship, reaches the breach-core, ignites it, and severs the local node.",
-    warline: "Reports sabotage operations: damage breach hearts and make local Scourge clusters feral.",
-  },
-  warline: {
-    state:
-      "Playable prototype. The strategy-lite campaign layer: a living front, four resources, simple commands, and a game-to-operation loop.",
-    canonRole:
-      "The war console of the Resistance era: it tracks where the Pact is holding, where the Scourge pressures the lanes, and which operations buy the world more time.",
-    warline:
-      "IS the front. Every other game reports its operation here; commands spend the shared resources they earn.",
-  },
-} satisfies Record<string, GameDocState>;
-
-/**
- * Safe slug lookup: returns undefined for catalog games that have no docs
- * entry yet, so callers must guard instead of crashing on a missing key.
- */
-export const getGameDocState = (slug: string): GameDocState | undefined =>
-  (gameState as Record<string, GameDocState>)[slug];
+/** Where each game sits in the story. */
+export const canonRoles: Record<GameSlug, string> = {
+  "scourge-survivors":
+    "A lone Purger goes where the Wardens can only hold the line: down into the breach, to burn it at the source.",
+  brawl: "Lost soldiers meet in a shell hole after the lane breaks, with the Scourge close enough to hear them.",
+  pactfall: "The Pyre and Wardens settle doctrine grudges in sanctioned arenas. The Pact bends, but it must not break.",
+  deadlane: "Engineers, gunners and wall-builders break up the horde at a chokepoint before it reaches the holdouts.",
+  redline: "Couriers outrun the Choir's predictions to keep severed holdouts talking.",
+  rothulk: "A saboteur climbs a beached Scourge breach-ship, reaches the breach-core and ignites it.",
+  starblight:
+    "Pilots burn Scourge spores, infected wreckage and living carrier-ships out of orbit before they reach the ground.",
+  warline:
+    "The war console of the Resistance era tracks where the Pact holds and which operations buy the world more time.",
+};
 
 export const principles = [
   "Canon lives in apps/lore/content. This site reflects it; it does not replace it.",
   "The Scourge are parasites and host-takeover organisms, never generic monsters.",
   "Toxic green belongs to Scourge infection, breach cores, and parasite nodes.",
-  "React owns shells and HUDs. Gameplay loops stay imperative and Three.js-centered.",
+  "The browser games are frozen previews. New game work happens on the iPhone games, in their own repositories.",
   "Bun and Turbo are the default workspace tools.",
 ];
 
@@ -114,8 +65,7 @@ export const appSurfaces: {
     path: "apps/web",
     title: "Public Site And Docs",
     href: "/",
-    description:
-      "The deadrot.com surface: studio home, game gallery, universe pages, bestiary, characters, and this public docs route.",
+    description: "The deadrot.com site: home page, games, lore, bestiary, characters, and these docs.",
   },
   {
     icon: BookOpen,
@@ -127,16 +77,15 @@ export const appSurfaces: {
   {
     icon: Swords,
     path: "apps/games/{scourge-survivors,deadlane,pactfall,brawl,starblight,redline,rothulk}",
-    title: "Seven Playable Fronts",
-    description:
-      "The game fleet: seven playable fronts, including Brawl, that report their operations into the shared war.",
+    title: "Seven Browser Previews",
+    description: "Early versions of seven of the games. They are free to play and get no new features.",
   },
   {
     icon: RadioTower,
     path: "apps/games/warline",
-    title: "Warline",
+    title: "Warline Browser Preview",
     href: "/warline/",
-    description: "The persistent War for the Lanes operation front that receives cross-game operation reports.",
+    description: "The early version of the war map, which collects results from the other browser previews.",
   },
 ];
 

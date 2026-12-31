@@ -1,4 +1,4 @@
-import { CONCEPTS, GAME_APPS, gameRoute } from "@deadrot/catalog";
+import { GAME_APPS } from "@deadrot/catalog";
 import {
   type Accent,
   bestiary,
@@ -28,32 +28,18 @@ import type { CSSProperties } from "react";
 // This module layers the roster metadata from @deadrot/catalog on top.
 
 export type { Accent, Character, Creature, Faction, Feature, LoreLocation, TimelineEvent, Universe };
-export type GameStatus = "PLAYABLE" | "IN DEV" | "CONCEPT";
 
 export interface Game extends GameLore {
   repo?: string;
-  demo?: string;
-  status: GameStatus;
 }
 
-// Derived from @deadrot/catalog (the single source of truth) rather than re-listed
-// here: each game app gets a source link + same-origin demo route + its status;
-// concept titles get status only.
+// Only games with an app in the catalog have source here.
 const GAME_SOURCE_ROOT = "https://github.com/shipshitgames/deadrot.com/tree/master/apps/games";
-const gameSource = (slug: string) => `${GAME_SOURCE_ROOT}/${slug}`;
+const SOURCE_SLUGS: ReadonlySet<string> = new Set(GAME_APPS.map((game) => game.slug));
 
-const GAME_META: Record<string, { repo?: string; demo?: string; status: GameStatus }> = {};
-for (const game of GAME_APPS) {
-  GAME_META[game.slug] = { repo: gameSource(game.slug), demo: gameRoute(game.slug), status: game.status };
-}
-for (const concept of CONCEPTS) {
-  GAME_META[concept.slug] = { status: concept.status };
-}
-
-export const games: Game[] = gameLore.map((g) => ({
-  ...g,
-  ...(GAME_META[g.slug] ?? { status: "CONCEPT" as GameStatus }),
-}));
+export const games: Game[] = gameLore.map((game) =>
+  SOURCE_SLUGS.has(game.slug) ? { ...game, repo: `${GAME_SOURCE_ROOT}/${game.slug}` } : game,
+);
 export { bestiary, characters, factions, locations, timelineEvents, universe };
 
 // ── Accent system ────────────────────────────────────────────────────────────
@@ -74,17 +60,6 @@ export function accentVars(accent: Accent): CSSProperties {
 // ── Lookups + relations ──────────────────────────────────────────────────────
 export const getGame = (slug: string) => games.find((g) => g.slug === slug);
 export { charactersByFaction, getCharacter, getCreature, getFaction };
-
-export const playableGames = games.filter((g) => g.status === "PLAYABLE");
-
-const STATUS_RANK: Record<GameStatus, number> = {
-  PLAYABLE: 0,
-  "IN DEV": 1,
-  CONCEPT: 2,
-};
-
-/** All games ordered playable-first, then in-dev, then concept. */
-export const gamesByStatus: Game[] = [...games].sort((a, b) => STATUS_RANK[a.status] - STATUS_RANK[b.status]);
 
 /** Factions that fight in a game. */
 export const gameFactions = (slug: string) => factions.filter((f) => f.gameSlugs.includes(slug));

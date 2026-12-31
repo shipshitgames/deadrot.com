@@ -1,30 +1,29 @@
 import { createSocialMetadata } from "@/lib/social";
 
-// Static copy for /community. The live data (builds, feedback URLs, principles)
-// is derived in @/lib/community; this module only holds the page's prose so the
+// Static copy for /community. The live data (games, feedback URLs, facts) is
+// derived in @/lib/community; this module only holds the page's prose so the
 // layout in page.tsx stays a pure render.
 
 export const metadata = createSocialMetadata({
   title: "Community",
-  description:
-    "Every DEADROT game ships as an open preview. Report bugs, pitch ideas, and follow each fix — your feedback steers what we build next.",
+  description: "Play the early browser versions of the Deadrot games, report what breaks and suggest ideas for iPhone.",
   path: "/community",
-  openGraphTitle: "DEADROT Community Builds",
+  openGraphTitle: "Deadrot Community",
 });
 
 export const hero = {
-  eyebrow: "Open Previews",
-  title: "Build It With Us",
-  lede: "Every game on deadrot.com ships as an open preview — playable now, rough on purpose, and shaped in the open. Find a bug, float an idea, and watch it become a tracked issue.",
+  eyebrow: "Community",
+  title: "Help shape the games",
+  lede: "We are making eight Deadrot games for iPhone. Until they reach the App Store, you can play the early browser versions for free. Tell us what broke and what you want to see on iPhone.",
 } as const;
 
-export const builds = {
-  eyebrow: "The Roster",
-  title: "Pick a Build to Break",
-  lede: "Each card opens a pre-filled GitHub issue — no account juggling, no forms to mail us. Tell us what broke or what you'd change, and it lands as a labelled report we work from.",
+export const games = {
+  eyebrow: "The games",
+  title: "Pick a game",
+  lede: "Each button opens a GitHub issue with the details filled in. You need a free GitHub account to send it.",
 } as const;
 
-export const principles = {
-  eyebrow: "How This Works",
-  title: "The Contributor Pact",
+export const facts = {
+  eyebrow: "Good to know",
+  title: "What to expect",
 } as const;

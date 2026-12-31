@@ -6,9 +6,6 @@
 export const FEEDBACK_REPO = "shipshitgames/deadrot.com";
 const GITHUB_ORIGIN = "https://github.com";
 
-/** Umbrella label stamped on every community-filed issue. */
-export const FEEDBACK_LABEL = "community-feedback";
-
 export type FeedbackKind = "bug" | "idea" | "praise";
 
 interface KindMeta {
@@ -16,7 +13,7 @@ interface KindMeta {
   prefix: string;
   /** Heading for the free-text section of the issue body. */
   heading: string;
-  /** Default GitHub label applied alongside the scope. */
+  /** Default GitHub label applied alongside the game's own. */
   label: string;
 }
 
@@ -27,13 +24,13 @@ const KINDS: Record<FeedbackKind, KindMeta> = {
 };
 
 export interface FeedbackTarget {
-  /** Stable scope slug — a game slug or "site". Used as a GitHub label + body field. */
+  /** Stable scope slug: a game slug or "site". Shown in the body; a game also gets its label. */
   scope: string;
   /** Human label for the scope, e.g. "Scourge Survivors" or "the deadrot.com site". */
   scopeLabel: string;
   /** Defaults to "bug". */
   kind?: FeedbackKind;
-  /** Extra labels beyond the scope + kind defaults. */
+  /** Extra labels beyond the game + kind defaults. */
   labels?: string[];
   /** Defaults to FEEDBACK_REPO. */
   repo?: string;
@@ -48,9 +45,9 @@ function issueBody(target: FeedbackTarget, kind: FeedbackKind): string {
   // A lightweight template — enough structure to triage, nothing the visitor
   // must fill before submitting. The HTML comment never renders on the issue.
   const lines = [
-    `<!-- Thanks for hardening ${target.scopeLabel}. These are open previews, so rough edges are expected. -->`,
+    `<!-- Thanks for hardening ${target.scopeLabel}. The browser games are early previews, so rough edges are expected. -->`,
     "",
-    `**Build:** ${target.scope}`,
+    `**About:** ${target.scope}`,
     "",
     `### ${heading}`,
     "",
@@ -68,10 +65,15 @@ function issueBody(target: FeedbackTarget, kind: FeedbackKind): string {
   return lines.join("\n");
 }
 
-/** Deduped, trimmed label list: umbrella + scope + kind default + extras. */
+/** The repository labels its games `game:<slug>`. The site has no label of its own. */
+function scopeLabels(scope?: string): string[] {
+  return scope && scope !== "site" ? [`game:${scope}`] : [];
+}
+
+/** Deduped, trimmed label list: game + kind default + extras. */
 export function feedbackLabels(target: FeedbackTarget): string[] {
   const kind = target.kind ?? "bug";
-  const base = [FEEDBACK_LABEL, target.scope, KINDS[kind].label, ...(target.labels ?? [])];
+  const base = [...scopeLabels(target.scope), KINDS[kind].label, ...(target.labels ?? [])];
   return [...new Set(base.map((label) => label.trim()).filter((label) => label.length > 0))];
 }
 
@@ -87,10 +89,10 @@ export function buildFeedbackUrl(target: FeedbackTarget): string {
   return `${GITHUB_ORIGIN}/${repo}/issues/new?${params.toString()}`;
 }
 
-/** GitHub issue search for open reports — scoped to one build, or the whole project. */
+/** GitHub issue search for open reports, for one game or the whole project. */
 export function knownIssuesUrl(scope?: string, repo: string = FEEDBACK_REPO): string {
-  const label = scope && scope !== "site" ? scope : FEEDBACK_LABEL;
-  const query = `is:issue is:open label:${JSON.stringify(label)}`;
+  const labels = scopeLabels(scope).map((label) => `label:${JSON.stringify(label)}`);
+  const query = ["is:issue", "is:open", ...labels].join(" ");
   return `${GITHUB_ORIGIN}/${repo}/issues?q=${encodeURIComponent(query)}`;
 }
 
