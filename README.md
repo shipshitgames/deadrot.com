@@ -12,7 +12,7 @@ packages.**
 ## Current Stage
 
 DEADROT is the shipped game-universe repo. The Next.js hub is the front door for
-the IP, the Quartz lore vault carries canon, the Bun API supports player-facing
+the IP, the lore vault carries canon, the Bun API supports player-facing
 services, and the Vite game apps live together under `apps/games/*`. Seven
 playable fronts report into Warline, the shared operation front.
 
@@ -25,7 +25,8 @@ Generated game assets and runtime packs ship from this repo.
 
 - `apps/web` - live Next 16 hub for the universe front, game gallery, factions,
   and game loader.
-- `apps/lore` - Quartz-based lore and canon vault for the DEADROT universe.
+- `apps/lore` - lore and canon vault for the DEADROT universe. The public story is
+  `deadrot.com/lore/`.
 - `apps/games/scourge-survivors` - playable React/Vite/Three.js FPS survivor
   slice with PartyKit support, unit tests, and Playwright E2E.
 - `apps/games/{scourge-survivors,deadlane,pactfall,brawl,starblight,redline,rothulk}` -
@@ -57,7 +58,7 @@ is no `packages/engine` in this repository. The studio generator package
 apps/
   api/                  # player-facing Bun API
   web/                  # deadrot.com
-  lore/                 # Quartz canon vault
+  lore/                 # canon vault
   games/
     {scourge-survivors,deadlane,pactfall,brawl,starblight,redline,rothulk}/
                          # seven playable fronts

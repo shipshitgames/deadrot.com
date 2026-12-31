@@ -18,7 +18,6 @@ const apps = [
   },
   { name: "starblight", dir: "apps/games/starblight", dsnKey: "VITE_SENTRY_DSN", releaseKey: "VITE_DEADROT_RELEASE" },
   { name: "warline", dir: "apps/games/warline", dsnKey: "VITE_SENTRY_DSN", releaseKey: "VITE_DEADROT_RELEASE" },
-  { name: "lore", dir: "apps/lore", dsnKey: "VITE_SENTRY_DSN", releaseKey: "VITE_DEADROT_RELEASE" },
   { name: "web", dir: "apps/web", dsnKey: "NEXT_PUBLIC_SENTRY_DSN", releaseKey: "NEXT_PUBLIC_DEADROT_RELEASE" },
 ];
 
@@ -49,7 +48,7 @@ for (const app of apps) {
   if (!dsn) problems.push(`${app.dsnKey} missing`);
   if (!sentryProject) problems.push("SENTRY_PROJECT missing");
   if (!release) notes.push(`${app.releaseKey} or SENTRY_RELEASE missing`);
-  if (app.name !== "web" && app.name !== "lore" && !posthog) notes.push("VITE_POSTHOG_KEY missing");
+  if (app.name !== "web" && !posthog) notes.push("VITE_POSTHOG_KEY missing");
 
   if (problems.length > 0) {
     failures += 1;
