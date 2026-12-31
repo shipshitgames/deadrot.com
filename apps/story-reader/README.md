@@ -29,4 +29,4 @@ A sound word is bent to a `quad` in the art and pushed out of its source point. 
 
 With Reduce Motion on, pages fade, the art stays still and only slow changes of light remain.
 
-Launch with `-leaf 12` to open a page directly. Leaf 0 is the cover. The app icon uses the Deadrot emblem. Audio and purchases are absent in this build.
+Launch with `-leaf 12` to open a page directly. Leaf 0 is the cover. The app icon is the Deadrot mark on the site’s near-black, redrawn from the master as vector shapes. Audio and purchases are absent in this build.
