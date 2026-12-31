@@ -98,6 +98,6 @@ together the instant a breach opens). Their methods map onto the weakness:
 - Whether the Listeners turn out to be *right*.
 
 ## Touchstones (writers' room, not in-fiction)
-Reaper "harvest" cycle (*Mass Effect*), the Replicators & Goa'uld (*Stargate*), Zerg swarm
-logic (*StarCraft*), DOOM gore and pace. The Scourge is *survival-driven like a virus/AI*,
+Harvest cycles, self-copying machines, body-stealing parasites, swarm logic, fast and gory
+combat. The Scourge is *survival-driven like a virus/AI*,
 not *malevolent like a demon* — keep that distinction sharp.

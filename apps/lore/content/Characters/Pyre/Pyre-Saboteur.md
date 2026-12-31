@@ -33,7 +33,7 @@ The lone Purger who climbs a living breach-ship to its heart and sets the core o
 ## Prompt Seed
 Pyre human saboteur mid-climb, light scorched infiltration rig, dimmed furnace visor,
 hellfire ignition charge, bone-ceramic grips, blood-hot heat scars, wet gore and rust from
-the nest, agile vertical silhouette, DOOM-like blood/rust/gunmetal, no neon.
+the nest, agile vertical silhouette, blood/rust/gunmetal, no neon.
 
 ## Appears In
 - [[Rothulk]]

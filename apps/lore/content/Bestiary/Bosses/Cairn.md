@@ -91,7 +91,7 @@ Scourge bone-titan heavy, a towering walking ossuary built from fused stripped s
 ribs caging a glowing breach core, smaller skulls and host dead packed into the frame, parasite sinew
 and black chitin lashing the bone stack together through eye sockets and marrow channels, toxic-green
 marrow glowing inside the bone at every joint, one oversized bone-club limb, a dormant swarm visible
-folded inside the ribcage, slow monumental silhouette, blood and rust and gunmetal, DOOM-like heavy
+folded inside the ribcage, slow monumental silhouette, blood and rust and gunmetal, heavy
 shadows, no neon.
 
 ## Appears In

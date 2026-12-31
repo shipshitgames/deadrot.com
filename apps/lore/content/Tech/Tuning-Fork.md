@@ -67,7 +67,7 @@ conversation nobody sanctioned.
 
 ## Prompt Seed
 
-DOOM-grim handheld signals device, a forked resonator rod of riveted gunmetal tines wrapped in
+grim handheld signals device, a forked resonator rod of riveted gunmetal tines wrapped in
 salvaged old-world wiring with a host-bone conductor lashed into the haft, a single sickly
 toxic-green node glowing in the fork's throat, blood and rust and scorched metal, heavy shadows,
 gritty military field-tech, no neon, single object on near-black background.

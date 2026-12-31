@@ -66,7 +66,7 @@ foundation is fun enough to deserve the netcode.
 ## Design target
 
 - **Duel first:** tight 1v1 survival fights, AI/local opponent, clear reads, fast rematch.
-- **Arena second:** Smash-style 2-4 player brawler with stocks/ring-outs, platform stages,
+- **Arena second:** 2-4 player brawler with stocks/ring-outs, platform stages,
   hazards, pickups, bot fill, and extraction pressure.
 - **Online third:** rooms, presence, ready state, sync/fallback behavior, and early-buyer
   preview access once the multiplayer layer is worth inviting people into.

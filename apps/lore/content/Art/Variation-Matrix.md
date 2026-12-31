@@ -47,7 +47,7 @@ Keep a variant only if it clears these checks:
 | Role | Silhouette | Main Prop | Risk |
 | --- | --- | --- | --- |
 | Ranger | medium, balanced | rifle | can become generic soldier |
-| Bulwark | wide, heavy | cannon/shotgun | can become Warden if too defensive |
+| Bulwark | wide, heavy | shotgun | can become Warden if too defensive |
 | Vector | slim, fast | SMG/sensors | can become too sleek/clean |
 | Patch | medium-light support | cauterizer/med rig | can become clean medic |
 | Field Engineer | compact utility | tower controller/tools | can become non-combat NPC |

@@ -88,7 +88,7 @@ Scourge Choir-repeater, airborne flesh-host relay: gaunt blood-red parasite body
 ribbed leathery wings grown on raw cartilage, hollowed ribcage re-strung into a resonating
 sounding-box with stretched membranes, toxic-green Choir node glowing at throat and horned
 crown, taloned ruined lower body hanging, hovering two body-lengths over a horde and spitting a
-green signal-bolt, blood and rust and gunmetal, DOOM-like heavy shadows, no neon, no clean
+green signal-bolt, blood and rust and gunmetal, heavy shadows, no neon, no clean
 sci-fi.
 
 ## Appears In

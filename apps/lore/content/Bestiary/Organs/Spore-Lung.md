@@ -59,7 +59,7 @@ That is why line crews hate it more than louder things. A [[Swarm-Spitter]] anno
 
 ## Prompt Seed
 
-Scourge medium area-denial creature, mycelial spore host grown into twin swollen lung-sacs of translucent host membrane strapped in black chitin ribs and stolen bone, wet intake crown of open throats on top as the weak point, root-hooks punched into floor bodies and broken machines, toxic-green spore slurry glowing inside the sacs, low anchored dragging body underneath, acid mist and spore-fog venting from rupture seams, blood and rust and gunmetal, DOOM-like heavy shadows, no neon.
+Scourge medium area-denial creature, mycelial spore host grown into twin swollen lung-sacs of translucent host membrane strapped in black chitin ribs and stolen bone, wet intake crown of open throats on top as the weak point, root-hooks punched into floor bodies and broken machines, toxic-green spore slurry glowing inside the sacs, low anchored dragging body underneath, acid mist and spore-fog venting from rupture seams, blood and rust and gunmetal, heavy shadows, no neon.
 
 ## Appears In
 

@@ -47,7 +47,7 @@ What Ranger hides is what that same stairwell cost him. He carried the cell's ha
 
 ## Prompt Seed
 Pyre human Purger, medium armor, rifle across chest, scorched gunmetal, bone ceramic,
-furnace visor, hellfire orange heat lines, high contrast, DOOM-like blood/rust/gunmetal,
+furnace visor, hellfire orange heat lines, high contrast, blood/rust/gunmetal,
 no neon.
 
 ## Appears In

@@ -1,5 +1,5 @@
 ---
-genre: first-person horde-survivors shooter (Vampire-Survivors × DOOM)
+genre: first-person horde-survivors shooter
 repo: shipshitgames/scourge-survivors
 faction: The Pyre
 status: playable prototype
@@ -9,8 +9,8 @@ status: playable prototype
 **At a glance:** first-person horde-survivors shooter · survive the swarm — drop into a breach, grind the Scourge, draft upgrades, push deeper until you're overrun · lone [[The-Pyre|Pyre]] operator (offense; burn the source) · the offensive front of the [[War-for-the-Lanes]], where [[Deadlane]]'s Wardens can only hold the line — Resistance-era, after the fall in [[Zero-Day]].
 
 The flagship FPS. A lone [[The-Pyre|Pyre]] operator drops into a breach and must **survive
-the Scourge** — endless, growing swarms — in first person. The Vampire-Survivors loop
-(auto-scaling weapons, XP, level-up drafts, orbit / bolt / nova) with DOOM-fast gunfeel
+the Scourge** — endless, growing swarms — in first person. The survivors loop
+(auto-scaling weapons, XP, level-up drafts, orbit / bolt / nova) with fast gunfeel
 and gore.
 
 ## Core loop (survivors-centric)

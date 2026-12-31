@@ -8,7 +8,7 @@ status: core canon
 
 The endless, mutating horde that pours from the [[Cosmology|breaches]] — the through-line
 antagonist of the entire universe. Every Ship Shit Games title is, at its core, a
-**Scourge** game. Closest analogue: the **Zerg** — a swarming, adapting hive-thing with
+**Scourge** game. It is a swarming, adapting hive-thing with
 **no single general**. This note is the index hub for the whole bestiary: the
 [[#Bestiary index|index below]] links every catalogued host, and
 [[Scourge-Host-Families]] keeps their forms coherent.

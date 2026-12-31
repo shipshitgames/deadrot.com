@@ -1,6 +1,6 @@
 # Ship Shit Games — Canon Index
 
-One universe. Every title is an entry in it. **DOOM's gore, Blizzard's cohesion.**
+One universe. Every title is an entry in it.
 Start here, follow the links, open the graph view.
 
 > **[[CANON]]** — the locked contract. The load-bearing facts everything else must obey.
@@ -42,7 +42,7 @@ Start here, follow the links, open the graph view.
 - [[Art/Prompt-Batches/2026-06-04-key-art-placeholders|2026-06-04 Key Art Placeholders]] — historical/off-canon placeholder batch
 - [[Art/Prompt-Batches/2026-06-04-website-portrait-placeholders|2026-06-04 Website Portrait Placeholders]] — historical/off-canon portrait batch
 - [[Art/Prompt-Batches/2026-06-04-game-previs|2026-06-04 Game Previs Prompts]] — pre-lock pixel prompts _(historical)_
-- [[Art/UI-Drafts/2026-06-04-fps-hud-previs/README|Scourge Survivors FPS HUD Previs]] — Doom-pixel HUD overlay direction _(active)_
+- [[Art/UI-Drafts/2026-06-04-fps-hud-previs/README|Scourge Survivors FPS HUD Previs]] — pixel HUD overlay direction _(active)_
 - [[Art/Prompt-Batches/2026-06-05-game-og-cards|2026-06-05 Game OG Cards]] — deterministic social-card composition batch
 - [[Art/Prompt-Batches/2026-06-05-scourge-animation-pack|2026-06-05 Scourge Animation Pack]] — first-pass Scourge animation sheet prompts
 
@@ -60,7 +60,7 @@ Start here, follow the links, open the graph view.
 
 ## Factions
 
-- [[Scourge]] — the enemy horde (zerg-like; swarm / elites / breach-bosses)
+- [[Scourge]] — the enemy horde (swarm / elites / breach-bosses)
 - [[Scourge-Host-Families]] — conquered-world host families + default parasite grammar
 - [[The-Pyre]] — offense; burn the source → Scourge Survivors
 - [[The-Wardens]] — defense; hold the line → Deadlane

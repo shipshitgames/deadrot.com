@@ -52,7 +52,7 @@ Leave nothing that can carry the song.
 
 ## Prompt Seed
 
-DOOM-grim Pact dead-air field checklist prop, bone-white ceramic ash tags and oil-black slate cards clipped to a gunmetal Warden/Pyre breach harness, red severance marks for wire root body blood heat door and clock, scorched edges, Warden hazard ticks, Pyre scorch knots, hellfire cautery wax, ash grime and dried blood, toxic-green signal bleed only at one failed carrier mark, heavy shadows, no neon, no clean sci-fi blue, no readable real-world text.
+grim Pact dead-air field checklist prop, bone-white ceramic ash tags and oil-black slate cards clipped to a gunmetal Warden/Pyre breach harness, red severance marks for wire root body blood heat door and clock, scorched edges, Warden hazard ticks, Pyre scorch knots, hellfire cautery wax, ash grime and dried blood, toxic-green signal bleed only at one failed carrier mark, heavy shadows, no neon, no clean sci-fi blue, no readable real-world text.
 
 ## Appears In
 

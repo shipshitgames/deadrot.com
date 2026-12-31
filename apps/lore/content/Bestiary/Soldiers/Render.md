@@ -52,7 +52,7 @@ the line they just call it the part of the wave that gets there first.
 - Art master index: [[Design/Bestiary/Scourge-Foe-Art-Masters|Scourge Foe Art Masters]]
 
 ## Prompt Seed
-Scourge elite charger, chitin warhost, cracked alien carapace, black iridescent shell, blade-claw forelimbs, toxic-green parasite nodes bursting at seams, hunched low-profile charge silhouette, enrage variant with open rupture wounds and blood-hot red exposed tissue, DOOM-like gore, no neon.
+Scourge elite charger, chitin warhost, cracked alien carapace, black iridescent shell, blade-claw forelimbs, toxic-green parasite nodes bursting at seams, hunched low-profile charge silhouette, enrage variant with open rupture wounds and blood-hot red exposed tissue, gore, no neon.
 
 ## Appears In
 - [[Scourge-Survivors]] — elite encounter mid-run; forces repositioning in breach rooms; appears alone or paired ahead of a swarm surge.

@@ -49,7 +49,7 @@ A [[Scourge-Host-Families|Machine-Graft]] [[Scourge]] elite built from a conquer
 - Art master index: [[Design/Bestiary/Scourge-Foe-Art-Masters|Scourge Foe Art Masters]]
 
 ## Prompt Seed
-Scourge elite ranged siege unit, low wide tracked or wheeled vehicle chassis consumed by parasite, toxic-green bile sac swollen in burst engine bay, hollow breached cockpit packed with fibrous wet tissue, black chitin crawling up hull panels asymmetrically, thick pulsing organic ducts replacing fuel lines, old warning-stripe markings and fleet numbers barely visible under growth, blood and rust and gunmetal, DOOM-like heavy shadows, no neon.
+Scourge elite ranged siege unit, low wide tracked or wheeled vehicle chassis consumed by parasite, toxic-green bile sac swollen in burst engine bay, hollow breached cockpit packed with fibrous wet tissue, black chitin crawling up hull panels asymmetrically, thick pulsing organic ducts replacing fuel lines, old warning-stripe markings and fleet numbers barely visible under growth, blood and rust and gunmetal, heavy shadows, no neon.
 
 ## Appears In
 - [[Deadlane]] — ranged fire support; pins Warden tower defenses from distance while the melee wave closes; must be prioritised before the sac corrodes through the outer wall.
