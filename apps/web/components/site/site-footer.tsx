@@ -1,16 +1,14 @@
 import Link from "next/link";
 
 import { DeadrotBrand } from "@/components/site/deadrot-brand";
-import { LORE_URL, STUDIO_URL, WATCH_URL } from "@/lib/links";
+import { STUDIO_URL, WATCH_URL } from "@/lib/links";
 
 const LINKS = [
   { label: "Games", href: "/games" },
-  { label: "Universe", href: "/universe" },
-  { label: "Codex", href: "/codex" },
+  { label: "Lore", href: "/lore" },
   { label: "Build notes", href: "/builds" },
   { label: "Community", href: "/community" },
   { label: "Docs", href: "/docs" },
-  { label: "Lore vault", href: LORE_URL },
   { label: "GitHub", href: "https://github.com/shipshitgames" },
   { label: "Skills", href: "https://github.com/shipshitgames/skills" },
   { label: "YouTube", href: WATCH_URL },

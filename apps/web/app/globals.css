@@ -139,6 +139,23 @@
   }
 }
 
+/* A story page whose lower corner lifts. The sheet loses the corner; the fold is
+   the back of the paper lying over it. */
+@utility page-turn {
+  --fold: 24%;
+  rotate: 3deg;
+  filter: drop-shadow(0 18px 0 rgb(0 0 0 / 0.22));
+}
+@utility page-turn-sheet {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--fold) * 0.75), calc(100% - var(--fold)) 100%, 0 100%);
+}
+@utility page-turn-fold {
+  width: var(--fold);
+  aspect-ratio: 1;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  background: linear-gradient(135deg, #f4efe6 20%, #cbbfa8 42%, #8d8069 50%);
+}
+
 /* A picker tile. `--picked` is 1 on the tile of the current theme. */
 @utility pick-tile {
   flex: 0 0 calc(74px + 30px * var(--picked, 0));

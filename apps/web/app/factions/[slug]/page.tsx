@@ -42,7 +42,7 @@ export default async function FactionPage({ params }: { params: Promise<{ slug: 
   return (
     <main style={accentVars(faction.accent)}>
       <PageHero
-        back={{ href: "/universe#factions", label: "All factions" }}
+        back={{ href: "/lore#factions", label: "All factions" }}
         eyebrow={faction.doctrine}
         title={faction.name}
         lede={faction.tagline}

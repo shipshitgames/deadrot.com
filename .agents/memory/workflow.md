@@ -73,6 +73,9 @@ release time (see below) so merges stay quick.
   `site: web`. Every gate still runs; the games and the lore site stay as they are.
   Scourge Survivors is built but not deployed, because the website serves its own
   copy of it.
+- `site: web+lore` publishes the website and then the lore project. The lore site
+  is closed: `apps/lore/vercel.json` redirects every address to deadrot.com. The
+  redirects are temporary (`permanent: false`) until the move has settled.
 - Pushing to `master` does **not** deploy on its own — a release is always a
   deliberate tag.
 - Do not cut a release tag without explicit confirmation.

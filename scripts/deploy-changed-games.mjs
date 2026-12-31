@@ -13,7 +13,8 @@ const dryRun = args.includes("--dry-run");
 const all = args.includes("--all");
 const noBuild = args.includes("--no-build");
 const preview = args.includes("--preview");
-// `--only web` deploys that one app and nothing else, whatever changed.
+// `--only web` or `--only web,lore` deploys those apps, in that order, and nothing
+// else, whatever changed.
 const only = flagValue("--only");
 if (args.some((arg) => arg.startsWith("--only")) && !only) {
   console.error("--only needs an app name after a space, for example: --only web");
@@ -70,16 +71,18 @@ for (const app of EXTRA_APPS) {
 }
 
 if (only) {
-  const target =
-    EXTRA_APPS.find(({ slug }) => slug === only) ??
-    (gamePackages.has(only) ? { slug: only, dir: `apps/games/${only}` } : null);
-  if (!target) {
-    const known = [...gameDirs, ...EXTRA_APPS.map(({ slug }) => slug)].join(", ");
-    console.error(`--only ${only}: no such app. Known apps: ${known}`);
-    process.exit(1);
-  }
   targets.length = 0;
-  targets.push({ ...target, sentry: gamePackages.has(only) });
+  for (const slug of only.split(",")) {
+    const target =
+      EXTRA_APPS.find((app) => app.slug === slug) ??
+      (gamePackages.has(slug) ? { slug, dir: `apps/games/${slug}` } : null);
+    if (!target) {
+      const known = [...gameDirs, ...EXTRA_APPS.map((app) => app.slug)].join(", ");
+      console.error(`--only ${only}: no app called "${slug}". Known apps: ${known}`);
+      process.exit(1);
+    }
+    targets.push({ ...target, sentry: gamePackages.has(slug) });
+  }
 }
 
 if (!targets.length) {

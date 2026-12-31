@@ -11,10 +11,7 @@ import { STUDIO_URL, WATCH_URL } from "@/lib/links";
 
 const NAV = [
   { label: "Games", href: "/games" },
-  { label: "Universe", href: "/universe" },
-  { label: "Factions", href: "/universe#factions" },
-  { label: "Bestiary", href: "/universe#bestiary" },
-  { label: "Codex", href: "/codex" },
+  { label: "Lore", href: "/lore" },
   { label: "Builds", href: "/builds" },
 ] as const;
 
